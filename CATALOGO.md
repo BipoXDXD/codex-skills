@@ -1,8 +1,8 @@
 # Catálogo de skills
 
-[Instalação e requisitos](README.md)
+[Instalação e requisitos](README.md) · [Guia para os cinco clientes](docs/INSTALACAO.md)
 
-Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução. A instalação individual conserva os ícones e o nome do pacote.
+Use os comandos do Codex na raiz do repositório. Para os demais clientes, passe os mesmos IDs ao [exportador](docs/INSTALACAO.md#escolha-as-skills). Cada nome abre a respectiva instrução. A instalação individual conserva os ícones e o nome do pacote.
 
 ## [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/)
 

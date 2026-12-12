@@ -1,12 +1,22 @@
-# Skills para o Codex
+# Skills para Codex, Claude Desktop, Claude Code, Antigravity e Cursor
 
 **236 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
 
-[Catálogo das 236 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador](install.py)
+[Catálogo das 236 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador do Codex](install.py) · [Exportador](exportar.py)
 
 ## Instalação
 
-Use Python 3.11 ou superior, Git e a CLI do Codex com o comando `codex plugin`. Em um Mac com o GitHub CLI autenticado na conta que tem acesso a este repositório privado, rode os comandos abaixo. Se já clonou o repositório, entre na pasta existente.
+| Cliente | Como instalar |
+|---|---|
+| [Codex](#codex) | Instale diretamente com a CLI do Codex. |
+| [Claude Desktop](docs/INSTALACAO.md#claude-desktop) | Gere e importe um ZIP por pacote em Plugins. |
+| [Claude Code](docs/INSTALACAO.md#claude-code) | Registre o marketplace local e instale os pacotes escolhidos. |
+| [Antigravity](docs/INSTALACAO.md#antigravity) | Gere plugins locais e instale com `agy`. |
+| [Cursor](docs/INSTALACAO.md#cursor) | Grave as skills em `.cursor/skills` no projeto ou no seu perfil. |
+
+[Guia dos cinco clientes](docs/INSTALACAO.md) · [Seleção individual, por pacote ou completa](docs/INSTALACAO.md#escolha-as-skills)
+
+Use Python 3.11 ou superior e Git. Os exemplos usam o Terminal do macOS. Para clonar com o GitHub CLI autenticado na conta com acesso a este repositório privado, rode os comandos abaixo. Se já clonou o repositório, entre na pasta existente.
 
 ```sh
 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone https://github.com/BipoXDXD/codex-skills.git
@@ -15,6 +25,10 @@ python3 install.py --list
 ```
 
 Se o Git já tem acesso ao repositório por HTTPS, basta usar `git clone https://github.com/BipoXDXD/codex-skills.git`. No Windows, substitua `python3` por `py -3.11` ou uma versão superior.
+
+## Codex
+
+Use a CLI do Codex com o comando `codex plugin`. Os exemplos de instalação abaixo e a coluna de comandos do catálogo usam o formato do Codex. Os demais clientes usam [exportar.py](docs/INSTALACAO.md).
 
 Escolha o alcance desejado. As opções abaixo são independentes.
 
@@ -129,7 +143,7 @@ Para atualizar apenas um pacote inteiro, use `python3 install.py --package sql -
 python3 -m unittest discover -s tests -v
 ```
 
-Os testes verificam as seleções individuais, os ícones, os conflitos e o fluxo incremental em diretórios temporários. Os testes de integração precisam da CLI do Codex. O instalador não executa tarefas de produção nem instala dependências de cada projeto.
+Os testes verificam seleções individuais, ícones, conflitos, instalação incremental e os quatro formatos de exportação em diretórios temporários. Use um ambiente com `google-genai` para incluir os testes de Gemini e Vertex AI. Os testes de integração precisam da CLI do Codex. O instalador não executa tarefas de produção nem instala dependências de cada projeto.
 
 ## Requisitos de uso
 

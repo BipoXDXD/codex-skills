@@ -169,10 +169,8 @@ def disable_replaced_video_plugins(selected):
     print("Plugins avulsos desativados localmente após a validação de Vídeo:", ", ".join(replaced))
 
 
-def plan(args, markets, packs, skills):
-    config = HOME / "config.toml"
-    cfg = tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
-    aliases = read(ROOT.parent / "docs/legacy.json")
+def select_packages(args, markets, packs, skills, aliases):
+    """Resolve IDs e grupos compartilhados pelo instalador e pelo exportador."""
     wanted = {}
     selected_ids = set(args.skill)
     for m in args.area:
@@ -188,6 +186,14 @@ def plan(args, markets, packs, skills):
         check(skill in skills, f"Skill desconhecida: {skill}")
         k = skills[skill]
         wanted.setdefault(packs[k][0], {}).setdefault(k,set()).add(skill)
+    return wanted
+
+
+def plan(args, markets, packs, skills):
+    config = HOME / "config.toml"
+    cfg = tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
+    aliases = read(ROOT.parent / "docs/legacy.json")
+    wanted = select_packages(args, markets, packs, skills, aliases)
     # Uma atualização parcial não deve duplicar nem perder a CLI movida para Vídeo.
     old = HOME / "marketplaces/desenvolvimento" / MARKER
     if old.is_file() and ("desenvolvimento" in wanted or
