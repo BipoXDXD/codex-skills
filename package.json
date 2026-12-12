@@ -1,0 +1,25 @@
+{
+  "name": "bipo-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instalação de pacotes e skills para Codex, Claude, Antigravity e Cursor",
+  "repository": "github:BipoXDXD/codex-skills",
+  "bin": {
+    "bipo-skills": "bin/bipo-skills.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/bipo-skills.mjs",
+    "cli.py",
+    "install.py",
+    "exportar.py",
+    "docs/legacy.json",
+    "ORIGENS.md",
+    "marketplaces",
+    "!**/__pycache__/**",
+    "!**/*.pyc",
+    "!**/.DS_Store"
+  ]
+}

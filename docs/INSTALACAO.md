@@ -2,23 +2,26 @@
 
 [Codex](#codex) · [Claude Desktop](#claude-desktop) · [Claude Code](#claude-code) · [Antigravity](#antigravity) · [Cursor](#cursor)
 
-Há 236 skills em seis pacotes. Escolha um cliente e execute apenas os comandos dele. As instruções usam o Terminal do macOS, Python 3.11 ou mais recente e Git. O instalador e o exportador usam a biblioteca padrão do Python.
+Há 236 skills em seis pacotes. Escolha o cliente e execute o comando correspondente no Terminal. Os exemplos usam macOS.
 
 ## Preparação
 
-Com acesso ao repositório privado, clone-o uma vez.
+Use Node.js 18+ com npm e npx, Git e Python 3.11+. O npx chama o instalador Python incluído no pacote. No Codex, Claude Code e Antigravity, instale também a CLI do cliente escolhido.
+
+O repositório é privado. Use uma conta com permissão de leitura e Git autenticado no GitHub. Se precisar configurar o Git por HTTPS com a CLI do GitHub, execute `gh auth login` e depois `gh auth setup-git`. Não inclua tokens nos comandos.
+
+Confira o acesso e consulte as skills antes de instalar.
 
 ```sh
-git clone https://github.com/BipoXDXD/codex-skills.git
-cd codex-skills
-python3 install.py --list
+git ls-remote https://github.com/BipoXDXD/codex-skills.git refs/heads/main
+npx github:BipoXDXD/codex-skills#main --list
 ```
 
-Se já tem um checkout, entre nele e rode `git pull --ff-only`. O [README](../README.md#instalação) traz uma alternativa com GitHub CLI. Execute os comandos seguintes na raiz do checkout. A consulta `--list` funciona sem instalar a CLI do Codex.
+O npx baixa o pacote diretamente da branch `main`. Você pode executar os comandos de qualquer pasta. O npm pode pedir confirmação no primeiro uso. Para fixar uma revisão, troque `#main` por `#` seguido do hash do commit que contém o instalador npx.
 
 ## Escolha as skills
 
-Use **uma das opções** abaixo no lugar de `--all` em qualquer exemplo. Uma exportação inclui só o que foi selecionado. Selecione várias skills na mesma chamada para obter um pacote parcial com todas elas.
+Use **uma das opções** abaixo no lugar de `--all` em qualquer exemplo. Para uma seleção parcial, repita `--skill` na mesma chamada. Para verificar os pacotes e as quantidades sem instalar, acrescente `--dry-run` ao comando escolhido.
 
 | Seleção | Opção |
 |---|---|
@@ -43,18 +46,18 @@ Antes de instalar, procure o mesmo ID nas skills pessoais, nos plugins e nas pas
 Requer a [CLI com suporte a plugins](https://developers.openai.com/plugins/build/plugins). Simule a instalação e depois aplique a seleção.
 
 ```sh
-python3 install.py --all --dry-run
-python3 install.py --all
+npx github:BipoXDXD/codex-skills#main --all --dry-run
+npx github:BipoXDXD/codex-skills#main --all
 ```
 
-Para instalar somente uma skill em uma instalação nova, use `python3 install.py --skill fastapi`. Para um pacote completo, use `python3 install.py --package video`. Pedidos sucessivos se somam. Abra uma nova conversa e confira o pacote em Plugins. O [guia de atualização do Codex](../README.md#atualização) explica `--update` e os conflitos de versões anteriores.
+Para instalar somente uma skill em uma instalação nova, use `npx github:BipoXDXD/codex-skills#main --skill fastapi`. Para um pacote completo, use `npx github:BipoXDXD/codex-skills#main --package video`. Pedidos sucessivos se somam. Abra uma nova conversa e confira o pacote em Plugins. O [guia de atualização do Codex](../README.md#atualização) explica `--update` e os conflitos de versões anteriores.
 
 ## Claude Desktop
 
 Gere um ZIP por pacote. Cada arquivo contém um único plugin, com `.claude-plugin/plugin.json` na raiz, as skills selecionadas e seus recursos.
 
 ```sh
-python3 exportar.py --target claude-desktop --all --dest dist/desktop
+npx github:BipoXDXD/codex-skills#main --target claude-desktop --all --dest dist/desktop
 open dist/desktop
 ```
 
@@ -65,42 +68,37 @@ open dist/desktop
 Para gerar apenas a skill FastAPI, rode o comando abaixo e envie o arquivo `dist/desktop-fastapi/development.zip` em vez do pacote completo.
 
 ```sh
-python3 exportar.py --target claude-desktop --skill fastapi --dest dist/desktop-fastapi
+npx github:BipoXDXD/codex-skills#main --target claude-desktop --skill fastapi --dest dist/desktop-fastapi
 ```
 
 O upload envia o conteúdo à conta Claude. Revise os [termos das skills](../ORIGENS.md) e os arquivos antes de enviar. Os ZIPs são plugins de skills. A seção de extensões MCP do Desktop usa outro formato. Veja o [guia de plugins do Claude](https://claude.com/docs/plugins/overview).
 
 ## Claude Code
 
-O exportador cria um marketplace chamado `bipo-skills`. Mantenha a pasta exportada enquanto ela estiver registrada como origem local.
+Use a CLI `claude`. Este comando valida o marketplace, registra a origem local `bipo-skills` e instala os pacotes.
 
 ```sh
-python3 exportar.py --target claude-code --all --dest dist/claude-code
-claude plugin validate "$PWD/dist/claude-code" --strict
-claude plugin marketplace add "$PWD/dist/claude-code"
-for pacote in development sql design games video productivity; do
-  claude plugin install "$pacote@bipo-skills" || break
-done
+npx github:BipoXDXD/codex-skills#main --target claude-code --all
 claude plugin list
 ```
 
-Para instalar apenas SQL, substitua o laço por `claude plugin install sql@bipo-skills`. Para apenas FastAPI, gere o marketplace com `--skill fastapi` em vez de `--all` e instale `development@bipo-skills`. Registre o marketplace uma única vez. Em uma nova sessão, procure `/development:fastapi` se instalou essa skill.
+Para instalar só SQL, troque `--all` por `--package sql`. Para instalar só FastAPI, use `--skill fastapi`. Em uma nova sessão, procure `/development:fastapi` se instalou essa skill.
+
+A origem fica em `~/.claude/bipo-skills` ou em `$CLAUDE_CONFIG_DIR/bipo-skills`. Mantenha a pasta enquanto estiver registrada. Selecione os pacotes desejados na mesma chamada. Se já existir um marketplace diferente com esse nome, o instalador preserva a origem. Para gerar somente os arquivos sem registrar nada, acrescente `--dest dist/claude-code` e escolha uma pasta nova.
 
 Consulte a [referência de plugins do Claude Code](https://code.claude.com/docs/en/plugins-reference) e o [guia de skills](https://code.claude.com/docs/en/skills).
 
 ## Antigravity
 
-Use a CLI `agy` com suporte a plugins locais. A exportação gera um diretório com `plugin.json` e `skills/` para cada pacote.
+Use a CLI `agy` com suporte a plugins locais. O instalador valida os pacotes em modo estrito antes de instalá-los. Escolha uma das alternativas.
 
-```sh
-python3 exportar.py --target antigravity --all --dest dist/antigravity
-for pasta in "$PWD"/dist/antigravity/plugins/*; do
-  agy plugin validate "$pasta" --strict && agy plugin install "$pasta" || break
-done
-agy plugin list
-```
+| Seleção | Comando |
+|---|---|
+| Tudo | `npx github:BipoXDXD/codex-skills#main --target antigravity --all` |
+| Vídeo | `npx github:BipoXDXD/codex-skills#main --target antigravity --package video` |
+| PostgreSQL Migrations | `npx github:BipoXDXD/codex-skills#main --target antigravity --skill postgres-migrations` |
 
-O laço usa apenas os pacotes exportados. Para instalar só Vídeo, troque `--all` por `--package video`. Para uma skill, use `--skill postgres-migrations`. Abra uma nova sessão e confirme o plugin e a skill. Verifique também se há cópias em `~/.gemini/config/skills` ou em `.agents/skills` no projeto, conforme a [documentação do Antigravity](https://antigravity.google/docs/skills/).
+Confira o resultado com `agy plugin list` e abra uma nova sessão. Selecione as skills do mesmo pacote juntas. Se a seleção entrar em conflito com um plugin instalado, o instalador interrompe a operação. Acrescente `--dest dist/antigravity` para somente exportar em uma pasta nova. Verifique também as cópias em `~/.gemini/config/skills` ou em `.agents/skills` no projeto, conforme a [documentação do Antigravity](https://antigravity.google/docs/skills/).
 
 O Antigravity carrega até 24.000 bytes do corpo de cada `SKILL.md`. Para instruções maiores, o exportador separa uma seção em `CONTINUATION.md` na mesma pasta e inclui um link no arquivo principal. Mantenha os dois arquivos juntos. A continuação não cria uma segunda skill.
 
@@ -108,24 +106,36 @@ O Antigravity carrega até 24.000 bytes do corpo de cada `SKILL.md`. Para instru
 
 Escolha **um** destino. O exportador cria `skills/<id>/SKILL.md` e preserva os caminhos relativos para os diretórios de apoio. Passe o diretório `.cursor`, sem acrescentar `skills` ao final.
 
-Para disponibilizar o catálogo na conta local do macOS, use o diretório do usuário.
+Por padrão, o instalador usa `~/.cursor` no seu perfil.
 
 ```sh
-python3 exportar.py --target cursor --all --dest "$HOME/.cursor"
+npx github:BipoXDXD/codex-skills#main --target cursor --all
 ```
 
 Para limitar a instalação a um projeto, ajuste o caminho do projeto existente. O exemplo instala exclusivamente FastAPI.
 
 ```sh
 PROJETO="$HOME/Projetos/meu-projeto"
-test -d "$PROJETO" && python3 exportar.py --target cursor --skill fastapi --dest "$PROJETO/.cursor"
+test -d "$PROJETO" && npx github:BipoXDXD/codex-skills#main --target cursor --skill fastapi --dest "$PROJETO/.cursor"
 ```
 
 Para um pacote, use `--package sql`. Abra o projeto em uma sessão nova do Agent e procure a skill pelo ID. Se já usa `~/.agents/skills`, confira os IDs compartilhados antes de escolher `--all`. O exportador recusa colisões no destino e preserva as configurações existentes. A detecção de outras origens depende do cliente. Consulte a [documentação de skills do Cursor](https://cursor.com/docs/context/skills).
 
+## Execução local
+
+Se preferir executar o instalador diretamente do checkout, use os comandos abaixo.
+
+```sh
+git clone https://github.com/BipoXDXD/codex-skills.git
+cd codex-skills
+python3 cli.py --list
+```
+
+Substitua `npx github:BipoXDXD/codex-skills#main` por `python3 cli.py` nos exemplos. Os comandos originais `python3 install.py` para Codex e `python3 exportar.py --target ... --dest ...` para exportação também continuam disponíveis.
+
 ## Atualização e limites
 
-- Rode `git pull --ff-only` antes de atualizar. No Codex, use o instalador com `--update`. Para os demais clientes, gere uma nova seleção em uma pasta vazia com outro nome, por exemplo `dist/desktop-v2`, e confira o conteúdo antes de substituir uma instalação.
+- No Codex, repita a seleção com `--update`. Se estiver usando um checkout local, rode `git pull --ff-only` antes de atualizar. Para os demais clientes, gere uma seleção com uma nova pasta de destino, por exemplo `--dest dist/desktop-v2`, e confira o conteúdo antes de substituir uma instalação.
 - Para Claude Desktop, Claude Code e Antigravity, a pasta de saída deve ser nova. Registre apenas uma versão de cada pacote. No Cursor, se já existe uma skill, gere a nova versão em uma pasta separada e compare com a cópia local antes de substituir.
 - As exportações preservam os arquivos de ícone e os guias auxiliares. Cada cliente controla como exibe ícones, nomes e comandos. Algumas instruções citam recursos específicos do Codex. Ferramentas locais e serviços de nuvem exigem acesso no ambiente em que a skill roda.
 - Não são configurados servidores MCP, contas, SDKs ou credenciais dos serviços. Por exemplo, o fluxo de vídeo pode exigir FFmpeg, Node.js ou autenticação do Google. Confira os [requisitos](../README.md#requisitos-de-uso). Mantenha os pacotes no âmbito autorizado pelas [licenças de origem](../ORIGENS.md).

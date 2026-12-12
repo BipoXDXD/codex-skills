@@ -18,6 +18,14 @@ INDEX = Path(".agents/plugins/marketplace.json")
 MARKER = ".codex-skills-managed.json"
 KEY = re.compile(r"[a-z0-9][a-z0-9-]*")
 
+# npm omite arquivos .gitignore até dentro dos modelos. Restaure só os
+# ausentes na cópia de instalação, sem alterar o checkout ou o cache do npx.
+TEMPLATE_IGNORES = {
+    "threejs-gameplay-systems": ("assets/threejs-vite-game",
+        "node_modules/\ndist/\ntest-results/\nartifacts/\n*.log\n.DS_Store\n"),
+    "media-use": (".", "eval-report.html\n"),
+}
+
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -114,6 +122,11 @@ def compose(dest, meta, selection, packs):
         for skill in sorted(selected | helpers):
             d = where / "skills" / skill
             shutil.copytree(src / "skills" / skill, d, ignore=shutil.ignore_patterns(".DS_Store","__pycache__","*.pyc"))
+            if skill in TEMPLATE_IGNORES:
+                subdir, rules = TEMPLATE_IGNORES[skill]
+                ignore = d / subdir / ".gitignore"
+                if not ignore.exists():
+                    ignore.write_bytes(rules.encode())
             if skill not in selected:
                 (d / "SKILL.md").rename(d / "GUIDE.md")
         for skill in selected | helpers:
@@ -348,18 +361,27 @@ def install(args):
     print("Concluído. Abra uma nova conversa para carregar as skills.")
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def parser():
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("--all", action="store_true", help="Todos os pacotes e skills")
     p.add_argument("--area", action="append", default=[], help="Área completa")
     p.add_argument("--package", action="append", default=[], help="Pacote inteiro")
     p.add_argument("--skill", action="append", default=[], help="Skill individual no pacote original")
     p.add_argument("--list", action="store_true", help="Listar IDs disponíveis")
     p.add_argument("--dry-run", action="store_true", help="Ver o plano sem gravar")
-    p.add_argument("--update", action="store_true", help="Reaplicar a seleção a partir do checkout atual")
+    p.add_argument("--update", action="store_true", help="Reaplicar a seleção no Codex")
+    return p
+
+
+def parse_selection(p):
     args = p.parse_args()
     if not (args.list or args.all or args.area or args.package or args.skill):
         p.error("Selecione --list, --all, --area, --package ou --skill.")
+    return args
+
+
+def main():
+    args = parse_selection(parser())
     try:
         install(args)
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as error:

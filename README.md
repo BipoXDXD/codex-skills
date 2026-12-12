@@ -1,46 +1,55 @@
 # Skills para Codex, Claude Desktop, Claude Code, Antigravity e Cursor
 
-**236 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
+**236 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. No Codex, você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
 
 [Catálogo das 236 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador do Codex](install.py) · [Exportador](exportar.py)
 
 ## Instalação
 
+Use **npx** em qualquer pasta com Node.js 18 ou superior, Git, Python 3.11+ e acesso de leitura ao [repositório privado](docs/INSTALACAO.md#preparação). O cliente padrão é o Codex e requer a CLI `codex`. Os comandos são independentes.
+
+**Todos os pacotes**
+```sh
+npx github:BipoXDXD/codex-skills#main --all
+```
+
+**Só SQL & PostgreSQL**
+```sh
+npx github:BipoXDXD/codex-skills#main --package sql
+```
+
+**Só PostgreSQL Migrations**
+```sh
+npx github:BipoXDXD/codex-skills#main --skill postgres-migrations
+```
+
+Use `--list` para consultar os IDs e `--dry-run` para conferir uma seleção antes de instalar.
+
 | Cliente | Como instalar |
 |---|---|
-| [Codex](#codex) | Instale diretamente com a CLI do Codex. |
-| [Claude Desktop](docs/INSTALACAO.md#claude-desktop) | Gere e importe um ZIP por pacote em Plugins. |
-| [Claude Code](docs/INSTALACAO.md#claude-code) | Registre o marketplace local e instale os pacotes escolhidos. |
-| [Antigravity](docs/INSTALACAO.md#antigravity) | Gere plugins locais e instale com `agy`. |
-| [Cursor](docs/INSTALACAO.md#cursor) | Grave as skills em `.cursor/skills` no projeto ou no seu perfil. |
+| [Codex](#codex) | Use os comandos acima ou acrescente `--target codex`. |
+| [Claude Desktop](docs/INSTALACAO.md#claude-desktop) | Use `--target claude-desktop` e importe os ZIPs em Plugins. |
+| [Claude Code](docs/INSTALACAO.md#claude-code) | Use `--target claude-code` com a CLI `claude`. |
+| [Antigravity](docs/INSTALACAO.md#antigravity) | Use `--target antigravity` com a CLI `agy`. |
+| [Cursor](docs/INSTALACAO.md#cursor) | Use `--target cursor` no perfil ou acrescente `--dest .cursor` no projeto. |
 
 [Guia dos cinco clientes](docs/INSTALACAO.md) · [Seleção individual, por pacote ou completa](docs/INSTALACAO.md#escolha-as-skills)
 
-Use Python 3.11 ou superior e Git. Os exemplos usam o Terminal do macOS. Para clonar com o GitHub CLI autenticado na conta com acesso a este repositório privado, rode os comandos abaixo. Se já clonou o repositório, entre na pasta existente.
-
-```sh
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone https://github.com/BipoXDXD/codex-skills.git
-cd codex-skills
-python3 install.py --list
-```
-
-Se o Git já tem acesso ao repositório por HTTPS, basta usar `git clone https://github.com/BipoXDXD/codex-skills.git`. No Windows, substitua `python3` por `py -3.11` ou uma versão superior.
-
 ## Codex
 
-Use a CLI do Codex com o comando `codex plugin`. Os exemplos de instalação abaixo e a coluna de comandos do catálogo usam o formato do Codex. Os demais clientes usam [exportar.py](docs/INSTALACAO.md).
+O npx busca o instalador no GitHub. O download inclui o catálogo e a instalação ativa apenas a seleção pedida. Para executar a partir de uma cópia local, consulte a [alternativa com Python](docs/INSTALACAO.md#execução-local).
 
 Escolha o alcance desejado. As opções abaixo são independentes.
 
 | O que instalar | Comando |
 |---|---|
-| Todos os pacotes e as 236 skills | `python3 install.py --all` |
-| Uma área inteira | `python3 install.py --area desenvolvimento` |
-| Um pacote | `python3 install.py --package development` |
-| Dois pacotes | `python3 install.py --package sql --package development` |
-| Uma única skill | `python3 install.py --skill postgresql-code-review` |
-| Duas skills | `python3 install.py --skill postgres-migrations --skill fastapi` |
-| Simular sem gravar | `python3 install.py --all --dry-run` |
+| Todos os pacotes e as 236 skills | `npx github:BipoXDXD/codex-skills#main --all` |
+| Uma área inteira | `npx github:BipoXDXD/codex-skills#main --area desenvolvimento` |
+| Um pacote | `npx github:BipoXDXD/codex-skills#main --package development` |
+| Dois pacotes | `npx github:BipoXDXD/codex-skills#main --package sql --package development` |
+| Uma única skill | `npx github:BipoXDXD/codex-skills#main --skill postgresql-code-review` |
+| Duas skills | `npx github:BipoXDXD/codex-skills#main --skill postgres-migrations --skill fastapi` |
+| Simular sem gravar | `npx github:BipoXDXD/codex-skills#main --all --dry-run` |
 
 O nome de exibição usa a grafia do produto ou da sigla. Para instalar, use o ID estável à direita do nome no catálogo. Por exemplo, a skill **FastAPI** usa o ID `fastapi`.
 
@@ -52,16 +61,16 @@ Abra uma nova conversa no Codex e procure o nome da skill. A instalação indivi
 
 | Pacote | Skills | Comando |
 |---|---:|---|
-| [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/) | 42 | `python3 install.py --package development` |
-| [SQL & PostgreSQL](marketplaces/dados/plugins/sql/) | 8 | `python3 install.py --package sql` |
-| [Design](marketplaces/design/plugins/design/) | 16 | `python3 install.py --package design` |
-| [Games & 3D](marketplaces/jogos/plugins/games/) | 113 | `python3 install.py --package games` |
-| [Vídeo](marketplaces/video/plugins/video/) | 34 | `python3 install.py --package video` |
-| [Produtividade](marketplaces/produtividade/plugins/productivity/) | 23 | `python3 install.py --package productivity` |
+| [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/) | 42 | `npx github:BipoXDXD/codex-skills#main --package development` |
+| [SQL & PostgreSQL](marketplaces/dados/plugins/sql/) | 8 | `npx github:BipoXDXD/codex-skills#main --package sql` |
+| [Design](marketplaces/design/plugins/design/) | 16 | `npx github:BipoXDXD/codex-skills#main --package design` |
+| [Games & 3D](marketplaces/jogos/plugins/games/) | 113 | `npx github:BipoXDXD/codex-skills#main --package games` |
+| [Vídeo](marketplaces/video/plugins/video/) | 34 | `npx github:BipoXDXD/codex-skills#main --package video` |
+| [Produtividade](marketplaces/produtividade/plugins/productivity/) | 23 | `npx github:BipoXDXD/codex-skills#main --package productivity` |
 
 ## Vídeo
 
-O [pacote Vídeo](marketplaces/video/plugins/video/) reúne 34 skills com ícones próprios. Para migrar uma instalação existente, use `python3 install.py --package video --update`. As versões avulsas reconhecidas do HyperFrames e do Remotion são desativadas localmente após a validação do pacote. As atualizações das skills passam a vir deste repositório. Também é possível instalar só o grupo HyperFrames ou Remotion.
+O [pacote Vídeo](marketplaces/video/plugins/video/) reúne 34 skills com ícones próprios. Para migrar uma instalação existente, use `npx github:BipoXDXD/codex-skills#main --package video --update`. As versões avulsas reconhecidas do HyperFrames e do Remotion são desativadas localmente após a validação do pacote. As atualizações das skills passam a vir deste repositório. Também é possível instalar só o grupo HyperFrames ou Remotion.
 
 [Ver os 34 ícones e nomes](docs/video.png)
 
@@ -73,7 +82,7 @@ O [pacote Vídeo](marketplaces/video/plugins/video/) reúne 34 skills com ícone
 | Vídeo | Gemini API CLI e Gemini Omni Flash API | Comando do pacote para análise, transcrição e vídeo com Vertex AI |
 | Games & 3D | Genie 4 Live World | O SDK Python usa a Gemini Developer API com a chave da CLI no Keychain do macOS. |
 
-Para atualizar só essa família, use `python3 install.py --package gemini --update`. A CLI passa a ser chamada por `video:gemini-api-cli`. As demais seleções continuam instaladas.
+Para atualizar só essa família, use `npx github:BipoXDXD/codex-skills#main --package gemini --update`. A CLI passa a ser chamada por `video:gemini-api-cli`. As demais seleções continuam instaladas.
 
 O comando do pacote utiliza as [credenciais padrão do Google Cloud (ADC)](https://docs.cloud.google.com/gemini/platform/models/start/gcp-auth). Se ainda não houver credenciais locais, configure-as com `gcloud auth application-default login`. Defina `GOOGLE_CLOUD_PROJECT` caso queira escolher o projeto explicitamente. O Vertex AI precisa estar habilitado no projeto.
 
@@ -105,7 +114,7 @@ Uma resposta positiva confirma a visibilidade do modelo. A geração interativa 
 
 ## Notion e Obsidian
 
-O pacote **Produtividade** inclui 12 skills do Notion, sete do Obsidian e quatro de pesquisa, agenda e e-mail. Para instalar o pacote, rode `python3 install.py --package productivity`. Para escolher uma de cada aplicativo, rode `python3 install.py --skill notion-database-designer --skill obsidian-markdown`.
+O pacote **Produtividade** inclui 12 skills do Notion, sete do Obsidian e quatro de pesquisa, agenda e e-mail. Para instalar o pacote, rode `npx github:BipoXDXD/codex-skills#main --package productivity`. Para escolher uma de cada aplicativo, rode `npx github:BipoXDXD/codex-skills#main --skill notion-database-designer --skill obsidian-markdown`.
 
 - **Notion** requer uma conexão autorizada no Codex. Se já tiver um conector ou MCP ativo, reutilize-o. Para uma configuração nova, registre o servidor com `codex mcp add Notion --url https://mcp.notion.com/mcp`. Caso ainda falte autorização, use `codex mcp login Notion`. O instalador das skills não configura contas nem lê páginas.
 - **Obsidian** oferece Markdown, Bases e JSON Canvas para arquivos locais. Para usar a CLI, abra o aplicativo com a opção de CLI habilitada. Os fluxos de Obsidian Headless, Defuddle e Knap são opcionais. Se já usa o plugin avulso do Obsidian, desative a cópia avulsa no Codex para evitar repetição.
@@ -114,7 +123,7 @@ O pacote **Produtividade** inclui 12 skills do Notion, sete do Obsidian e quatro
 
 O catálogo passou de 31 para seis pacotes. Os IDs individuais das skills foram preservados. Uma chamada qualificada antiga, como `backend:fastapi`, passa a usar `development:fastapi`. No instalador, `--package backend` continua selecionando o grupo anterior de oito skills, agora dentro de Desenvolvimento. Os nomes antigos aceitos ficam em [legacy.json](docs/legacy.json).
 
-Para migrar uma instalação da versão anterior gerenciada por este script, use `python3 install.py --all --update`. Isso instala todas as 236 skills, inclusive se a instalação antiga era parcial. A migração confere os arquivos gerenciados e interrompe a operação se houver edições locais ou pacotes antigos desativados manualmente. Uma instalação personalizada que usa os mesmos marketplaces sem o marcador de gerenciamento é preservada.
+Para migrar uma instalação da versão anterior gerenciada por este script, use `npx github:BipoXDXD/codex-skills#main --all --update`. Isso instala todas as 236 skills, inclusive se a instalação antiga era parcial. A migração confere os arquivos gerenciados e interrompe a operação se houver edições locais ou pacotes antigos desativados manualmente. Uma instalação personalizada que usa os mesmos marketplaces sem o marcador de gerenciamento é preservada.
 
 ## Como o instalador funciona
 
@@ -122,26 +131,25 @@ Para migrar uma instalação da versão anterior gerenciada por este script, use
 - Pedidos sucessivos são cumulativos. Repetir o mesmo comando preserva as instalações. Pedir um pacote completo depois de uma skill individual amplia a seleção.
 - Se uma skill pessoal ativa tem o mesmo ID, desative a original no Codex antes de instalar a cópia empacotada. Confira também as originais compartilhadas em `~/.agents/skills`.
 - Uma área já gerenciada por outra fonte continua intacta. Se a seleção já está presente nela, o instalador avisa e pula essa área. Se há um conflito, interrompe a operação. Não apague uma instalação antiga para resolver conflitos sem conferir primeiro o que ela contém.
-- Os marketplaces ativos precisam de suas pastas de origem. Depois de instalar por este script, o checkout Git pode ser movido sem afetar as cópias gerenciadas. Guarde o checkout se quiser atualizar.
+- Os marketplaces ativos precisam de suas pastas de origem. Depois de instalar no Codex, as cópias gerenciadas independem do cache do npx e da pasta do checkout.
 - Para uma instalação nova, a pasta pessoal `skills/hyperframes` é dispensável para os três guias de edição deste repositório. Os auxiliares estão em `marketplaces/video/plugins/video/support/standalone/hyperframes`. Versões anteriores à 2.0.2 do pacote de edição podem depender do diretório pessoal.
 - O instalador preserva os aplicativos, os servidores MCP e as opções de seleção das skills. Não distribui tokens ou credenciais. As ferramentas externas de cada integração continuam exigindo instalação e autenticação próprias.
 
 ## Atualização
 
-No checkout usado para instalar, atualize o Git e reaplique a seleção desejada. O exemplo atualiza todos os pacotes e inclui qualquer skill nova do catálogo.
+No Codex, repita o comando com `--update`. O exemplo atualiza os seis pacotes e inclui qualquer skill nova do catálogo.
 
 ```sh
-git pull --ff-only
-python3 install.py --all --update
+npx github:BipoXDXD/codex-skills#main --all --update
 ```
 
-Para atualizar apenas um pacote inteiro, use `python3 install.py --package sql --update`. Para manter uma seleção parcial, use `python3 install.py --skill postgres-migrations --update`. A atualização conserva as outras skills selecionadas que ainda fazem parte do pacote. Skills retiradas do catálogo saem da instalação gerenciada ao atualizar o pacote. A verificação de integridade interrompe a atualização se encontrar modificações locais na área gerenciada.
+Para atualizar apenas um pacote inteiro, use `npx github:BipoXDXD/codex-skills#main --package sql --update`. Para manter uma seleção parcial, use `npx github:BipoXDXD/codex-skills#main --skill postgres-migrations --update`. A atualização conserva as outras skills selecionadas que ainda fazem parte do pacote. Skills retiradas do catálogo saem da instalação gerenciada ao atualizar o pacote. A verificação de integridade interrompe a atualização se encontrar modificações locais na área gerenciada.
 
 ## Verificação
 
-Para verificar a instalação gerenciada no perfil atual sem modificá-la, use `python3 install.py --all --dry-run`. Se houver arquivos faltando no cache, repita a seleção desejada sem `--dry-run` para reinstalá-los. Se o instalador detectar arquivos modificados, confira as mudanças antes de usar `--update`.
+Para verificar a instalação gerenciada no perfil atual sem modificá-la, use `npx github:BipoXDXD/codex-skills#main --all --dry-run`. Se houver arquivos faltando no cache, repita a seleção desejada sem `--dry-run` para reinstalá-los. Se o instalador detectar arquivos modificados, confira as mudanças antes de usar `--update`.
 
-Para executar os testes automatizados, rode o comando abaixo.
+Para executar os testes automatizados, rode o comando abaixo na raiz de uma cópia local do repositório.
 
 ```sh
 python3 -m unittest discover -s tests -v
