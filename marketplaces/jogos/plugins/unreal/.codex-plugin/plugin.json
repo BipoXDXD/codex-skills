@@ -1,0 +1,21 @@
+{
+  "name": "unreal",
+  "version": "2.0.1",
+  "description": "Blueprints, C++ e Niagara.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Unreal Engine",
+    "shortDescription": "Blueprints, C++ e Niagara",
+    "longDescription": "Blueprints, C++ e Niagara.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#27394E",
+    "composerIcon": "./assets/unreal-icon.png",
+    "logo": "./assets/unreal-icon.png",
+    "logoDark": "./assets/unreal-icon.png",
+    "composerIconDark": "./assets/unreal-icon.png"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "r3f",
+  "version": "2.0.1",
+  "description": "Cenas e física com React.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "React Three Fiber",
+    "shortDescription": "Cenas e física com React",
+    "longDescription": "Cenas e física com React.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#105B75",
+    "composerIcon": "./assets/r3f-icon.png",
+    "logo": "./assets/r3f-icon.png",
+    "logoDark": "./assets/r3f-icon.png",
+    "composerIconDark": "./assets/r3f-icon.png"
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ui Ux Pro Max"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#A33469"
+policy:
+  allow_implicit_invocation: false

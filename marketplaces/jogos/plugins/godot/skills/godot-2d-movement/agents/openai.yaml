@@ -1,0 +1,7 @@
+interface:
+  display_name: "Godot 2d Movement"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#3978AC"
+policy:
+  allow_implicit_invocation: true

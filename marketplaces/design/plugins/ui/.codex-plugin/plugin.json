@@ -1,0 +1,21 @@
+{
+  "name": "ui",
+  "version": "2.0.1",
+  "description": "UI, componentes e interação.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Design de interfaces",
+    "shortDescription": "UI, componentes e interação",
+    "longDescription": "UI, componentes e interação.",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#A33469",
+    "composerIcon": "./assets/ui-icon.png",
+    "logo": "./assets/ui-icon.png",
+    "logoDark": "./assets/ui-icon.png",
+    "composerIconDark": "./assets/ui-icon.png"
+  }
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Threejs Materials Lighting"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#11756F"
+policy:
+  allow_implicit_invocation: true

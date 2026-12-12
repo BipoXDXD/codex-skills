@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "godot",
+  "version": "2.0.1",
+  "description": "Godot 4, GDScript e C#.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Godot",
+        "shortDescription": "Godot 4, GDScript e C#",
+        "longDescription": "Godot 4, GDScript e C#.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#3978AC",
+        "composerIcon": "./assets/godot-icon.png",
+        "logo": "./assets/godot-icon.png",
+        "logoDark": "./assets/godot-icon.png",
+        "composerIconDark": "./assets/godot-icon.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+interface:
+  display_name: Impeccable
+  short_description: Use when the user wants to design, redesign, shape, critique, audit, polish, simplify,...
+  default_prompt: Use Impeccable to redesign, critique, audit, or polish this frontend.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#A33469"
+policy:
+  allow_implicit_invocation: false

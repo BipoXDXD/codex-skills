@@ -1,0 +1,10 @@
+interface:
+  display_name: Roblox Physics
+  short_description: Build secure Roblox physics and queries
+  default_prompt: Use $roblox-physics to implement and verify this Roblox physics
+    system.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#8D3545"
+policy:
+  allow_implicit_invocation: false

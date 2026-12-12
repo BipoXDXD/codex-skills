@@ -1,0 +1,10 @@
+interface:
+  display_name: Three.js Debug Profiler
+  short_description: Debug and profile Three.js games
+  default_prompt: Use $threejs-debug-profiler to reproduce this issue, fix its measured
+    cause, and verify the affected behavior.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#11756F"
+policy:
+  allow_implicit_invocation: false

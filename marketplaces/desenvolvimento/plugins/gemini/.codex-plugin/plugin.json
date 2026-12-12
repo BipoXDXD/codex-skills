@@ -1,0 +1,21 @@
+{
+  "name": "gemini",
+  "version": "2.0.1",
+  "description": "SDK, CLI, vídeo e streaming.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Gemini API",
+    "shortDescription": "SDK, CLI, vídeo e streaming",
+    "longDescription": "SDK, CLI, vídeo e streaming.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#4756A9",
+    "composerIcon": "./assets/gemini-icon.png",
+    "logo": "./assets/gemini-icon.png",
+    "logoDark": "./assets/gemini-icon.png",
+    "composerIconDark": "./assets/gemini-icon.png"
+  }
+}

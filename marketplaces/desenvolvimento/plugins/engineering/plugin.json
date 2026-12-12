@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering",
+  "version": "2.0.1",
+  "description": "Refatoração, Git e impacto.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Engenharia de software",
+        "shortDescription": "Refatoração, Git e impacto",
+        "longDescription": "Refatoração, Git e impacto.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#5748B5",
+        "composerIcon": "./assets/engineering-icon.png",
+        "logo": "./assets/engineering-icon.png",
+        "logoDark": "./assets/engineering-icon.png",
+        "composerIconDark": "./assets/engineering-icon.png"
+      }
+    }
+  }
+}

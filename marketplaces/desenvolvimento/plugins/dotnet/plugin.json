@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dotnet",
+  "version": "2.0.1",
+  "description": "C#, xUnit e Roslyn.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "C# & .NET",
+        "shortDescription": "C#, xUnit e Roslyn",
+        "longDescription": "C#, xUnit e Roslyn.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#633B9B",
+        "composerIcon": "./assets/dotnet-icon.png",
+        "logo": "./assets/dotnet-icon.png",
+        "logoDark": "./assets/dotnet-icon.png",
+        "composerIconDark": "./assets/dotnet-icon.png"
+      }
+    }
+  }
+}

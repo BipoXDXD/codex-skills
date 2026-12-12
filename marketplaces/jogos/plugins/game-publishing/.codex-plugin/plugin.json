@@ -1,0 +1,21 @@
+{
+  "name": "game-publishing",
+  "version": "2.0.1",
+  "description": "Distribuição Steam e itch.io.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Publicação de jogos",
+    "shortDescription": "Distribuição Steam e itch.io",
+    "longDescription": "Distribuição Steam e itch.io.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#7B4C25",
+    "composerIcon": "./assets/game-publishing-icon.png",
+    "logo": "./assets/game-publishing-icon.png",
+    "logoDark": "./assets/game-publishing-icon.png",
+    "composerIconDark": "./assets/game-publishing-icon.png"
+  }
+}

@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Instala o catálogo local usando o cliente oficial do Codex. Python 3.11+."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+
+ROOT = Path(__file__).resolve().parent / "marketplaces"
+HOME = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser().resolve()
+INDEX = Path(".agents/plugins/marketplace.json")
+MARKER = ".codex-skills-managed.json"
+KEY = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def catalog():
+    markets, packs, skills = {}, {}, {}
+    for area in sorted(ROOT.iterdir()):
+        if not area.is_dir() or area.name.startswith("."):
+            continue
+        meta = read(area / INDEX)
+        check(meta["name"] == area.name and KEY.fullmatch(area.name), f"Área inválida em {area}")
+        markets[area.name] = meta
+        for entry in meta["plugins"]:
+            k = entry["name"]
+            check(KEY.fullmatch(k) and k not in packs, f"Pacote repetido ou inválido: {k}")
+            check(entry["source"] == {"source":"local","path":"./plugins/"+k}, f"Fonte inválida: {k}")
+            folder = area / "plugins" / k
+            check(not folder.is_symlink() and folder.resolve().is_relative_to(ROOT), str(folder))
+            manifest = read(folder / ".codex-plugin/plugin.json")
+            check(manifest["name"] == k, f"Manifesto incorreto: {k}")
+            members = {f.parent.name for f in (folder / "skills").glob("*/SKILL.md")}
+            check(members, f"Pacote vazio: {k}")
+            packs[k] = (area.name, folder, members)
+            for name in sorted(members):
+                check(KEY.fullmatch(name) and name not in skills, f"Skill repetida ou inválida: {name}")
+                skills[name] = k
+    check(packs, "Catálogo vazio.")
+    return markets, packs, skills
+
+
+def command(*args):
+    p = subprocess.run(["codex","plugin",*args,"--json"], capture_output=True, text=True,
+                       env={**os.environ,"CODEX_HOME":str(HOME)})
+    check(p.returncode == 0, p.stderr.strip() or p.stdout.strip() or "Falha na CLI do Codex.")
+    return json.loads(p.stdout)
+
+
+def fingerprint(folder):
+    result = {}
+    for f in sorted(folder.rglob("*")):
+        check(not f.is_symlink(), f"Link inesperado: {f}")
+        if f.is_file() and f != folder / MARKER and f.name != ".DS_Store":
+            result[f.relative_to(folder).as_posix()] = hashlib.sha256(f.read_bytes()).hexdigest()
+    return result
+
+
+def compose(dest, meta, selection, packs):
+    save(dest / INDEX, {**meta, "plugins":[i for i in meta["plugins"] if i["name"] in selection]})
+    for name, selected in selection.items():
+        _, src, members = packs[name]
+        where = dest / "plugins" / name
+        check(selected and selected <= members, f"Seleção inválida em {name}")
+        check(not any(f.is_symlink() for f in src.rglob("*")), f"Link não permitido em {src}")
+        shutil.copytree(src, where, ignore=shutil.ignore_patterns("skills", ".DS_Store", "__pycache__", "*.pyc"))
+        if name == "video-editing" and not selected.intersection({"media-use","style-sampling","reverse-any-video"}):
+            shutil.rmtree(where / "support")
+        # Preserve recursos compartilhados sem registrar outras skills.
+        helpers = set()
+        if name == "godot":
+            helpers.add("godot-nodes-scenes")
+        if name == "python" and "python-design-patterns" in selected:
+            helpers.add("python-testing-patterns")
+        if name == "android" and "android-cli" not in selected:
+            helpers.add("android-cli")
+        if name == "threejs":
+            helpers.update({"threejs-game-director","threejs-aaa-graphics-builder",
+                            "threejs-gameplay-systems","threejs-qa-release"})
+        if name == "gemini" and "gemini-omni-flash-api" in selected:
+            helpers.add("gemini-api-dev")
+        for skill in sorted(selected | helpers):
+            d = where / "skills" / skill
+            shutil.copytree(src / "skills" / skill, d, ignore=shutil.ignore_patterns(".DS_Store","__pycache__","*.pyc"))
+            if skill not in selected:
+                (d / "SKILL.md").rename(d / "GUIDE.md")
+        for skill in selected:
+            f = where / "skills" / skill / "SKILL.md"
+            text = f.read_text(encoding="utf-8")
+            for helper in helpers - selected:
+                text = text.replace(f"../{helper}/SKILL.md", f"../{helper}/GUIDE.md")
+            f.write_text(text, encoding="utf-8")
+    save(dest / MARKER, {"selected":{k:sorted(v) for k,v in selection.items()}, "files":fingerprint(dest)})
+
+
+def plan(args, markets, packs, skills):
+    config = HOME / "config.toml"
+    cfg = tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
+    wanted = {}
+    for m in args.area:
+        check(m in markets, f"Área desconhecida: {m}")
+    for k in args.package:
+        check(k in packs, f"Pacote desconhecido: {k}")
+    for k, (m, _, members) in packs.items():
+        if args.all or m in args.area or k in args.package:
+            wanted.setdefault(m, {})[k] = set(members)
+    for skill in args.skill:
+        check(skill in skills, f"Skill desconhecida: {skill}")
+        k = skills[skill]
+        wanted.setdefault(packs[k][0], {}).setdefault(k,set()).add(skill)
+    off = {str(Path(s["path"]).expanduser().resolve()) for s in cfg.get("skills",{}).get("config",[])
+           if s.get("path") and s.get("enabled") is False}
+    plugins = cfg.get("plugins", {})
+    jobs = []
+    for m, request in wanted.items():
+        dest = HOME / "marketplaces" / m
+        check(not dest.is_symlink() and dest.resolve().is_relative_to(HOME), f"Destino inesperado: {dest}")
+        reg = cfg.get("marketplaces",{}).get(m)
+        if reg:
+            check(reg.get("source_type") == "local" and Path(reg["source"]).resolve() == dest,
+                  f"{m} já aponta para outra fonte. Nenhum cadastro foi substituído.")
+        if dest.exists() and not (dest / MARKER).is_file():
+            existing = all(plugins.get(f"{k}@{m}",{}).get("enabled") and
+                           all((dest / "plugins" / k / "skills" / n / "SKILL.md").is_file() for n in ns)
+                           for k, ns in request.items())
+            check(reg and existing, f"{dest} já existe e não é gerenciado por este instalador.")
+            print(f"{m} já instalado por outra fonte local. Mantido sem alterações.")
+            continue
+        state = read(dest / MARKER) if dest.exists() else {"selected":{}, "files":{}}
+        if dest.exists():
+            check(state["files"] == fingerprint(dest), f"Há edições locais em {dest}. Instalação interrompida.")
+        selected = {k:set(ns) for k,ns in state["selected"].items()}
+        for k in selected:
+            check(k in packs and packs[k][0] == m, f"Registro local inconsistente: {k}")
+        rerun = set()
+        for k,ns in request.items():
+            pid = f"{k}@{m}"
+            check(not any(i.split("@")[0] == k and i != pid and p.get("enabled",True)
+                          for i,p in plugins.items()), f"{k} já está ativo em outro marketplace.")
+            check(plugins.get(pid,{}).get("enabled") is not False, f"{pid} foi desativado manualmente.")
+            for n in ns:
+                for base in (HOME / "skills", Path.home() / ".agents/skills"):
+                    f = base / n / "SKILL.md"
+                    check(not f.exists() or str(f.resolve()) in off,
+                          f"Skill pessoal já existente: {n}. Desative a original no Codex para evitar duplicação.")
+            if not reg or not ns <= selected.get(k,set()) or not plugins.get(pid,{}).get("enabled") or args.update:
+                rerun.add(k)
+            selected.setdefault(k,set()).update(ns)
+        if rerun:
+            jobs.append((m,dest,selected,rerun,bool(reg),state))
+    return jobs
+
+
+def install(args):
+    markets, packs, skills = catalog()
+    if args.list:
+        for k,(m,_,ns) in packs.items():
+            print(f"{m} / {k} ({len(ns)})\n  " + ", ".join(sorted(ns)))
+        return
+    jobs = plan(args, markets, packs, skills)
+    if not jobs:
+        print("A seleção já está instalada.")
+        return
+    for m,_,selected,rerun,_,_ in jobs:
+        for k in sorted(rerun):
+            print(f"{k}@{m} · {len(selected[k])} skill(s)")
+    if args.dry_run:
+        return
+    check(shutil.which("codex"), "A CLI do Codex precisa estar no PATH.")
+    for m,dest,selected,rerun,registered,state in jobs:
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent,prefix=".codex-skills-") as tmp:
+            stage = Path(tmp) / m
+            compose(stage, markets[m], selected, packs)
+            if dest.exists():
+                check(fingerprint(dest)==state["files"], f"{dest} mudou durante a instalação.")
+                for existing in set(selected) - rerun:
+                    current = dest / "plugins" / existing
+                    generated = stage / "plugins" / existing
+                    if fingerprint(current) != fingerprint(generated):
+                        shutil.rmtree(generated)
+                        shutil.copytree(current, generated)
+                save(stage / MARKER, {"selected":{k:sorted(v) for k,v in selected.items()}, "files":fingerprint(stage)})
+                # Troca apenas diretórios criados pelo instalador e conferidos acima.
+                old = Path(tmp) / "previous"
+                dest.rename(old)
+                try:
+                    stage.rename(dest)
+                except BaseException:
+                    old.rename(dest)
+                    raise
+            else:
+                stage.rename(dest)
+        if not registered:
+            command("marketplace","add",str(dest))
+        for k in sorted(rerun):
+            pid = f"{k}@{m}"
+            result = command("add",pid)
+            check(result.get("pluginId")==pid, f"Resposta inesperada para {pid}.")
+            folder = HOME / "plugins/cache" / m / k / result["version"] / "skills"
+            actual = {i.parent.name for i in folder.glob("*/SKILL.md")}
+            check(actual == selected[k], f"Cache divergente em {pid}. Tente novamente com --update.")
+            print(f"OK {pid} · {len(actual)}")
+    print("Concluído. Abra uma nova conversa para carregar as skills.")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--all", action="store_true", help="Todos os pacotes e skills")
+    p.add_argument("--area", action="append", default=[], help="Área completa")
+    p.add_argument("--package", action="append", default=[], help="Pacote inteiro")
+    p.add_argument("--skill", action="append", default=[], help="Skill individual no pacote original")
+    p.add_argument("--list", action="store_true", help="Listar IDs disponíveis")
+    p.add_argument("--dry-run", action="store_true", help="Ver o plano sem gravar")
+    p.add_argument("--update", action="store_true", help="Reaplicar a seleção a partir do checkout atual")
+    args = p.parse_args()
+    if not (args.list or args.all or args.area or args.package or args.skill):
+        p.error("Selecione --list, --all, --area, --package ou --skill.")
+    try:
+        install(args)
+    except (ValueError, OSError, KeyError, subprocess.SubprocessError) as error:
+        sys.exit(f"Erro: {error}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Motion Background"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#9B4028"
+policy:
+  allow_implicit_invocation: false

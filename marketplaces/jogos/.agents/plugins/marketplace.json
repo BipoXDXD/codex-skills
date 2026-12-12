@@ -1,0 +1,116 @@
+{
+  "name": "jogos",
+  "interface": {
+    "displayName": "Jogos"
+  },
+  "plugins": [
+    {
+      "name": "godot",
+      "source": {
+        "source": "local",
+        "path": "./plugins/godot"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "unity-gameplay",
+      "source": {
+        "source": "local",
+        "path": "./plugins/unity-gameplay"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "unreal",
+      "source": {
+        "source": "local",
+        "path": "./plugins/unreal"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "roblox",
+      "source": {
+        "source": "local",
+        "path": "./plugins/roblox"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "engines",
+      "source": {
+        "source": "local",
+        "path": "./plugins/engines"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "game-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/game-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "gameplay",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gameplay"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "game-art",
+      "source": {
+        "source": "local",
+        "path": "./plugins/game-art"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    },
+    {
+      "name": "game-publishing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/game-publishing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

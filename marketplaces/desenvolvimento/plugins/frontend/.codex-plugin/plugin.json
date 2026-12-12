@@ -1,0 +1,21 @@
+{
+  "name": "frontend",
+  "version": "2.0.1",
+  "description": "React, Vite e TypeScript.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Frontend",
+    "shortDescription": "React, Vite e TypeScript",
+    "longDescription": "React, Vite e TypeScript.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#095F7F",
+    "composerIcon": "./assets/frontend-icon.png",
+    "logo": "./assets/frontend-icon.png",
+    "logoDark": "./assets/frontend-icon.png",
+    "composerIconDark": "./assets/frontend-icon.png"
+  }
+}

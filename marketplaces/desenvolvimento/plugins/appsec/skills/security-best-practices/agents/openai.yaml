@@ -1,0 +1,9 @@
+interface:
+  display_name: "Security Best Practices"
+  short_description: "Security reviews and secure-by-default guidance"
+  default_prompt: "Review this codebase for security best practices and suggest secure-by-default improvements."
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#822E41"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,21 @@
+{
+  "name": "gameplay",
+  "version": "2.0.1",
+  "description": "IA, controles, física e saves.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Programação de jogos",
+    "shortDescription": "IA, controles, física e saves",
+    "longDescription": "IA, controles, física e saves.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#304EAB",
+    "composerIcon": "./assets/gameplay-icon.png",
+    "logo": "./assets/gameplay-icon.png",
+    "logoDark": "./assets/gameplay-icon.png",
+    "composerIconDark": "./assets/gameplay-icon.png"
+  }
+}

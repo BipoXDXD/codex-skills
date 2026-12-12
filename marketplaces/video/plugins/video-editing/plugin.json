@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "video-editing",
+  "version": "2.0.2",
+  "description": "FFmpeg, ritmo e referências.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Edição de vídeo",
+        "shortDescription": "FFmpeg, ritmo e referências",
+        "longDescription": "FFmpeg, ritmo e referências.",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#B3441F",
+        "composerIcon": "./assets/video-editing-icon.png",
+        "logo": "./assets/video-editing-icon.png",
+        "logoDark": "./assets/video-editing-icon.png",
+        "composerIconDark": "./assets/video-editing-icon.png"
+      }
+    }
+  }
+}

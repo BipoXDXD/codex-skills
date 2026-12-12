@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dotnet Best Practices"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#633B9B"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,21 @@
+{
+  "name": "sql",
+  "version": "2.0.1",
+  "description": "Consultas, revisão e migrações.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SQL & PostgreSQL",
+    "shortDescription": "Consultas, revisão e migrações",
+    "longDescription": "Consultas, revisão e migrações.",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#176590",
+    "composerIcon": "./assets/sql-icon.png",
+    "logo": "./assets/sql-icon.png",
+    "logoDark": "./assets/sql-icon.png",
+    "composerIconDark": "./assets/sql-icon.png"
+  }
+}

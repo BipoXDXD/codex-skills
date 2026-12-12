@@ -1,0 +1,11 @@
+*.md text eol=lf
+*.yaml text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.png binary
+*.mp3 binary
+*.ttf binary
+*.jpg binary
+
+*.cmd text eol=crlf

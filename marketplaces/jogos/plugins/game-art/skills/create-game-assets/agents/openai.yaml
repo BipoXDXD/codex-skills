@@ -1,0 +1,9 @@
+interface:
+  display_name: "Create Game Assets"
+  short_description: "Direct cohesive production-ready game art"
+  default_prompt: "Use $create-game-assets to define an art direction and build a consistent sprite set for my game."
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#904674"
+policy:
+  allow_implicit_invocation: true

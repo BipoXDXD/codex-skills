@@ -1,0 +1,7 @@
+interface:
+  display_name: "Rpg"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#7440BA"
+policy:
+  allow_implicit_invocation: false

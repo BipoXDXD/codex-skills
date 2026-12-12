@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "devops",
+  "version": "2.0.1",
+  "description": "Docker, CI/CD e proxy reverso.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DevOps",
+        "shortDescription": "Docker, CI/CD e proxy reverso",
+        "longDescription": "Docker, CI/CD e proxy reverso.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#18658C",
+        "composerIcon": "./assets/devops-icon.png",
+        "logo": "./assets/devops-icon.png",
+        "logoDark": "./assets/devops-icon.png",
+        "composerIconDark": "./assets/devops-icon.png"
+      }
+    }
+  }
+}

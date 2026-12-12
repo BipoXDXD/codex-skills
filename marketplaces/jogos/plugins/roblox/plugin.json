@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "roblox",
+  "version": "2.0.1",
+  "description": "Luau, persistência e rede.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Roblox Studio",
+        "shortDescription": "Luau, persistência e rede",
+        "longDescription": "Luau, persistência e rede.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#8D3545",
+        "composerIcon": "./assets/roblox-icon.png",
+        "logo": "./assets/roblox-icon.png",
+        "logoDark": "./assets/roblox-icon.png",
+        "composerIconDark": "./assets/roblox-icon.png"
+      }
+    }
+  }
+}

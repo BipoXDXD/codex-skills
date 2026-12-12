@@ -1,0 +1,10 @@
+interface:
+  display_name: Three.js Game Director
+  short_description: Orchestrate complete Three.js games
+  default_prompt: Use $threejs-game-director to build or improve this game, preserve
+    my scope, and route the relevant specialists automatically.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#11756F"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,21 @@
+{
+  "name": "unity-gameplay",
+  "version": "2.0.1",
+  "description": "C#, cenas, física e builds.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Unity Gameplay",
+    "shortDescription": "C#, cenas, física e builds",
+    "longDescription": "C#, cenas, física e builds.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#394561",
+    "composerIcon": "./assets/unity-gameplay-icon.png",
+    "logo": "./assets/unity-gameplay-icon.png",
+    "logoDark": "./assets/unity-gameplay-icon.png",
+    "composerIconDark": "./assets/unity-gameplay-icon.png"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "game-design",
+  "version": "2.0.1",
+  "description": "Gêneros, níveis e protótipos.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Game Design",
+    "shortDescription": "Gêneros, níveis e protótipos",
+    "longDescription": "Gêneros, níveis e protótipos.",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#7440BA",
+    "composerIcon": "./assets/game-design-icon.png",
+    "logo": "./assets/game-design-icon.png",
+    "logoDark": "./assets/game-design-icon.png",
+    "composerIconDark": "./assets/game-design-icon.png"
+  }
+}

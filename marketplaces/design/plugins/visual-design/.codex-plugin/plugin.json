@@ -1,0 +1,21 @@
+{
+  "name": "visual-design",
+  "version": "2.0.1",
+  "description": "Composição e peças visuais.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Design gráfico",
+    "shortDescription": "Composição e peças visuais",
+    "longDescription": "Composição e peças visuais.",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#9B455C",
+    "composerIcon": "./assets/visual-design-icon.png",
+    "logo": "./assets/visual-design-icon.png",
+    "logoDark": "./assets/visual-design-icon.png",
+    "composerIconDark": "./assets/visual-design-icon.png"
+  }
+}

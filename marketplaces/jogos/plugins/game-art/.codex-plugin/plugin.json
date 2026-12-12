@@ -1,0 +1,21 @@
+{
+  "name": "game-art",
+  "version": "2.0.1",
+  "description": "Assets, HUD, áudio e shaders.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Arte e áudio para jogos",
+    "shortDescription": "Assets, HUD, áudio e shaders",
+    "longDescription": "Assets, HUD, áudio e shaders.",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#904674",
+    "composerIcon": "./assets/game-art-icon.png",
+    "logo": "./assets/game-art-icon.png",
+    "logoDark": "./assets/game-art-icon.png",
+    "composerIconDark": "./assets/game-art-icon.png"
+  }
+}

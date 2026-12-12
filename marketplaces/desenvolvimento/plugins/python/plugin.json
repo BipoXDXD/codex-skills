@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "python",
+  "version": "2.0.1",
+  "description": "Padrões, pytest e cobertura.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Python",
+        "shortDescription": "Padrões, pytest e cobertura",
+        "longDescription": "Padrões, pytest e cobertura.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#215691",
+        "composerIcon": "./assets/python-icon.png",
+        "logo": "./assets/python-icon.png",
+        "logoDark": "./assets/python-icon.png",
+        "composerIconDark": "./assets/python-icon.png"
+      }
+    }
+  }
+}

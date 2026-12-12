@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "android",
+  "version": "2.0.1",
+  "description": "Dispositivos e Compose.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Android",
+        "shortDescription": "Dispositivos e Compose",
+        "longDescription": "Dispositivos e Compose.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#1C7158",
+        "composerIcon": "./assets/android-icon.png",
+        "logo": "./assets/android-icon.png",
+        "logoDark": "./assets/android-icon.png",
+        "composerIconDark": "./assets/android-icon.png"
+      }
+    }
+  }
+}
