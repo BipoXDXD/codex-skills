@@ -1,6 +1,6 @@
 {
   "name": "games",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Motores de jogos e 3D na web.",
   "skills": "./skills/",
   "interface": {

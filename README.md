@@ -51,7 +51,7 @@ Abra uma nova conversa no Codex e procure o nome da skill. A instalação indivi
 |---|---|---|
 | Desenvolvimento | Gemini API Development e Gemini Live API Development | Exemplos de integração com Vertex AI e credenciais locais do Google Cloud |
 | Vídeo | Gemini API CLI e Gemini Omni Flash API | Comando do pacote para análise, transcrição e vídeo com Vertex AI |
-| Games & 3D | Genie 4 Live World | Exige acesso separado à Gemini Developer API. A disponibilidade no Vertex AI não foi confirmada. |
+| Games & 3D | Genie 4 Live World | O SDK Python usa a Gemini Developer API com a chave da CLI no Keychain do macOS. |
 
 Para atualizar só essa família, use `python3 install.py --package gemini --update`. A CLI passa a ser chamada por `video:gemini-api-cli`. As demais seleções continuam instaladas.
 
@@ -69,6 +69,19 @@ VERTEX="${CODEX_HOME:-$HOME/.codex}/marketplaces/video/plugins/video/support/cod
 ```
 
 O comando `check` consulta apenas metadados. A geração e a análise podem consumir créditos. O script usa o endpoint global para Omni, aceita arquivos locais ou referências autorizadas em `gs://` e salva o resultado localmente. Consulte as [opções de mídia do Vertex AI](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references). O binário oficial [gemini-api](https://github.com/google-gemini/gemini-api-cli) é opcional e usa a Gemini Developer API com autenticação própria.
+
+### Genie 4 no macOS
+
+O [Genie 4](https://aistudio.google.com/docs/genie.md) usa a Gemini Developer API. Com o ambiente Python acima e a [CLI oficial](https://github.com/google-gemini/gemini-api-cli) instalada, confira a origem da credencial com `gemini-api whoami`. Se faltar a chave, use `gemini-api auth login` no Terminal e salve-a no Keychain. O script do pacote lê o item em memória ao criar o cliente Python. Não é preciso exportar a chave nem gravá-la no repositório.
+
+Para testar somente a consulta ao modelo, execute o comando abaixo.
+
+```sh
+GENIE="${CODEX_HOME:-$HOME/.codex}/marketplaces/jogos/plugins/games/skills/genie-4-live-world/scripts"
+"$HOME/.local/share/codex-gemini/bin/python" -I -B "$GENIE/genie_client.py"
+```
+
+Uma resposta positiva confirma a visibilidade do modelo. A geração interativa requer acesso pago e cota disponível. A autenticação do Vertex AI usada pelo pacote Vídeo permanece separada.
 
 ## Notion e Obsidian
 

@@ -3,11 +3,15 @@ name: genie-4-live-world
 description: Use this skill when building real-time interactive world generation and simulation apps with Genie 4 (models/genie-4) over the Live Interactions API (interactions.connect via WebRTC or WebSocket), or migrating early-access raw WebRTC/WebSocket world-model prototypes to the google-genai and @google/genai SDKs. Covers ephemeral auth tokens (interactions.auth_tokens / interactions.authTokens), world_setup initialization from text and/or reference images, keyboard and action controls (user_action), mid-session prompt steering, continuous 16:9 24 fps video + 48 kHz stereo audio streaming, and session lifecycle (complete vs detach). Don't use for clip-based video generation (use gemini-omni-flash-api) or conversational voice Live API (use gemini-live-api-dev).
 ---
 
-## Codex availability check
-
-This is a Games & 3D workflow for interactive worlds. The Vertex AI catalog check did not confirm `genie-4`. Treat this flow as Gemini Developer API only until Google documents support for the exact model and streaming protocol on Vertex AI. Check access on the server before creating a session. If no authorized Developer API credential is available, stop before generation and explain what is missing. Never pass ADC tokens to the browser or substitute a video generator for an interactive world.
-
 # Genie 4 Interactive World Skill
+
+## Codex on macOS
+
+Use the Gemini Developer API for Genie 4. From this skill's directory run the metadata check with `"$HOME/.local/share/codex-gemini/bin/python" -I -B scripts/genie_client.py`. This checks SDK support and model visibility only. It does not start an interaction or test billing.
+
+For local Python backends, import `create_client` from [genie_client.py](scripts/genie_client.py) with this skill's scripts directory on the Python import path. The helper uses the current Gemini API CLI login from macOS Keychain at runtime and targets the official Gemini Developer API. No shell export is needed. If the item is missing, check `gemini-api whoami` and use `gemini-api auth login` in Terminal when needed. Do not print the key, store it in a project or send it to a browser. Outside macOS the helper uses the SDK's normal Developer API configuration.
+
+Vertex AI ADC is separate. Never start a paid session as a connectivity check. For browser clients, mint a short-lived token on the server. The Node.js example below assumes a separately configured server environment.
 
 ## Overview
 
@@ -220,9 +224,9 @@ export async function startWorld(
 ```python
 import asyncio
 import base64
-from google import genai
+from genie_client import create_client  # From the skill's scripts directory
 
-client = genai.Client(http_options={"api_version": "v1beta"})
+client = create_client()
 
 
 async def run_genie_world() -> None:
