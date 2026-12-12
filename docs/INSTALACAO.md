@@ -8,12 +8,9 @@ Há 236 skills em seis pacotes. Escolha o cliente e execute o comando correspond
 
 Use Node.js 18+ com npm e npx, Git e Python 3.11+. O npx chama o instalador Python incluído no pacote. No Codex, Claude Code e Antigravity, instale também a CLI do cliente escolhido.
 
-O repositório é privado. Use uma conta com permissão de leitura e Git autenticado no GitHub. Se precisar configurar o Git por HTTPS com a CLI do GitHub, execute `gh auth login` e depois `gh auth setup-git`. Não inclua tokens nos comandos.
-
-Confira o acesso e consulte as skills antes de instalar.
+Para consultar o catálogo público, execute o comando abaixo sem incluir tokens ou credenciais.
 
 ```sh
-git ls-remote https://github.com/BipoXDXD/codex-skills.git refs/heads/main
 npx github:BipoXDXD/codex-skills#main --list
 ```
 

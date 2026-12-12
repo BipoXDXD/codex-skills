@@ -1,6 +1,6 @@
 # Origens e licenças
 
-Esta coleção privada reúne pacotes locais e materiais de terceiros. Cada arquivo mantém seus próprios termos. Há itens sem licença de redistribuição identificada. Não publique o conjunto sem conferir os direitos de cada componente.
+Esta coleção reúne pacotes locais e materiais de terceiros. Cada arquivo mantém seus próprios termos. Há itens sem licença de redistribuição identificada. Não publique o conjunto sem conferir os direitos de cada componente.
 
 Os identificadores abaixo vêm dos registros locais de origem. A lista distingue a procedência registrada de uma eventual validação pelo autor.
 

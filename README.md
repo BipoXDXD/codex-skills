@@ -6,7 +6,7 @@
 
 ## Instalação
 
-Use **npx** em qualquer pasta com Node.js 18 ou superior, Git, Python 3.11+ e acesso de leitura ao [repositório privado](docs/INSTALACAO.md#preparação). O cliente padrão é o Codex e requer a CLI `codex`. Os comandos são independentes.
+Use **npx** em qualquer pasta com Node.js 18 ou superior, Git e Python 3.11+. O cliente padrão é o Codex e requer a CLI `codex`. Confira os [pré-requisitos de cada cliente](docs/INSTALACAO.md#preparação). Os comandos são independentes.
 
 **Todos os pacotes**
 ```sh
