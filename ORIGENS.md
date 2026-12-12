@@ -23,7 +23,6 @@ Os guias do Notion foram adaptados do [Notion Cookbook](https://github.com/maken
 | [E2E Testing Patterns](marketplaces/desenvolvimento/plugins/development/skills/e2e-testing-patterns/SKILL.md) | Coleção compartilhada | Não indicada |
 | [FastAPI](marketplaces/desenvolvimento/plugins/development/skills/fastapi/SKILL.md) | Coleção compartilhada | Não indicada |
 | [FastAPI Patterns](marketplaces/desenvolvimento/plugins/development/skills/fastapi-patterns/SKILL.md) | Coleção compartilhada | Não indicada |
-| [Gemini API CLI](marketplaces/desenvolvimento/plugins/development/skills/gemini-api-cli/SKILL.md) | gemini-api | Não indicada |
 | [Gemini API Development](marketplaces/desenvolvimento/plugins/development/skills/gemini-api-dev/SKILL.md) | gemini-api | Não indicada |
 | [Gemini Live API Development](marketplaces/desenvolvimento/plugins/development/skills/gemini-live-api-dev/SKILL.md) | gemini-api | Não indicada |
 | [Go Code Style](marketplaces/desenvolvimento/plugins/development/skills/golang-code-style/SKILL.md) | Coleção compartilhada | MIT |
@@ -197,6 +196,7 @@ Os guias do Notion foram adaptados do [Notion Cookbook](https://github.com/maken
 | [Beat Sync Editing](marketplaces/video/plugins/video/skills/beat-sync-editing/SKILL.md) | motion-design-skills | Não indicada |
 | [Color in Motion](marketplaces/video/plugins/video/skills/color-motion/SKILL.md) | motion-design-skills | Não indicada |
 | [FFmpeg](marketplaces/video/plugins/video/skills/ffmpeg/SKILL.md) | motion-design-skills | Não indicada |
+| [Gemini API CLI](marketplaces/video/plugins/video/skills/gemini-api-cli/SKILL.md) | gemini-api | Não indicada |
 | [Gemini Omni Flash API](marketplaces/video/plugins/video/skills/gemini-omni-flash-api/SKILL.md) | gemini-api | Não indicada |
 | [HyperFrames Media](marketplaces/video/plugins/video/skills/media-use/SKILL.md) | hyperframes | Não indicada |
 | [HyperFrames Reverse Any Video](marketplaces/video/plugins/video/skills/reverse-any-video/SKILL.md) | hyperframes | Não indicada |

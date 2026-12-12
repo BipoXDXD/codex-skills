@@ -3,6 +3,28 @@ name: gemini-api-dev
 description: Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, interactive world simulation (Genie 4), speech generation (TTS), voice design, voice replication, voice remixing, music generation, streaming responses, background research tasks, function calling, structured output, calibrated decisions (yes/no, choice, rubric scoring), or migrating from the old generateContent API. Covers SDK usage and best practices for Gemini models and agents in Python and TypeScript.
 ---
 
+## Codex on Google Cloud
+
+For a new backend, prefer Vertex AI with Application Default Credentials (ADC). Preserve an application's explicitly chosen backend. Use the local Python environment at `~/.local/share/codex-gemini/bin/python` if installed. Use the project's own environment for application dependencies. Resolve credentials at runtime. Keep credentials on the server and out of source files, client bundles and logs. If a model or operation is unavailable, report the limitation before changing providers or models.
+
+```python
+import os
+import google.auth
+from google import genai
+
+credentials, project = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+project = project or getattr(credentials, "quota_project_id", None)
+if not project:
+    raise RuntimeError("Set GOOGLE_CLOUD_PROJECT for this process.")
+location = os.getenv("GOOGLE_CLOUD_LOCATION") or "global"
+client = genai.Client(vertexai=True, credentials=credentials, project=project,
+                      location=location, http_options={"api_version": "v1beta1"})
+```
+
+On Node.js servers use `new GoogleGenAI({vertexai: true, project, location, httpOptions: {apiVersion: "v1beta1"}})` with ADC and the intended project and location. The provider-specific examples below target the Gemini Developer API. Its API key, model IDs, Files API and `v1beta` settings do not automatically carry over to Vertex AI.
+
+For text and multimodal analysis use `client.models.generate_content` with a supported Vertex model. For video generation use the Vídeo package's Gemini Omni Flash API skill. Verify model availability in the [Google Cloud catalog](https://docs.cloud.google.com/gemini/platform/models/google-models) before using model-specific features. For operations using the Interactions API, prefer stateless requests with `store=False`.
+
 # Gemini API Development Skill
 
 ## Critical Rules (Always Apply)

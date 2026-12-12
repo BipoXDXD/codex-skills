@@ -88,10 +88,15 @@ def compose(dest, meta, selection, packs):
         check(selected and selected <= members, f"Seleção inválida em {name}")
         check(not any(f.is_symlink() for f in src.rglob("*")), f"Link não permitido em {src}")
         shutil.copytree(src, where, ignore=shutil.ignore_patterns("skills", ".DS_Store", "__pycache__", "*.pyc"))
-        if name == "video" and not selected.intersection({"media-use","style-sampling","reverse-any-video"}):
-            shutil.rmtree(where / "support")
+        if name == "video":
+            if not selected.intersection({"media-use","style-sampling","reverse-any-video"}):
+                shutil.rmtree(where / "support/standalone")
+            if not selected.intersection({"gemini-api-cli", "gemini-omni-flash-api"}):
+                (where / "support/codex_vertex.py").unlink()
         # Preserve recursos compartilhados sem registrar outras skills.
         helpers = set()
+        if "gemini-api-cli" in selected:
+            helpers.add("gemini-omni-flash-api")
         if any(n.startswith("godot-") for n in selected):
             helpers.add("godot-nodes-scenes")
         if "python-design-patterns" in selected:
@@ -132,6 +137,18 @@ def plan(args, markets, packs, skills):
         check(skill in skills, f"Skill desconhecida: {skill}")
         k = skills[skill]
         wanted.setdefault(packs[k][0], {}).setdefault(k,set()).add(skill)
+    # Uma atualização parcial não deve duplicar nem perder a CLI movida para Vídeo.
+    old = HOME / "marketplaces/desenvolvimento" / MARKER
+    if old.is_file() and ("desenvolvimento" in wanted or
+                          "gemini-api-cli" in wanted.get("video", {}).get("video", set())):
+        previous = set(read(old)["selected"].get("development", []))
+        if "gemini-api-cli" in previous:
+            check(args.update, "Para mover Gemini API CLI para Vídeo, use --update.")
+            current = previous & packs["development"][2]
+            if "desenvolvimento" not in wanted:
+                check(current, "Atualize com --package development --package video --update.")
+                wanted["desenvolvimento"] = {"development": current}
+            wanted.setdefault("video", {}).setdefault("video", set()).add("gemini-api-cli")
     off = {str(Path(s["path"]).expanduser().resolve()) for s in cfg.get("skills",{}).get("config",[])
            if s.get("path") and s.get("enabled") is False}
     plugins = cfg.get("plugins", {})

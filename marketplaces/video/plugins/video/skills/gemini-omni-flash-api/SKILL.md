@@ -3,6 +3,14 @@ name: gemini-omni-flash-api
 description: Use this skill for generative video editing, text-to-video, image- and video-referenced video generation, first-frame-to-video, first-and-last-frame transitions, and video extensions using Gemini Omni 1.2 Flash (gemini-omni-1.2-flash) via the official google-genai SDK. Includes workflows for pre-processing/optimizing high-resolution or long source videos with ffmpeg, stripping audio for full sound regeneration, and handling turn-by-turn video editing and parallel execution.
 ---
 
+## Codex on Vertex AI
+
+Run `"$HOME/.local/share/codex-gemini/bin/python" -B scripts/video/generate_video.py` with the arguments below from this skill's directory. Alternatively use your project Python with `google-genai==3.9.0`. The default is Vertex AI with local ADC and the global Omni endpoint. Check metadata only with `"$HOME/.local/share/codex-gemini/bin/python" -B ../../support/codex_vertex.py check`. No generation is performed by this check.
+
+Supply local files directly as inline data or use existing authorized `gs://` inputs. For large references prefer Cloud Storage. The script requests inline output, writes it locally and uses stateless interactions. To continue a video use `--video` or `--extend` with the saved file. Files API IDs, `upload_file.py` and previous interaction IDs belong to the separate Developer API path. Use that path only when explicitly selected with `CODEX_GEMINI_BACKEND=developer` and a configured key. Never switch automatically on a Vertex error.
+
+[Vertex video inputs and output options](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references)
+
 # Gemini Omni Flash Skill
 
 This skill uses the Gemini Omni 1.2 Flash model (`gemini-omni-1.2-flash`) to perform text-to-video generation, image-to-video generation (first-frame and two-frame keyframe transitions), reference-to-video (R2V) generation, video extensions (3s–10s per turn, up to 30s total), and video editing. For real-time interactive 3D/video world simulation (`models/genie-4` over `interactions.connect()`), use the **`google-gemini/genie-4-live-world`** skill instead.
@@ -24,7 +32,7 @@ This skill uses the Gemini Omni 1.2 Flash model (`gemini-omni-1.2-flash`) to per
 1. **Analyze request**: Determine the target workflow (text-to-video, first-frame-to-video, two-frame keyframe transition, video extension, video editing, or reference-to-video generation) and inspect any input media assets.
 2. **Run SDK scripts**:
 
-   * Directly run the appropriate utility (`scripts/video/generate_video.py` or `scripts/upload_file.py`).
+   * Run the generation script with the configured Python interpreter. Only use the standalone uploader with the Developer API.
    * Configure settings like `--aspect-ratio` (`16:9` default, `9:16`), `--resolution` (`360p`, `720p` default, `1080p`, `4k`), and `--duration` (integer from `3` to `15` seconds, default `10`; `3` to `10` seconds when combining `--first-frame` and `--last-frame` or extending). *Note: `4k` requests take longer to generate.*
 
 3. **Retrieve and process output**: Outputs are saved to the local filesystem (e.g. `media/`). Report back the completed media path to the user.
@@ -38,16 +46,13 @@ This skill uses the Gemini Omni 1.2 Flash model (`gemini-omni-1.2-flash`) to per
 
 ## Dependencies and Prerequisites
 
-* **Python SDK (`google-genai`)**: Requires `google-genai >= 2.30.1` (Python) to support the current `interactions` steps schema, output helpers (`interaction.output_video`), and full video output resolution configuration (`360p`, `720p`, `1080p`, `4k`). Install or upgrade using:
+* **Python SDK (`google-genai`)**: Requires `google-genai == 3.9.0` (Python) to support the current `interactions` steps schema, output helpers (`interaction.output_video`), and full video output resolution configuration (`360p`, `720p`, `1080p`, `4k`). Install or upgrade using:
   ```bash
-  pip install -U google-genai
+  pip install google-genai==3.9.0
   ```
 * **Python Runtime**: Requires **Python >= 3.10** (for compatibility with modern `google-genai` SDK types and methods).
 * **ffmpeg & ffprobe**: `prep_video.py`, `inspect_video.py`, and `generate_video.py` (when stripping audio via `--strip-audio`) require `ffmpeg` and `ffprobe` binaries installed and available in your system `PATH`.
-* **API Key**: Set the `GEMINI_API_KEY` environment variable:
-  ```bash
-  export GEMINI_API_KEY="your-api-key"
-  ```
+* **Authentication**: Local Google ADC for Vertex AI. Only the optional Developer API mode needs `GEMINI_API_KEY`.
 
 ## Available scripts
 
@@ -59,7 +64,7 @@ Use the following Python scripts to upload media with the Files API, prepare inp
    ./scripts/upload_file.py path/to/image.png
    ```
 
-2. **[generate_video.py](scripts/video/generate_video.py)**: Performs end-to-end video generation and downloads the output video. It detects and uploads local media references (images or videos) before calling the Interactions API.
+2. **[generate_video.py](scripts/video/generate_video.py)**: Performs end-to-end video generation and downloads the output video. On Vertex AI it embeds local files directly. On the Developer API it uploads them first.
 
    * **Text to video (3s–15s, default 10s)**:
 

@@ -39,9 +39,13 @@ class CatalogTest(unittest.TestCase):
                             "csharp-lsp":"C# LSP (Roslyn)", "ffmpeg":"FFmpeg", "sql-code-review":"SQL Code Review",
                             "github-actions-advanced":"Advanced GitHub Actions", "threejs-gltf-loading":"Three.js glTF Loading"}.items():
             self.assertEqual(titles[n], expected)
-        for k, expected_count in {"games":113, "design":16, "video":15, "development":43,
+        for k, expected_count in {"games":113, "design":16, "video":16, "development":42,
                                   "sql":8, "productivity":23}.items():
             self.assertEqual(len(packs[k][2]), expected_count)
+        self.assertEqual({n: skills[n] for n in install.read(REPO/"docs/legacy.json")["gemini"]},
+                         {"gemini-api-dev":"development", "gemini-live-api-dev":"development",
+                          "gemini-api-cli":"video", "gemini-omni-flash-api":"video",
+                          "genie-4-live-world":"games"})
         for alias, members in install.read(REPO/"docs/legacy.json").items():
             self.assertNotIn(alias, packs)
             self.assertTrue(set(members) <= set(skills))
@@ -61,6 +65,9 @@ class CatalogTest(unittest.TestCase):
                 if n in {"media-use", "reverse-any-video", "style-sampling"}:
                     launch = folder / "../../support/standalone/hyperframes/scripts/plugin-cli.mjs"
                     self.assertTrue(launch.is_file())
+                if n in {"gemini-api-cli","gemini-omni-flash-api"}:
+                    self.assertTrue((folder / "../../support/codex_vertex.py").is_file())
+                    self.assertTrue((folder / "../gemini-omni-flash-api/scripts/video/generate_video.py").is_file())
                 if n.startswith("godot-"):
                     self.assertTrue((folder / "../godot-nodes-scenes/scripts/check_godot_project.py").is_file())
                 shutil.rmtree(dest)
@@ -105,6 +112,21 @@ class InstallTest(unittest.TestCase):
         self.run_cli("--skill","pytest-coverage","--update")
         self.assertEqual({p.name for p in folder.iterdir()}, {"fastapi","pytest-coverage"})
         self.assertEqual(install.display_name(folder / "pytest-coverage"), "Pytest Coverage")
+
+    def test_move_gemini_cli(self):
+        self.run_cli("--skill","fastapi")
+        area = self.codex / "marketplaces/desenvolvimento"
+        folder = area / "plugins/development/skills"
+        cli = "gemini-api-cli"
+        shutil.copytree(install.catalog()[1]["video"][1]/"skills"/cli, folder/cli)
+        state = install.read(area / install.MARKER)
+        state["selected"]["development"].append(cli)
+        state["files"] = install.fingerprint(area)
+        install.save(area / install.MARKER, state)
+        self.run_cli("--skill",cli,"--update")
+        self.assertEqual({p.name for p in folder.iterdir()}, {"fastapi"})
+        self.assertEqual(len(list((self.codex/"plugins/cache").glob("*/*/*/skills/*/SKILL.md"))), 2)
+        self.assertTrue((self.codex/"marketplaces/video/plugins/video/skills"/cli/"SKILL.md").is_file())
 
     def test_incremental(self):
         self.run_cli("--skill","postgres-migrations")

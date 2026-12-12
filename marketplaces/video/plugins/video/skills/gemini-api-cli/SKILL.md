@@ -3,6 +3,16 @@ name: gemini-api-cli
 description: Call the Gemini API from the shell with gemini-api. Use for media generation (images, TTS, music, video), file and YouTube analysis, audio/video transcription, Deep Research, and sandboxed agents.
 ---
 
+## Codex command routing
+
+Use the packaged Vertex AI command first for supported media workflows. From this skill's directory, set `PY="$HOME/.local/share/codex-gemini/bin/python"` or use a Python environment with `google-genai==3.9.0`. ADC resolves the project at runtime. Use `GOOGLE_CLOUD_PROJECT` to select a project explicitly.
+
+- Check metadata without inference with `"$PY" -B ../../support/codex_vertex.py check`.
+- For transcription, media analysis and text generation use `"$PY" -B ../../support/codex_vertex.py analyze "Your prompt" --file /path/to/media`. Omit the file for text only. Choose a supported model with `--model`.
+- For Omni video generation or editing run `"$PY" -B ../../support/codex_vertex.py video --help` for the supported options. This uses the same ADC flow as the Gemini Omni Flash API skill.
+
+Only check and help are diagnostic. Generation and analysis may incur costs. Use the official `gemini-api` binary below only for explicitly requested Developer API workflows with separate credentials. Never forward Vertex credentials to it. If the requested operation is unavailable on Vertex, explain the limitation instead of switching providers automatically. Use `command -v gemini-api` before considering installation.
+
 The `gemini-api` CLI exposes every Gemini API resource as a shell subcommand. Compared to `curl`: media and transcription commands decode output to disk and print only the file path, `-i` attaches local files or `files/<id>` URIs, `--jq` extracts fields in-process (raw strings by default, no external `jq`), `--dry-run` previews redacted HTTP requests offline, and list endpoints auto-paginate with `--all` (cap pages with `--max-pages N`; `--page-size` sets server page size).
 
 ## CLI vs SDK

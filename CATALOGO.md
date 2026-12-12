@@ -6,7 +6,7 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 
 ## [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/)
 
-**43 skills** · FastAPI, Spring Boot, E2E e LSP.
+**42 skills** · FastAPI, Spring Boot, E2E e LSP.
 
 `python3 install.py --package development`
 
@@ -23,7 +23,6 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 | [E2E Testing Patterns](marketplaces/desenvolvimento/plugins/development/skills/e2e-testing-patterns/SKILL.md) | `python3 install.py --skill e2e-testing-patterns` |
 | [FastAPI](marketplaces/desenvolvimento/plugins/development/skills/fastapi/SKILL.md) | `python3 install.py --skill fastapi` |
 | [FastAPI Patterns](marketplaces/desenvolvimento/plugins/development/skills/fastapi-patterns/SKILL.md) | `python3 install.py --skill fastapi-patterns` |
-| [Gemini API CLI](marketplaces/desenvolvimento/plugins/development/skills/gemini-api-cli/SKILL.md) | `python3 install.py --skill gemini-api-cli` |
 | [Gemini API Development](marketplaces/desenvolvimento/plugins/development/skills/gemini-api-dev/SKILL.md) | `python3 install.py --skill gemini-api-dev` |
 | [Gemini Live API Development](marketplaces/desenvolvimento/plugins/development/skills/gemini-live-api-dev/SKILL.md) | `python3 install.py --skill gemini-live-api-dev` |
 | [Go Code Style](marketplaces/desenvolvimento/plugins/development/skills/golang-code-style/SKILL.md) | `python3 install.py --skill golang-code-style` |
@@ -222,7 +221,7 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 
 ## [Vídeo](marketplaces/video/plugins/video/)
 
-**15 skills** · Geração, animação, edição e FFmpeg.
+**16 skills** · Geração, animação, edição e FFmpeg.
 
 `python3 install.py --package video`
 
@@ -233,6 +232,7 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 | [Beat Sync Editing](marketplaces/video/plugins/video/skills/beat-sync-editing/SKILL.md) | `python3 install.py --skill beat-sync-editing` |
 | [Color in Motion](marketplaces/video/plugins/video/skills/color-motion/SKILL.md) | `python3 install.py --skill color-motion` |
 | [FFmpeg](marketplaces/video/plugins/video/skills/ffmpeg/SKILL.md) | `python3 install.py --skill ffmpeg` |
+| [Gemini API CLI](marketplaces/video/plugins/video/skills/gemini-api-cli/SKILL.md) | `python3 install.py --skill gemini-api-cli` |
 | [Gemini Omni Flash API](marketplaces/video/plugins/video/skills/gemini-omni-flash-api/SKILL.md) | `python3 install.py --skill gemini-omni-flash-api` |
 | [HyperFrames Media](marketplaces/video/plugins/video/skills/media-use/SKILL.md) | `python3 install.py --skill media-use` |
 | [HyperFrames Reverse Any Video](marketplaces/video/plugins/video/skills/reverse-any-video/SKILL.md) | `python3 install.py --skill reverse-any-video` |

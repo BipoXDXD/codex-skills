@@ -8,6 +8,9 @@ Uses the official google-genai SDK.
 """
 
 import argparse
+import base64
+import mimetypes
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
@@ -27,6 +30,16 @@ if hasattr(sys.stdout, "reconfigure"):
 # Load local upload helper logic inline to prevent dependency issues
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from upload_file import upload_file, wait_for_active
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "support"))
+import codex_vertex
+
+
+def use_vertex():
+    backend = os.environ.get("CODEX_GEMINI_BACKEND", "vertex")
+    if backend not in ("vertex", "developer"):
+        raise ValueError("CODEX_GEMINI_BACKEND must be vertex or developer.")
+    return backend == "vertex"
+
 
 DEFAULT_MODEL = "gemini-omni-1.2-flash"
 MIN_DURATION_SECONDS = 3
@@ -257,8 +270,16 @@ def resolve_or_upload_asset(asset_path, mime_type, strip_audio=False):
     if not asset_path:
         return None, None
 
-    if not get_api_key():
+    if not use_vertex() and not get_api_key():
         raise RuntimeError("Error: GEMINI_API_KEY environment variable is not set.")
+
+    if use_vertex():
+        if is_file_uri(asset_path):
+            raise ValueError("Vertex AI accepts local files and gs:// URIs, not Gemini Files API IDs.")
+        if asset_path.startswith("gs://"):
+            if strip_audio:
+                raise ValueError("Use a local video with --strip-audio.")
+            return asset_path, mimetypes.guess_type(asset_path)[0] or mime_type
 
     if is_file_uri(asset_path):
         if strip_audio:
@@ -302,6 +323,10 @@ def resolve_or_upload_asset(asset_path, mime_type, strip_audio=False):
                 print(f"Successfully stripped audio. Temporary video file created at: {temp_stripped_path}")
                 upload_path = temp_stripped_path
 
+            if use_vertex():
+                mime = mimetypes.guess_type(upload_path)[0] or mime_type
+                return Path(upload_path).read_bytes(), mime
+
             print(f"Uploading asset '{upload_path}'...")
             file_meta = upload_file(upload_path)
             file_name = file_meta.get("name")
@@ -328,8 +353,8 @@ def download_video_file(file_or_uri, output_path, client=None):
     if not file_or_uri:
         raise ValueError("Download error: file reference or URI is required.")
 
-    if not get_api_key():
-        raise RuntimeError("Error: GEMINI_API_KEY environment variable is not set.")
+    if use_vertex() or not get_api_key():
+        raise RuntimeError("Files API downloads require the developer backend.")
 
     if client is None:
         client = genai.Client()
@@ -382,9 +407,11 @@ def generate_video(
         previous_interaction_id=previous_interaction_id,
     )
 
-    if not get_api_key():
+    if not use_vertex() and not get_api_key():
         raise RuntimeError("Error: GEMINI_API_KEY environment variable is not set.")
 
+    if use_vertex() and previous_interaction_id:
+        raise ValueError("For stateless Vertex AI, provide the original video with --video or --extend.")
     input_parts = []
 
     # 1. Resolve and add first frame image
@@ -459,6 +486,11 @@ def generate_video(
             "mime_type": rv_mime
         })
 
+    if use_vertex():
+        for part in input_parts:
+            if isinstance(part.get("uri"), bytes):
+                part["data"] = base64.b64encode(part.pop("uri")).decode("ascii")
+
     # 6. Format and add text prompt using natural-language role hints when needed
     prompt_text = (prompt or "").strip()
 
@@ -493,7 +525,7 @@ def generate_video(
     # Construct response_format video configuration
     video_config = {
         "type": "video",
-        "delivery": "uri"
+        "delivery": "inline" if use_vertex() else "uri"
     }
 
     # Only omit aspect_ratio if task is explicitly 'extend'
@@ -527,12 +559,18 @@ def generate_video(
     timeout_s = int(timeout) if timeout else 600
     if timeout_s <= 0:
         raise ValueError(f"Timeout must be greater than 0 (got {timeout}).")
-    client = genai.Client(http_options=types.HttpOptions(timeout=timeout_s * 1000))
+    if use_vertex():
+        client = codex_vertex.client(location="global", timeout=timeout_s)
+    else:
+        client = genai.Client(vertexai=False, api_key=get_api_key(),
+                              http_options=types.HttpOptions(timeout=timeout_s * 1000))
     create_kwargs = {
         "model": model,
         "input": input_parts,
         "response_format": video_config,
     }
+    if use_vertex():
+        create_kwargs.update(store=False, response_format=[video_config])
     if generation_config:
         create_kwargs["generation_config"] = generation_config
     if previous_interaction_id:
@@ -552,7 +590,16 @@ def generate_video(
         print(f"Interaction ID: {interaction_id}")
     
     output_video = interaction.output_video
-    if not output_video or not output_video.uri:
+    if use_vertex() and output_video and output_video.data:
+        raw = base64.b64decode(output_video.data, validate=True)
+        if not raw:
+            raise RuntimeError("Empty video returned by Vertex AI.")
+        dest = Path(output_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(raw)
+        print(f"Saved video to {dest}")
+        return
+    if not output_video or not output_video.uri or use_vertex():
         err_msg = f"No video content found in response for '{prompt}'."
         if video_path or extend_video or ref_videos:
             err_msg += (
@@ -635,12 +682,12 @@ class SanitizedArgumentParser(argparse.ArgumentParser):
 def main():
     parser = SanitizedArgumentParser(description="Generate, extend, and edit videos using Gemini Omni 1.2 Flash model via google-genai SDK (supports parallel batch execution).")
     parser.add_argument("prompt", nargs="?", help="Text prompt / instruction for a single video generation")
-    parser.add_argument("--first-frame", "-f", help="Local image path or File API URI for starting frame")
-    parser.add_argument("--last-frame", "-l", help="Local image path or File API URI for final transition frame (3s-10s max). Must be used with --first-frame.")
-    parser.add_argument("--image", "--image-reference", "--ref-image", "-i", action="append", dest="image", help="Optional local image path or File API URI for referencing / image-to-video (up to 6 images, can be specified multiple times)")
-    parser.add_argument("--video", "-v", action="append", help="Optional local video path or File API URI for editing / source video (can be specified multiple times)")
-    parser.add_argument("--extend", "-e", help="Optional local video path or File API URI to extend (by 3s-10s per turn, up to 30s total)")
-    parser.add_argument("--video-reference", "--ref-video", "-vr", action="append", dest="video_reference", help="Optional local video path or File API URI for reference video(s) on new generation (~3s each; up to 3 for 3s-10s clips, max 1 for 11s-15s clips). Can be specified multiple times.")
+    parser.add_argument("--first-frame", "-f", help="Local image, gs:// URI (Vertex) or Files URI (developer) for starting frame")
+    parser.add_argument("--last-frame", "-l", help="Local image, gs:// URI (Vertex) or Files URI (developer) for final transition frame (3s-10s max). Must be used with --first-frame.")
+    parser.add_argument("--image", "--image-reference", "--ref-image", "-i", action="append", dest="image", help="Optional local image, gs:// URI (Vertex) or Files URI (developer) for referencing / image-to-video (up to 6 images, can be specified multiple times)")
+    parser.add_argument("--video", "-v", action="append", help="Optional local video, gs:// URI (Vertex) or Files URI (developer) for editing / source video (can be specified multiple times)")
+    parser.add_argument("--extend", "-e", help="Optional local video, gs:// URI (Vertex) or Files URI (developer) to extend (by 3s-10s per turn, up to 30s total)")
+    parser.add_argument("--video-reference", "--ref-video", "-vr", action="append", dest="video_reference", help="Optional local video, gs:// URI (Vertex) or Files URI (developer) for reference video(s) on new generation (~3s each; up to 3 for 3s-10s clips, max 1 for 11s-15s clips). Can be specified multiple times.")
     parser.add_argument("--task", choices=["text_to_video", "image_to_video", "reference_to_video", "edit", "extend"], default=None, help="Explicit video task mode (optional fallback; omitting task allows combining extensions with reference images).")
     parser.add_argument("--aspect-ratio", default="16:9", choices=["16:9", "9:16"], help="Aspect ratio (default: 16:9, omitted automatically if explicit task='extend' is set)")
     parser.add_argument("--duration", type=argparse_duration_type, default=None, help="Video duration as an integer between 3 and 15 seconds (e.g., 5, 10, 15; 3 to 10s for two-frame interpolation and extension). Default: None (10s default)")
@@ -674,7 +721,7 @@ def main():
         except ValueError as e:
             parser.error(str(e))
 
-    if not get_api_key():
+    if not use_vertex() and not get_api_key():
         print("Error: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         sys.exit(1)
 

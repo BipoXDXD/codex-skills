@@ -38,12 +38,37 @@ Abra uma nova conversa no Codex e procure o nome da skill. A instalação indivi
 
 | Pacote | Skills | Comando |
 |---|---:|---|
-| [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/) | 43 | `python3 install.py --package development` |
+| [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/) | 42 | `python3 install.py --package development` |
 | [SQL & PostgreSQL](marketplaces/dados/plugins/sql/) | 8 | `python3 install.py --package sql` |
 | [Design](marketplaces/design/plugins/design/) | 16 | `python3 install.py --package design` |
 | [Games & 3D](marketplaces/jogos/plugins/games/) | 113 | `python3 install.py --package games` |
-| [Vídeo](marketplaces/video/plugins/video/) | 15 | `python3 install.py --package video` |
+| [Vídeo](marketplaces/video/plugins/video/) | 16 | `python3 install.py --package video` |
 | [Produtividade](marketplaces/produtividade/plugins/productivity/) | 23 | `python3 install.py --package productivity` |
+
+## Gemini e Vertex AI
+
+| Pacote | Skills | Acesso |
+|---|---|---|
+| Desenvolvimento | Gemini API Development e Gemini Live API Development | Exemplos de integração com Vertex AI e credenciais locais do Google Cloud |
+| Vídeo | Gemini API CLI e Gemini Omni Flash API | Comando do pacote para análise, transcrição e vídeo com Vertex AI |
+| Games & 3D | Genie 4 Live World | Exige acesso separado à Gemini Developer API. A disponibilidade no Vertex AI não foi confirmada. |
+
+Para atualizar só essa família, use `python3 install.py --package gemini --update`. A CLI passa a ser chamada por `video:gemini-api-cli`. As demais seleções continuam instaladas.
+
+O comando do pacote utiliza as [credenciais padrão do Google Cloud (ADC)](https://docs.cloud.google.com/gemini/platform/models/start/gcp-auth). Se ainda não houver credenciais locais, configure-as com `gcloud auth application-default login`. Defina `GOOGLE_CLOUD_PROJECT` caso queira escolher o projeto explicitamente. O Vertex AI precisa estar habilitado no projeto.
+
+Em uma instalação nova, prepare o ambiente Python uma vez e consulte os metadados do modelo, sem gerar mídia.
+
+```sh
+python3 -m venv "$HOME/.local/share/codex-gemini"
+PY="$HOME/.local/share/codex-gemini/bin/python"
+"$PY" -m pip install google-genai==3.9.0
+VERTEX="${CODEX_HOME:-$HOME/.codex}/marketplaces/video/plugins/video/support/codex_vertex.py"
+"$PY" -B "$VERTEX" check
+"$PY" -B "$VERTEX" video --help
+```
+
+O comando `check` consulta apenas metadados. A geração e a análise podem consumir créditos. O script usa o endpoint global para Omni, aceita arquivos locais ou referências autorizadas em `gs://` e salva o resultado localmente. Consulte as [opções de mídia do Vertex AI](https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-references). O binário oficial [gemini-api](https://github.com/google-gemini/gemini-api-cli) é opcional e usa a Gemini Developer API com autenticação própria.
 
 ## Notion e Obsidian
 

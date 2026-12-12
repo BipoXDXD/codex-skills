@@ -3,6 +3,28 @@ name: gemini-live-api-dev
 description: Use this skill when building real-time, bidirectional streaming applications with the Gemini Live API, or migrating legacy Live models (2.0/2.5/3.1/3.8) to Gemini 4 Live and Gemini 4 Live Translate. Covers WebSocket-based audio/video/text streaming, Proactive Video, mid-session context updates, 2,000+ preset voices, voice activity detection (VAD), background reasoning, asynchronous function calling, session management, ephemeral tokens, live transcription, and live translation. SDKs covered - google-genai (Python), @google/genai (JavaScript/TypeScript).
 ---
 
+## Codex on Google Cloud
+
+For a new backend, prefer Vertex AI with Application Default Credentials (ADC). Preserve an application's explicitly chosen backend. Use the local Python environment at `~/.local/share/codex-gemini/bin/python` if installed. Use the project's own environment for application dependencies. Resolve credentials at runtime. Keep credentials on the server and out of source files, client bundles and logs. If a model or operation is unavailable, report the limitation before changing providers or models.
+
+```python
+import os
+import google.auth
+from google import genai
+
+credentials, project = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+project = project or getattr(credentials, "quota_project_id", None)
+if not project:
+    raise RuntimeError("Set GOOGLE_CLOUD_PROJECT for this process.")
+location = os.getenv("GOOGLE_CLOUD_LOCATION") or "us-central1"
+client = genai.Client(vertexai=True, credentials=credentials, project=project,
+                      location=location, http_options={"api_version": "v1beta1"})
+```
+
+On Node.js servers use `new GoogleGenAI({vertexai: true, project, location, httpOptions: {apiVersion: "v1beta1"}})` with ADC and the intended project and location. The provider-specific examples below target the Gemini Developer API. Its API key, model IDs, Files API and `v1beta` settings do not automatically carry over to Vertex AI.
+
+Use `async with client.aio.live.connect(model=model_id, config=config) as session:` on a server. Verify the requested model in the chosen region. For native audio, check `gemini-live-2.5-flash-native-audio`. For live translation, check `gemini-4-live-translate`. Never replace a requested model silently. Follow [Vertex Live sessions](https://docs.cloud.google.com/gemini/platform/models/live-api/start-manage-session) for supported settings and WebSocket authentication. Browser clients should connect through an authenticated backend.
+
 # Gemini Live API Development Skill
 
 ## Overview

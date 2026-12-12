@@ -2,7 +2,7 @@
 
 [Catálogo completo](../../../../CATALOGO.md)
 
-**43 skills** · FastAPI, Spring Boot, E2E e LSP.
+**42 skills** · FastAPI, Spring Boot, E2E e LSP.
 
 Para instalar o pacote inteiro a partir da raiz do repositório, execute `python3 install.py --package development`. Para selecionar uma skill, use a linha correspondente.
 
@@ -19,7 +19,6 @@ Para instalar o pacote inteiro a partir da raiz do repositório, execute `python
 | [E2E Testing Patterns](skills/e2e-testing-patterns/SKILL.md) | `python3 install.py --skill e2e-testing-patterns` |
 | [FastAPI](skills/fastapi/SKILL.md) | `python3 install.py --skill fastapi` |
 | [FastAPI Patterns](skills/fastapi-patterns/SKILL.md) | `python3 install.py --skill fastapi-patterns` |
-| [Gemini API CLI](skills/gemini-api-cli/SKILL.md) | `python3 install.py --skill gemini-api-cli` |
 | [Gemini API Development](skills/gemini-api-dev/SKILL.md) | `python3 install.py --skill gemini-api-dev` |
 | [Gemini Live API Development](skills/gemini-live-api-dev/SKILL.md) | `python3 install.py --skill gemini-live-api-dev` |
 | [Go Code Style](skills/golang-code-style/SKILL.md) | `python3 install.py --skill golang-code-style` |

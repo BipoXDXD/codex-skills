@@ -2,7 +2,7 @@
 
 [Catálogo completo](../../../../CATALOGO.md)
 
-**15 skills** · Geração, animação, edição e FFmpeg.
+**16 skills** · Geração, animação, edição e FFmpeg.
 
 Para instalar o pacote inteiro a partir da raiz do repositório, execute `python3 install.py --package video`. Para selecionar uma skill, use a linha correspondente.
 
@@ -13,6 +13,7 @@ Para instalar o pacote inteiro a partir da raiz do repositório, execute `python
 | [Beat Sync Editing](skills/beat-sync-editing/SKILL.md) | `python3 install.py --skill beat-sync-editing` |
 | [Color in Motion](skills/color-motion/SKILL.md) | `python3 install.py --skill color-motion` |
 | [FFmpeg](skills/ffmpeg/SKILL.md) | `python3 install.py --skill ffmpeg` |
+| [Gemini API CLI](skills/gemini-api-cli/SKILL.md) | `python3 install.py --skill gemini-api-cli` |
 | [Gemini Omni Flash API](skills/gemini-omni-flash-api/SKILL.md) | `python3 install.py --skill gemini-omni-flash-api` |
 | [HyperFrames Media](skills/media-use/SKILL.md) | `python3 install.py --skill media-use` |
 | [HyperFrames Reverse Any Video](skills/reverse-any-video/SKILL.md) | `python3 install.py --skill reverse-any-video` |
