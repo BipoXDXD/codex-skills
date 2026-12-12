@@ -2,6 +2,7 @@
   "name": "bipo-skills",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Instalação de pacotes e skills para Codex, Claude, Antigravity e Cursor",
   "repository": "github:BipoXDXD/codex-skills",
   "bin": {

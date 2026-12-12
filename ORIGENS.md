@@ -1,6 +1,6 @@
 # Origens e licenças
 
-Esta coleção reúne pacotes locais e materiais de terceiros. Cada arquivo mantém seus próprios termos. Há itens sem licença de redistribuição identificada. Não publique o conjunto sem conferir os direitos de cada componente.
+A [licença MIT](LICENSE) cobre o código, a documentação e as contribuições originais de BipoXDXD. Materiais de terceiros mantêm seus próprios termos. A indicação “Não indicada” significa que a fonte consultada não informou uma licença.
 
 Os identificadores abaixo vêm dos registros locais de origem das 236 skills dos pacotes principais. Consulte também as [274 skills complementares](COMPLEMENTOS.md). Cada diretório em `complementos/` registra sua procedência em `origem.json` e inclui os avisos de licença disponíveis.
 
