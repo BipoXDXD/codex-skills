@@ -189,6 +189,25 @@ def select_packages(args, markets, packs, skills, aliases):
     return wanted
 
 
+def cache_complete(area, package, source):
+    """Repare perdas no cache gerenciado sem sobrescrever edições em silêncio."""
+    version = read(source / ".codex-plugin/plugin.json")["version"]
+    check(re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z.+-]*", version), "Versão local inválida.")
+    cache = HOME / "plugins/cache" / area / package / version
+    check(cache.resolve() == cache, f"Link inesperado em {cache}")
+    if not cache.exists():
+        return False
+    original = fingerprint(source)
+    actual = fingerprint(cache)
+    check(all(actual[k] == original[k] for k in actual.keys() & original.keys()),
+          f"Arquivos alterados em {cache}. Revise antes de usar --update.")
+    missing = original.keys() - actual.keys()
+    extra = actual.keys() - original.keys()
+    check(not any(Path(p).name == "SKILL.md" for p in extra) and not (missing and extra),
+          f"Arquivos extras em {cache}. Revise antes de usar --update.")
+    return not missing
+
+
 def plan(args, markets, packs, skills):
     config = HOME / "config.toml"
     cfg = tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
@@ -256,7 +275,8 @@ def plan(args, markets, packs, skills):
                     f = base / n / "SKILL.md"
                     check(not f.exists() or str(f.resolve()) in off,
                           f"Skill pessoal já existente: {n}. Desative a original no Codex para evitar duplicação.")
-            if not reg or not ns <= selected.get(k,set()) or not plugins.get(pid,{}).get("enabled") or args.update:
+            if (not reg or not ns <= selected.get(k,set()) or not plugins.get(pid,{}).get("enabled")
+                    or args.update or not cache_complete(m, k, dest / "plugins" / k)):
                 rerun.add(k)
             selected.setdefault(k,set()).update(ns)
             if k == "video" and video_overlaps(selected[k], cfg):
@@ -321,9 +341,8 @@ def install(args):
             folder = HOME / "plugins/cache" / m / k / result["version"] / "skills"
             actual = {i.parent.name for i in folder.glob("*/SKILL.md")}
             check(actual == selected[k], f"Cache divergente em {pid}. Tente novamente com --update.")
+            check(cache_complete(m, k, dest / "plugins" / k), f"Arquivos ausentes no cache de {pid}.")
             if k == "video":
-                check(fingerprint(folder) == fingerprint(dest / "plugins/video/skills"),
-                      "Falha na verificação dos arquivos de Vídeo.")
                 disable_replaced_video_plugins(actual)
             print(f"OK {pid} · {len(actual)}")
     print("Concluído. Abra uma nova conversa para carregar as skills.")

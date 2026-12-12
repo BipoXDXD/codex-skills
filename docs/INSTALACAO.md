@@ -76,7 +76,7 @@ O exportador cria um marketplace chamado `bipo-skills`. Mantenha a pasta exporta
 
 ```sh
 python3 exportar.py --target claude-code --all --dest dist/claude-code
-claude plugin validate "$PWD/dist/claude-code"
+claude plugin validate "$PWD/dist/claude-code" --strict
 claude plugin marketplace add "$PWD/dist/claude-code"
 for pacote in development sql design games video productivity; do
   claude plugin install "$pacote@bipo-skills" || break
@@ -95,12 +95,14 @@ Use a CLI `agy` com suporte a plugins locais. A exportação gera um diretório 
 ```sh
 python3 exportar.py --target antigravity --all --dest dist/antigravity
 for pasta in "$PWD"/dist/antigravity/plugins/*; do
-  agy plugin validate "$pasta" && agy plugin install "$pasta" || break
+  agy plugin validate "$pasta" --strict && agy plugin install "$pasta" || break
 done
 agy plugin list
 ```
 
 O laço usa apenas os pacotes exportados. Para instalar só Vídeo, troque `--all` por `--package video`. Para uma skill, use `--skill postgres-migrations`. Abra uma nova sessão e confirme o plugin e a skill. Verifique também se há cópias em `~/.gemini/config/skills` ou em `.agents/skills` no projeto, conforme a [documentação do Antigravity](https://antigravity.google/docs/skills/).
+
+O Antigravity carrega até 24.000 bytes do corpo de cada `SKILL.md`. Para instruções maiores, o exportador separa uma seção em `CONTINUATION.md` na mesma pasta e inclui um link no arquivo principal. Mantenha os dois arquivos juntos. A continuação não cria uma segunda skill.
 
 ## Cursor
 

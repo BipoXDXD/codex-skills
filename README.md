@@ -139,11 +139,23 @@ Para atualizar apenas um pacote inteiro, use `python3 install.py --package sql -
 
 ## Verificação
 
+Para verificar a instalação gerenciada no perfil atual sem modificá-la, use `python3 install.py --all --dry-run`. Se houver arquivos faltando no cache, repita a seleção desejada sem `--dry-run` para reinstalá-los. Se o instalador detectar arquivos modificados, confira as mudanças antes de usar `--update`.
+
+Para executar os testes automatizados, rode o comando abaixo.
+
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
 Os testes verificam seleções individuais, ícones, conflitos, instalação incremental e os quatro formatos de exportação em diretórios temporários. Use um ambiente com `google-genai` para incluir os testes de Gemini e Vertex AI. Os testes de integração precisam da CLI do Codex. O instalador não executa tarefas de produção nem instala dependências de cada projeto.
+
+Para conferir cada skill isoladamente nos cinco formatos, execute também a matriz com a CLI do Codex no PATH.
+
+```sh
+python3 tests/verify_matrix.py
+```
+
+A matriz cria um perfil temporário por skill, instala pelo Codex e compara os arquivos com as quatro exportações. Verifica os ZIPs, os recursos de apoio e a integridade das instruções, inclusive as continuações do Antigravity. Esse teste não abre os demais aplicativos nem envia arquivos a contas externas.
 
 ## Requisitos de uso
 

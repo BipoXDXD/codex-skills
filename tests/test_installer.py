@@ -106,6 +106,31 @@ class InstallTest(unittest.TestCase):
         self.run_cli("--package","backend",ok=False)
         self.assertEqual(f.read_text(),"personal")
 
+    def test_repair_missing_cache_and_respect_changes(self):
+        self.run_cli("--skill", "fastapi", "--skill", "pytest-coverage")
+        cache = self.codex / "plugins/cache/desenvolvimento/development"
+        path = next(cache.glob("*/skills/fastapi/SKILL.md"))
+        original = path.read_bytes()
+        path.unlink()
+        self.run_cli("--skill", "fastapi", "--dry-run")
+        self.assertFalse(path.exists())
+        self.run_cli("--skill", "fastapi")
+        self.assertEqual(path.read_bytes(), original)
+        other = path.parent.parent / "pytest-coverage/assets/icon-local.png"
+        icon = other.read_bytes()
+        other.unlink()
+        self.run_cli("--skill", "fastapi")
+        self.assertEqual(other.read_bytes(), icon)
+        path.write_text("local")
+        self.run_cli("--skill", "fastapi", ok=False)
+        self.assertEqual(path.read_text(), "local")
+        self.run_cli("--skill", "fastapi", "--update")
+        self.assertEqual(path.read_bytes(), original)
+        shutil.rmtree(cache)
+        self.run_cli("--skill", "fastapi")
+        self.assertEqual(other.read_bytes(), icon)
+        self.assertEqual(path.read_bytes(), original)
+
     def test_update_removes_retired_skills(self):
         self.run_cli("--skill","fastapi")
         area = self.codex / "marketplaces/desenvolvimento"

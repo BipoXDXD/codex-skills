@@ -1,13 +1,51 @@
 #!/usr/bin/env python3
 """Exporta as skills para outros clientes, sem tocar na configuração do Codex."""
 import argparse
+from contextlib import ExitStack
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 import install
+
+
+OWNER = {"name": "BipoXDXD"}
+CONTINUATION = "CONTINUATION.md"
+READ_MORE = ("\n\nRead the remaining instructions in [CONTINUATION.md](./CONTINUATION.md) "
+             "before applying this skill.\n")
+
+
+def adapt_antigravity(skills):
+    """O loader limita o corpo a 24.000 bytes. Separe em uma seção fora de blocos de código."""
+    for path in skills.glob("*/SKILL.md"):
+        text = path.read_text(encoding="utf-8")
+        header = re.match(r"\A---\n.*?\n---\n", text, re.S)
+        install.check(header, f"Cabeçalho inválido em {path}")
+        body = text[header.end():]
+        if len(body.encode()) <= 24000:
+            continue
+        limit = 24000 - len(READ_MORE.encode())
+        fence = None
+        pos = cut = 0
+        for line in body.splitlines(keepends=True):
+            if pos > limit:
+                break
+            if fence:
+                if re.fullmatch(fence, line.strip()):
+                    fence = None
+            elif match := re.match(r"^ {0,3}(`{3,}|~{3,})", line):
+                fence = match[1][0] + "{%d,}" % len(match[1])
+            elif line.startswith("## "):
+                cut = pos
+            pos += len(line.encode())
+        install.check(cut, f"Sem divisão segura para {path}")
+        data = body.encode()
+        with path.with_name(CONTINUATION).open("xb") as rest:
+            rest.write(data[cut:])
+        path.write_bytes(header[0].encode() + data[:cut] + READ_MORE.encode())
 
 
 def assemble(args, out):
@@ -38,12 +76,14 @@ def assemble(args, out):
                     continue
                 shutil.copytree(src / "assets", dest / "assets")
                 if args.target == "antigravity":
+                    adapt_antigravity(dest / "skills")
                     ui = meta["interface"]
                     install.save(dest / "plugin.json", {
                         **manifest, "displayName": ui["displayName"],
                         "suggestedPrompts": ui.get("defaultPrompt", []),
                     })
                 else:
+                    manifest["author"] = OWNER
                     install.save(dest / ".claude-plugin/plugin.json", manifest)
                     if args.target == "claude-code":
                         entries.append({**manifest, "source": "./plugins/" + package})
@@ -54,7 +94,8 @@ def assemble(args, out):
                                     archive.write(file, file.relative_to(dest).as_posix())
     if args.target == "claude-code":
         install.save(out / ".claude-plugin/marketplace.json", {
-            "name": "bipo-skills", "owner": {"name": "BipoXDXD"}, "plugins": entries,
+            "name": "bipo-skills", "owner": OWNER, "plugins": entries,
+            "metadata": {"description": "Skills de desenvolvimento, SQL, design, jogos, vídeo e produtividade."},
         })
     return sum(len(ids) for group in wanted.values() for ids in group.values())
 
@@ -87,9 +128,16 @@ def export(args):
                     new = parent / item.name
                     install.check(not new.exists() and not new.is_symlink(), f"Já existe {new}")
                     moves.append((item, new))
-            for item, new in moves:
-                new.parent.mkdir(parents=True, exist_ok=True)
-                item.rename(new)
+            with ExitStack() as rollback:
+                for item, new in moves:
+                    if not new.parent.exists():
+                        new.parent.mkdir()
+                        rollback.callback(new.parent.rmdir)
+                    install.check(not new.parent.is_symlink() and not new.exists() and not new.is_symlink(),
+                                  f"Destino alterado durante a exportação {new}")
+                    item.rename(new)
+                    rollback.callback(new.rename, item)
+                rollback.pop_all()
     print(f"{args.target} · {count} skills · {dest}")
 
 
