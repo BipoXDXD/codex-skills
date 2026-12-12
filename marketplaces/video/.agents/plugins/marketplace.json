@@ -5,22 +5,10 @@
   },
   "plugins": [
     {
-      "name": "motion",
+      "name": "video",
       "source": {
         "source": "local",
-        "path": "./plugins/motion"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Creativity"
-    },
-    {
-      "name": "video-editing",
-      "source": {
-        "source": "local",
-        "path": "./plugins/video-editing"
+        "path": "./plugins/video"
       },
       "policy": {
         "installation": "AVAILABLE",

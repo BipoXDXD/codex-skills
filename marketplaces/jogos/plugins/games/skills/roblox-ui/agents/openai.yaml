@@ -1,0 +1,9 @@
+interface:
+  display_name: "Roblox UI"
+  short_description: Build responsive production Roblox interfaces
+  default_prompt: Use $roblox-ui to implement and verify this Roblox interface.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#8D3545"
+policy:
+  allow_implicit_invocation: false

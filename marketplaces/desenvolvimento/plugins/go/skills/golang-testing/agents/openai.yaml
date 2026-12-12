@@ -1,7 +1,0 @@
-interface:
-  display_name: "Golang Testing"
-  icon_small: "./assets/icon-local.png"
-  icon_large: "./assets/icon-local.png"
-  brand_color: "#067482"
-policy:
-  allow_implicit_invocation: true

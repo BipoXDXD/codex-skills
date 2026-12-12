@@ -59,6 +59,11 @@ def catalog():
     return markets, packs, skills
 
 
+def display_name(folder):
+    text = (folder / "agents/openai.yaml").read_text(encoding="utf-8")
+    return json.loads(re.search(r"(?m)^  display_name: (.+)$", text)[1])
+
+
 def command(*args):
     p = subprocess.run(["codex","plugin",*args,"--json"], capture_output=True, text=True,
                        env={**os.environ,"CODEX_HOME":str(HOME)})
@@ -83,21 +88,19 @@ def compose(dest, meta, selection, packs):
         check(selected and selected <= members, f"Seleção inválida em {name}")
         check(not any(f.is_symlink() for f in src.rglob("*")), f"Link não permitido em {src}")
         shutil.copytree(src, where, ignore=shutil.ignore_patterns("skills", ".DS_Store", "__pycache__", "*.pyc"))
-        if name == "video-editing" and not selected.intersection({"media-use","style-sampling","reverse-any-video"}):
+        if name == "video" and not selected.intersection({"media-use","style-sampling","reverse-any-video"}):
             shutil.rmtree(where / "support")
         # Preserve recursos compartilhados sem registrar outras skills.
         helpers = set()
-        if name == "godot":
+        if any(n.startswith("godot-") for n in selected):
             helpers.add("godot-nodes-scenes")
-        if name == "python" and "python-design-patterns" in selected:
+        if "python-design-patterns" in selected:
             helpers.add("python-testing-patterns")
-        if name == "android" and "android-cli" not in selected:
+        if selected.intersection({"compose-preview", "android-device-hub"}):
             helpers.add("android-cli")
-        if name == "threejs":
+        if any(n.startswith("threejs-") for n in selected):
             helpers.update({"threejs-game-director","threejs-aaa-graphics-builder",
                             "threejs-gameplay-systems","threejs-qa-release"})
-        if name == "gemini" and "gemini-omni-flash-api" in selected:
-            helpers.add("gemini-api-dev")
         for skill in sorted(selected | helpers):
             d = where / "skills" / skill
             shutil.copytree(src / "skills" / skill, d, ignore=shutil.ignore_patterns(".DS_Store","__pycache__","*.pyc"))
@@ -115,15 +118,19 @@ def compose(dest, meta, selection, packs):
 def plan(args, markets, packs, skills):
     config = HOME / "config.toml"
     cfg = tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
+    aliases = read(ROOT.parent / "docs/legacy.json")
     wanted = {}
+    selected_ids = set(args.skill)
     for m in args.area:
         check(m in markets, f"Área desconhecida: {m}")
     for k in args.package:
-        check(k in packs, f"Pacote desconhecido: {k}")
+        check(k in packs or k in aliases, f"Pacote desconhecido: {k}")
+        if k in aliases:
+            selected_ids.update(aliases[k])
     for k, (m, _, members) in packs.items():
         if args.all or m in args.area or k in args.package:
             wanted.setdefault(m, {})[k] = set(members)
-    for skill in args.skill:
+    for skill in sorted(selected_ids):
         check(skill in skills, f"Skill desconhecida: {skill}")
         k = skills[skill]
         wanted.setdefault(packs[k][0], {}).setdefault(k,set()).add(skill)
@@ -149,6 +156,14 @@ def plan(args, markets, packs, skills):
         if dest.exists():
             check(state["files"] == fingerprint(dest), f"Há edições locais em {dest}. Instalação interrompida.")
         selected = {k:set(ns) for k,ns in state["selected"].items()}
+        retired = sorted(k for k in selected if k in aliases)
+        if retired:
+            check(args.all and args.update, "Para migrar os pacotes anteriores, use --all --update.")
+            for k in retired:
+                check(selected[k] <= set(aliases[k]), f"Seleção desconhecida em {k}.")
+                check(plugins.get(f"{k}@{m}",{}).get("enabled") is not False,
+                      f"O pacote desativado {k} exige revisão antes de migrar.")
+                del selected[k]
         for k in selected:
             check(k in packs and packs[k][0] == m, f"Registro local inconsistente: {k}")
         rerun = set()
@@ -174,7 +189,10 @@ def install(args):
     markets, packs, skills = catalog()
     if args.list:
         for k,(m,_,ns) in packs.items():
-            print(f"{m} / {k} ({len(ns)})\n  " + ", ".join(sorted(ns)))
+            print(f"{m} / {k} ({len(ns)})")
+            for n in sorted(ns):
+                title = display_name(packs[k][1] / "skills" / n)
+                print(f"  {title}  [{n}]")
         return
     jobs = plan(args, markets, packs, skills)
     if not jobs:
@@ -193,6 +211,9 @@ def install(args):
             compose(stage, markets[m], selected, packs)
             if dest.exists():
                 check(fingerprint(dest)==state["files"], f"{dest} mudou durante a instalação.")
+                for k in state["selected"]:
+                    if k not in selected:
+                        command("remove", f"{k}@{m}")
                 for existing in set(selected) - rerun:
                     current = dest / "plugins" / existing
                     generated = stage / "plugins" / existing

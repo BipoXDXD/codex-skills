@@ -1,5 +1,5 @@
 """Tests with temporary homes. Integration uses the real Codex executable."""
-import json
+import re
 import os
 from pathlib import Path
 import shutil
@@ -16,8 +16,9 @@ import install
 class CatalogTest(unittest.TestCase):
     def test_packages(self):
         markets, packs, skills = install.catalog()
-        self.assertEqual((len(markets),len(packs),len(skills)), (6,31,202))
+        self.assertEqual((len(markets),len(packs),len(skills)), (6,6,221))
         icons = set()
+        titles = {}
         for k,(_,folder,names) in packs.items():
             a = install.read(folder / "plugin.json")
             b = install.read(folder / ".codex-plugin/plugin.json")
@@ -29,8 +30,21 @@ class CatalogTest(unittest.TestCase):
                 d = folder / "skills" / name
                 self.assertRegex((d / "SKILL.md").read_text().split("---",2)[1], rf'(?m)^name: "?{name}"?$')
                 self.assertIn("icon-local.png",(d / "agents/openai.yaml").read_text())
+                titles[name] = install.display_name(d)
                 icons.add((d / "assets/icon-local.png").read_bytes())
         self.assertEqual(len(icons),len(skills))
+        self.assertEqual(len(set(titles.values())), 221)
+        for n, expected in {"fastapi":"FastAPI", "java-springboot":"Spring Boot",
+                            "ui-ux-pro-max":"UI UX Pro Max", "e2e-testing-patterns":"E2E Testing Patterns",
+                            "csharp-lsp":"C# LSP (Roslyn)", "ffmpeg":"FFmpeg", "sql-code-review":"SQL Code Review",
+                            "github-actions-advanced":"Advanced GitHub Actions", "threejs-gltf-loading":"Three.js glTF Loading"}.items():
+            self.assertEqual(titles[n], expected)
+        for k, expected_count in {"games":113, "design":16, "video":15, "development":46,
+                                  "sql":8, "productivity":23}.items():
+            self.assertEqual(len(packs[k][2]), expected_count)
+        for alias, members in install.read(REPO/"docs/legacy.json").items():
+            self.assertNotIn(alias, packs)
+            self.assertTrue(set(members) <= set(skills))
 
     def test_individual(self):
         markets,packs,skills = install.catalog()
@@ -39,6 +53,16 @@ class CatalogTest(unittest.TestCase):
                 dest = Path(tmp) / n
                 install.compose(dest, markets[packs[k][0]], {k:{n}}, packs)
                 self.assertEqual([p.parent.name for p in dest.rglob("SKILL.md")], [n])
+                folder = dest / "plugins" / k / "skills" / n
+                text = (folder / "SKILL.md").read_text()
+                for ref in re.findall(r"\]\(([^# )\n]+)", text):
+                    if ":" not in ref and ref.endswith((".md", ".py", ".sh", ".mjs", ".js", ".yaml")):
+                        self.assertTrue((folder / ref).is_file(), (n, ref))
+                if n in {"media-use", "reverse-any-video", "style-sampling"}:
+                    launch = folder / "../../support/standalone/hyperframes/scripts/plugin-cli.mjs"
+                    self.assertTrue(launch.is_file())
+                if n.startswith("godot-"):
+                    self.assertTrue((folder / "../godot-nodes-scenes/scripts/check_godot_project.py").is_file())
                 shutil.rmtree(dest)
 
 
@@ -73,12 +97,17 @@ class InstallTest(unittest.TestCase):
         self.assertIn("já está instalada",self.run_cli("--skill","postgresql-code-review"))
         self.run_cli("--package","sql","--package","backend")
         self.run_cli("--area","dados","--update")
+        self.assertEqual(len(list((self.codex/"plugins/cache").glob("*/*/*/skills/*/SKILL.md"))), 16)
+        self.run_cli("--package","design","--skill","gemini-omni-flash-api")
+        self.assertEqual(len(list((self.codex/"plugins/cache").glob("*/*/*/skills/*/SKILL.md"))), 33)
+        self.run_cli("--skill","obsidian-cli","--skill","notion-database-designer")
+        self.assertEqual(len(list((self.codex/"plugins/cache").glob("*/*/*/skills/*/SKILL.md"))), 35)
         self.run_cli("--all")
         self.assertIn("já está instalada",self.run_cli("--all"))
         files = list((self.codex / "plugins/cache").glob("*/*/*/skills/*/SKILL.md"))
-        self.assertEqual(len(files),202)
+        self.assertEqual(len(files),221)
         self.assertEqual({p.parent.name for p in files},set(install.catalog()[2]))
-        self.assertEqual(len(list((self.codex/"marketplaces").glob("*/plugins/*/plugin.json"))),31)
+        self.assertEqual(len(list((self.codex/"marketplaces").glob("*/plugins/*/plugin.json"))),6)
         f = self.codex/"marketplaces/dados/plugins/sql/skills/postgres-migrations/SKILL.md"
         f.write_text("local")
         self.run_cli("--package","sql","--update",ok=False)

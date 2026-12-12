@@ -5,34 +5,10 @@
   },
   "plugins": [
     {
-      "name": "google-workspace",
+      "name": "productivity",
       "source": {
         "source": "local",
-        "path": "./plugins/google-workspace"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "research",
-      "source": {
-        "source": "local",
-        "path": "./plugins/research"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Education & Research"
-    },
-    {
-      "name": "skill-discovery",
-      "source": {
-        "source": "local",
-        "path": "./plugins/skill-discovery"
+        "path": "./plugins/productivity"
       },
       "policy": {
         "installation": "AVAILABLE",

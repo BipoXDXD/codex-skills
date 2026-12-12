@@ -1,7 +1,0 @@
-interface:
-  display_name: "Performance Optimization"
-  icon_small: "./assets/icon-local.png"
-  icon_large: "./assets/icon-local.png"
-  brand_color: "#304EAB"
-policy:
-  allow_implicit_invocation: true

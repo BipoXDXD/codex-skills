@@ -1,0 +1,7 @@
+interface:
+  display_name: "PixiJS Rendering"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#435795"
+policy:
+  allow_implicit_invocation: false

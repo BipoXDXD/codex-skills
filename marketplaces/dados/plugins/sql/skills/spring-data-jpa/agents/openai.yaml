@@ -1,5 +1,5 @@
 interface:
-  display_name: "Spring Data Jpa"
+  display_name: "Spring Data JPA"
   icon_small: "./assets/icon-local.png"
   icon_large: "./assets/icon-local.png"
   brand_color: "#176590"

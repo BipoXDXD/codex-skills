@@ -1,0 +1,8 @@
+interface:
+  display_name: "Notion Knowledge Capture"
+  short_description: "Turn conversations into reusable docs"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#28343F"
+policy:
+  allow_implicit_invocation: true

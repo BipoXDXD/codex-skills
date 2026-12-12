@@ -1,0 +1,10 @@
+interface:
+  display_name: "Three.js Image Generator"
+  short_description: Generate concepts, textures, and UI art for Three.js games
+  default_prompt: Use $threejs-image-generator to create and inspect image assets
+    that fit this game's art direction and runtime use.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#11756F"
+policy:
+  allow_implicit_invocation: false

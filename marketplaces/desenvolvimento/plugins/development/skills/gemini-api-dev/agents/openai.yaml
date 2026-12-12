@@ -1,0 +1,7 @@
+interface:
+  display_name: "Gemini API Development"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#4756A9"
+policy:
+  allow_implicit_invocation: true

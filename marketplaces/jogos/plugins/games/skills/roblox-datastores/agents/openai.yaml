@@ -1,0 +1,7 @@
+interface:
+  display_name: "Roblox DataStores"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#8D3545"
+policy:
+  allow_implicit_invocation: false

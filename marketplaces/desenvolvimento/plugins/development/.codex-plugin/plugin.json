@@ -1,0 +1,21 @@
+{
+  "name": "development",
+  "version": "3.0.0",
+  "description": "Backend, web, APIs e DevOps.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Desenvolvimento",
+    "shortDescription": "Backend, web, APIs e DevOps",
+    "longDescription": "Backend, web, APIs e DevOps.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#5748B5",
+    "composerIcon": "./assets/development-icon.png",
+    "logo": "./assets/development-icon.png",
+    "logoDark": "./assets/development-icon.png",
+    "composerIconDark": "./assets/development-icon.png"
+  }
+}

@@ -1,0 +1,8 @@
+interface:
+  display_name: "Notion Marketing Campaigns"
+  short_description: "Organize campaigns, content, and production"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#28343F"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,21 @@
+{
+  "name": "video",
+  "version": "3.0.0",
+  "description": "Geração, animação e edição.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Vídeo",
+    "shortDescription": "Geração, animação e edição",
+    "longDescription": "Geração, animação e edição.",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#B3441F",
+    "composerIcon": "./assets/video-icon.png",
+    "logo": "./assets/video-icon.png",
+    "logoDark": "./assets/video-icon.png",
+    "composerIconDark": "./assets/video-icon.png"
+  }
+}

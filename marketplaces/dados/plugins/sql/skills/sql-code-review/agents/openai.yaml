@@ -1,5 +1,5 @@
 interface:
-  display_name: "Sql Code Review"
+  display_name: "SQL Code Review"
   icon_small: "./assets/icon-local.png"
   icon_large: "./assets/icon-local.png"
   brand_color: "#176590"

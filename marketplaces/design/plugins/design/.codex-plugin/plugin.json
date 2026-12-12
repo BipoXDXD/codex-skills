@@ -1,0 +1,21 @@
+{
+  "name": "design",
+  "version": "3.0.0",
+  "description": "Design gráfico, UI e UX.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Design",
+    "shortDescription": "Design gráfico, UI e UX",
+    "longDescription": "Design gráfico, UI e UX.",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#A33469",
+    "composerIcon": "./assets/design-icon.png",
+    "logo": "./assets/design-icon.png",
+    "logoDark": "./assets/design-icon.png",
+    "composerIconDark": "./assets/design-icon.png"
+  }
+}

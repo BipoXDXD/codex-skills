@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "games",
+  "version": "3.0.0",
+  "description": "Motores de jogos e 3D na web.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Games & 3D",
+        "shortDescription": "Motores de jogos e 3D na web",
+        "longDescription": "Motores de jogos e 3D na web.",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#7440BA",
+        "composerIcon": "./assets/games-icon.png",
+        "logo": "./assets/games-icon.png",
+        "logoDark": "./assets/games-icon.png",
+        "composerIconDark": "./assets/games-icon.png"
+      }
+    }
+  }
+}

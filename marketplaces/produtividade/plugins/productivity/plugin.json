@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "productivity",
+  "version": "3.1.0",
+  "description": "Notas, projetos, pesquisa, Gmail e Google Calendar.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Produtividade",
+        "shortDescription": "Notion, Obsidian e pesquisa",
+        "longDescription": "Notas, projetos, pesquisa, Gmail e Google Calendar.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "brandColor": "#276F6B",
+        "composerIcon": "./assets/productivity-icon.png",
+        "logo": "./assets/productivity-icon.png",
+        "logoDark": "./assets/productivity-icon.png",
+        "composerIconDark": "./assets/productivity-icon.png"
+      }
+    }
+  }
+}

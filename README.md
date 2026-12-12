@@ -1,8 +1,8 @@
 # Skills para o Codex
 
-31 pacotes com 202 skills em seis áreas. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
+**221 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
 
-[Catálogo das 202 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador](install.py)
+[Catálogo das 221 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador](install.py)
 
 ## Instalação
 
@@ -20,53 +20,43 @@ Escolha o alcance desejado. As opções abaixo são independentes.
 
 | O que instalar | Comando |
 |---|---|
-| Todos os pacotes e as 202 skills | `python3 install.py --all` |
+| Todos os pacotes e as 221 skills | `python3 install.py --all` |
 | Uma área inteira | `python3 install.py --area desenvolvimento` |
-| Um pacote | `python3 install.py --package backend` |
-| Dois pacotes | `python3 install.py --package sql --package backend` |
+| Um pacote | `python3 install.py --package development` |
+| Dois pacotes | `python3 install.py --package sql --package development` |
 | Uma única skill | `python3 install.py --skill postgresql-code-review` |
 | Duas skills | `python3 install.py --skill postgres-migrations --skill fastapi` |
 | Simular sem gravar | `python3 install.py --all --dry-run` |
+
+O nome de exibição usa a grafia do produto ou da sigla. Para instalar, use o ID estável à direita do nome no catálogo. Por exemplo, a skill **FastAPI** usa o ID `fastapi`.
 
 Abra uma nova conversa no Codex e procure o nome da skill. A instalação individual preserva o nome, o ícone e a área de origem. Por exemplo, `postgres-migrations` fica no pacote **SQL & PostgreSQL**. Os guias de apoio exigidos por uma skill podem acompanhar a instalação, sem criar outras entradas ativas. Algumas especialidades exigem seleção explícita.
 
 ## Pacotes
 
-| Área | Pacote | Skills | Comando |
-|---|---|---:|---|
-| Dados | [SQL & PostgreSQL](marketplaces/dados/plugins/sql/) | 8 | `python3 install.py --package sql` |
-| Desenvolvimento | [Backend](marketplaces/desenvolvimento/plugins/backend/) | 8 | `python3 install.py --package backend` |
-| Desenvolvimento | [Python](marketplaces/desenvolvimento/plugins/python/) | 4 | `python3 install.py --package python` |
-| Desenvolvimento | [Go](marketplaces/desenvolvimento/plugins/go/) | 6 | `python3 install.py --package go` |
-| Desenvolvimento | [C# & .NET](marketplaces/desenvolvimento/plugins/dotnet/) | 3 | `python3 install.py --package dotnet` |
-| Desenvolvimento | [Java](marketplaces/desenvolvimento/plugins/java/) | 3 | `python3 install.py --package java` |
-| Desenvolvimento | [Frontend](marketplaces/desenvolvimento/plugins/frontend/) | 6 | `python3 install.py --package frontend` |
-| Desenvolvimento | [Android](marketplaces/desenvolvimento/plugins/android/) | 3 | `python3 install.py --package android` |
-| Desenvolvimento | [DevOps](marketplaces/desenvolvimento/plugins/devops/) | 4 | `python3 install.py --package devops` |
-| Desenvolvimento | [Engenharia de software](marketplaces/desenvolvimento/plugins/engineering/) | 4 | `python3 install.py --package engineering` |
-| Desenvolvimento | [Segurança de aplicações](marketplaces/desenvolvimento/plugins/appsec/) | 2 | `python3 install.py --package appsec` |
-| Desenvolvimento | [Gemini API](marketplaces/desenvolvimento/plugins/gemini/) | 5 | `python3 install.py --package gemini` |
-| Desenvolvimento | [Three.js](marketplaces/desenvolvimento/plugins/threejs/) | 25 | `python3 install.py --package threejs` |
-| Desenvolvimento | [React Three Fiber](marketplaces/desenvolvimento/plugins/r3f/) | 11 | `python3 install.py --package r3f` |
-| Design | [Design de interfaces](marketplaces/design/plugins/ui/) | 9 | `python3 install.py --package ui` |
-| Design | [Pesquisa e estratégia UX](marketplaces/design/plugins/ux/) | 5 | `python3 install.py --package ux` |
-| Design | [Design gráfico](marketplaces/design/plugins/visual-design/) | 2 | `python3 install.py --package visual-design` |
-| Jogos | [Godot](marketplaces/jogos/plugins/godot/) | 16 | `python3 install.py --package godot` |
-| Jogos | [Unity Gameplay](marketplaces/jogos/plugins/unity-gameplay/) | 9 | `python3 install.py --package unity-gameplay` |
-| Jogos | [Unreal Engine](marketplaces/jogos/plugins/unreal/) | 6 | `python3 install.py --package unreal` |
-| Jogos | [Roblox Studio](marketplaces/jogos/plugins/roblox/) | 8 | `python3 install.py --package roblox` |
-| Jogos | [Motores 2D](marketplaces/jogos/plugins/engines/) | 8 | `python3 install.py --package engines` |
-| Jogos | [Game Design](marketplaces/jogos/plugins/game-design/) | 15 | `python3 install.py --package game-design` |
-| Jogos | [Programação de jogos](marketplaces/jogos/plugins/gameplay/) | 8 | `python3 install.py --package gameplay` |
-| Jogos | [Arte e áudio para jogos](marketplaces/jogos/plugins/game-art/) | 4 | `python3 install.py --package game-art` |
-| Jogos | [Publicação de jogos](marketplaces/jogos/plugins/game-publishing/) | 2 | `python3 install.py --package game-publishing` |
-| Produtividade | [Google Workspace](marketplaces/produtividade/plugins/google-workspace/) | 2 | `python3 install.py --package google-workspace` |
-| Produtividade | [Pesquisa](marketplaces/produtividade/plugins/research/) | 1 | `python3 install.py --package research` |
-| Produtividade | [Catálogo de skills](marketplaces/produtividade/plugins/skill-discovery/) | 1 | `python3 install.py --package skill-discovery` |
-| Vídeo | [Motion Design](marketplaces/video/plugins/motion/) | 9 | `python3 install.py --package motion` |
-| Vídeo | [Edição de vídeo](marketplaces/video/plugins/video-editing/) | 5 | `python3 install.py --package video-editing` |
+![Pacotes de skills](docs/pacotes.png)
 
-![Ícones dos pacotes locais](docs/pacotes.png)
+| Pacote | Skills | Comando |
+|---|---:|---|
+| [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/) | 46 | `python3 install.py --package development` |
+| [SQL & PostgreSQL](marketplaces/dados/plugins/sql/) | 8 | `python3 install.py --package sql` |
+| [Design](marketplaces/design/plugins/design/) | 16 | `python3 install.py --package design` |
+| [Games & 3D](marketplaces/jogos/plugins/games/) | 113 | `python3 install.py --package games` |
+| [Vídeo](marketplaces/video/plugins/video/) | 15 | `python3 install.py --package video` |
+| [Produtividade](marketplaces/produtividade/plugins/productivity/) | 23 | `python3 install.py --package productivity` |
+
+## Notion e Obsidian
+
+O pacote **Produtividade** inclui 12 skills do Notion, sete do Obsidian e quatro de pesquisa, agenda e e-mail. Para instalar o pacote, rode `python3 install.py --package productivity`. Para escolher uma de cada aplicativo, rode `python3 install.py --skill notion-database-designer --skill obsidian-markdown`.
+
+- **Notion** requer uma conexão autorizada no Codex. Se já tiver um conector ou MCP ativo, reutilize-o. Para uma configuração nova, registre o servidor com `codex mcp add Notion --url https://mcp.notion.com/mcp`. Caso ainda falte autorização, use `codex mcp login Notion`. O instalador das skills não configura contas nem lê páginas.
+- **Obsidian** oferece Markdown, Bases e JSON Canvas para arquivos locais. Para usar a CLI, abra o aplicativo com a opção de CLI habilitada. Os fluxos de Obsidian Headless, Defuddle e Knap são opcionais. Se já usa o plugin avulso do Obsidian, desative a cópia avulsa no Codex para evitar repetição.
+
+## Instalações anteriores
+
+O catálogo passou de 31 para seis pacotes. Os IDs individuais das skills foram preservados. Uma chamada qualificada antiga, como `backend:fastapi`, passa a usar `development:fastapi`. No instalador, `--package backend` continua selecionando o grupo anterior de oito skills, agora dentro de Desenvolvimento. Os nomes antigos aceitos ficam em [legacy.json](docs/legacy.json).
+
+Para migrar uma instalação da versão anterior gerenciada por este script, use `python3 install.py --all --update`. Isso instala todas as 221 skills, inclusive se a instalação antiga era parcial. A migração confere os arquivos gerenciados e interrompe a operação se houver edições locais ou pacotes antigos desativados manualmente. Uma instalação personalizada que usa os mesmos marketplaces sem o marcador de gerenciamento é preservada.
 
 ## Como o instalador funciona
 
@@ -75,7 +65,7 @@ Abra uma nova conversa no Codex e procure o nome da skill. A instalação indivi
 - Se uma skill pessoal ativa tem o mesmo ID, desative a original no Codex antes de instalar a cópia empacotada. Confira também as originais compartilhadas em `~/.agents/skills`.
 - Uma área já gerenciada por outra fonte continua intacta. Se a seleção já está presente nela, o instalador avisa e pula essa área. Se há um conflito, interrompe a operação. Não apague uma instalação antiga para resolver conflitos sem conferir primeiro o que ela contém.
 - Os marketplaces ativos precisam de suas pastas de origem. Depois de instalar por este script, o checkout Git pode ser movido sem afetar as cópias gerenciadas. Guarde o checkout se quiser atualizar.
-- Para uma instalação nova, a pasta pessoal `skills/hyperframes` é dispensável para os três guias de edição deste repositório. Os auxiliares estão em `marketplaces/video/plugins/video-editing/support/standalone/hyperframes`. Versões anteriores à 2.0.2 do pacote de edição podem depender do diretório pessoal.
+- Para uma instalação nova, a pasta pessoal `skills/hyperframes` é dispensável para os três guias de edição deste repositório. Os auxiliares estão em `marketplaces/video/plugins/video/support/standalone/hyperframes`. Versões anteriores à 2.0.2 do pacote de edição podem depender do diretório pessoal.
 - O instalador preserva os aplicativos, os servidores MCP e as opções de seleção das skills. Não distribui tokens ou credenciais. As ferramentas externas de cada integração continuam exigindo instalação e autenticação próprias.
 
 ## Atualização

@@ -1,7 +1,0 @@
-interface:
-  display_name: "Reverse Any Video"
-  icon_small: "./assets/icon-local.png"
-  icon_large: "./assets/icon-local.png"
-  brand_color: "#B3441F"
-policy:
-  allow_implicit_invocation: true

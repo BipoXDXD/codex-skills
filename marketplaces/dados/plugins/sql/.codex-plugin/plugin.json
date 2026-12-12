@@ -1,12 +1,12 @@
 {
   "name": "sql",
-  "version": "2.0.1",
-  "description": "Consultas, revisão e migrações.",
+  "version": "3.0.0",
+  "description": "SQL, bancos de dados e ORMs.",
   "skills": "./skills/",
   "interface": {
     "displayName": "SQL & PostgreSQL",
-    "shortDescription": "Consultas, revisão e migrações",
-    "longDescription": "Consultas, revisão e migrações.",
+    "shortDescription": "SQL, bancos de dados e ORMs",
+    "longDescription": "SQL, bancos de dados e ORMs.",
     "category": "Data & Analytics",
     "capabilities": [
       "Read",

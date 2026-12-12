@@ -1,0 +1,10 @@
+interface:
+  display_name: "Roblox Simulator Economy"
+  short_description: Balance and secure Roblox simulator economies
+  default_prompt: Use $roblox-simulator-economy to balance and implement this Roblox
+    simulator economy.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#8D3545"
+policy:
+  allow_implicit_invocation: false

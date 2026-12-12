@@ -1,0 +1,9 @@
+interface:
+  display_name: "Ebitengine Game"
+  short_description: Build, verify and ship 2D games in Go with Ebitengine
+  default_prompt: Use $ebitengine-game to build or fix this Ebitengine game in Go.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#435795"
+policy:
+  allow_implicit_invocation: false

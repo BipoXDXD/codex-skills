@@ -1,0 +1,7 @@
+interface:
+  display_name: "JUnit for Java"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#9B472B"
+policy:
+  allow_implicit_invocation: true

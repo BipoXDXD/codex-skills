@@ -1,0 +1,8 @@
+interface:
+  display_name: "Notion Semester Planner"
+  short_description: "Keep courses, notes, and deadlines together"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#28343F"
+policy:
+  allow_implicit_invocation: false

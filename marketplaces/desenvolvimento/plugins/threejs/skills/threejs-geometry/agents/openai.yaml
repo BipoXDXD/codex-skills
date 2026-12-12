@@ -1,7 +1,0 @@
-interface:
-  display_name: "Threejs Geometry"
-  icon_small: "./assets/icon-local.png"
-  icon_large: "./assets/icon-local.png"
-  brand_color: "#11756F"
-policy:
-  allow_implicit_invocation: false

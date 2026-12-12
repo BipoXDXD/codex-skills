@@ -1,0 +1,8 @@
+interface:
+  display_name: "Notion Research & Documentation"
+  short_description: "Research and write cited docs"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#28343F"
+policy:
+  allow_implicit_invocation: true

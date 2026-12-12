@@ -1,0 +1,10 @@
+interface:
+  display_name: "Three.js Audio Generator"
+  short_description: Generate SFX, music, ambience, and voices for Three.js games
+  default_prompt: Use $threejs-audio-generator to generate and integrate audio for
+    this game's actual events and runtime constraints.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#11756F"
+policy:
+  allow_implicit_invocation: false

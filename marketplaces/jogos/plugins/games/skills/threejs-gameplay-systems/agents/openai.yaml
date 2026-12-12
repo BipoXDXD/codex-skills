@@ -1,0 +1,10 @@
+interface:
+  display_name: "Three.js Gameplay Systems"
+  short_description: Design and build playable Three.js systems
+  default_prompt: Use $threejs-gameplay-systems to design and implement this game's
+    loop, levels, controls, and physics.
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#11756F"
+policy:
+  allow_implicit_invocation: false

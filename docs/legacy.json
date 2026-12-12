@@ -1,0 +1,256 @@
+{
+  "backend": [
+    "architecture-patterns",
+    "fastapi",
+    "fastapi-patterns",
+    "java-springboot",
+    "observability-and-instrumentation",
+    "springboot-patterns",
+    "springboot-security",
+    "springboot-tdd"
+  ],
+  "python": [
+    "pyright-lsp",
+    "pytest-coverage",
+    "python-design-patterns",
+    "python-testing-patterns"
+  ],
+  "go": [
+    "golang-code-style",
+    "golang-concurrency",
+    "golang-error-handling",
+    "golang-security",
+    "golang-testing",
+    "gopls-lsp"
+  ],
+  "dotnet": [
+    "csharp-lsp",
+    "csharp-xunit",
+    "dotnet-best-practices"
+  ],
+  "java": [
+    "java-junit",
+    "jdtls-lsp",
+    "modern-java-guidance"
+  ],
+  "frontend": [
+    "chrome-extensions",
+    "e2e-testing-patterns",
+    "react-best-practices",
+    "typescript-lsp",
+    "vite",
+    "vitest"
+  ],
+  "android": [
+    "android-cli",
+    "android-device-hub",
+    "compose-preview"
+  ],
+  "devops": [
+    "docker-compose",
+    "docker-security",
+    "github-actions-advanced",
+    "reverse-proxy"
+  ],
+  "engineering": [
+    "context7",
+    "refactor",
+    "resolving-merge-conflicts",
+    "what-could-break"
+  ],
+  "appsec": [
+    "security-best-practices",
+    "security-review"
+  ],
+  "gemini": [
+    "gemini-api-cli",
+    "gemini-api-dev",
+    "gemini-live-api-dev",
+    "gemini-omni-flash-api",
+    "genie-4-live-world"
+  ],
+  "threejs": [
+    "threejs-3d-generator",
+    "threejs-aaa-graphics-builder",
+    "threejs-aaa-vfx-builder",
+    "threejs-animation",
+    "threejs-asset-pipeline",
+    "threejs-audio-generator",
+    "threejs-debug-profiler",
+    "threejs-fundamentals",
+    "threejs-game-director",
+    "threejs-game-ui-designer",
+    "threejs-gameplay-systems",
+    "threejs-geometry",
+    "threejs-gltf-loading",
+    "threejs-image-generator",
+    "threejs-interaction",
+    "threejs-lighting",
+    "threejs-loaders",
+    "threejs-materials",
+    "threejs-materials-lighting",
+    "threejs-performance",
+    "threejs-postprocessing",
+    "threejs-qa-release",
+    "threejs-scene-setup",
+    "threejs-shaders",
+    "threejs-textures"
+  ],
+  "r3f": [
+    "r3f-animation",
+    "r3f-fundamentals",
+    "r3f-geometry",
+    "r3f-interaction",
+    "r3f-lighting",
+    "r3f-loaders",
+    "r3f-materials",
+    "r3f-physics",
+    "r3f-postprocessing",
+    "r3f-shaders",
+    "r3f-textures"
+  ],
+  "ui": [
+    "accessibility-audit",
+    "design-critique",
+    "design-system",
+    "design-systems",
+    "emil-design-eng",
+    "frontend-design",
+    "impeccable",
+    "interaction-design",
+    "ui-ux-pro-max"
+  ],
+  "ux": [
+    "design-ops",
+    "journey-mapping",
+    "ux-research",
+    "ux-strategy",
+    "ux-writing"
+  ],
+  "visual-design": [
+    "canvas-design",
+    "design-elevation"
+  ],
+  "godot": [
+    "godot-2d-movement",
+    "godot-3d-essentials",
+    "godot-animation",
+    "godot-audio",
+    "godot-csharp",
+    "godot-export",
+    "godot-gdscript",
+    "godot-gdscript-headless-testing",
+    "godot-multiplayer",
+    "godot-nodes-scenes",
+    "godot-physics",
+    "godot-resources",
+    "godot-shaders",
+    "godot-signals-groups",
+    "godot-tilemap",
+    "godot-ui-control"
+  ],
+  "unity-gameplay": [
+    "unity-animation",
+    "unity-build-pipeline",
+    "unity-build-size",
+    "unity-csharp-scripting",
+    "unity-input-system",
+    "unity-navmesh",
+    "unity-physics",
+    "unity-scriptableobjects",
+    "unity-tilemap-2d"
+  ],
+  "unreal": [
+    "unreal-behavior-trees",
+    "unreal-blueprints",
+    "unreal-cpp-gameplay",
+    "unreal-enhanced-input",
+    "unreal-niagara",
+    "unreal-packaging"
+  ],
+  "roblox": [
+    "roblox-characters",
+    "roblox-datastores",
+    "roblox-luau",
+    "roblox-networking",
+    "roblox-physics",
+    "roblox-simulator-economy",
+    "roblox-studio-workflow",
+    "roblox-ui"
+  ],
+  "engines": [
+    "bevy-ecs",
+    "defold-core",
+    "ebitengine-game",
+    "love2d-core",
+    "phaser-arcade-physics",
+    "phaser-core",
+    "pixijs-rendering",
+    "pygame-core"
+  ],
+  "game-design": [
+    "card-game",
+    "dialogue-systems",
+    "fps-shooter",
+    "game-docs",
+    "game-feel",
+    "game-jam",
+    "level-design",
+    "platformer",
+    "prototype-fast",
+    "puzzle",
+    "roguelike",
+    "rpg",
+    "survival-crafting",
+    "tower-defense",
+    "visual-novel"
+  ],
+  "gameplay": [
+    "ai-behavior-trees-utility-ai",
+    "camera-systems",
+    "game-ai",
+    "input-systems",
+    "performance-optimization",
+    "physics-tuning",
+    "procedural-gen",
+    "save-systems"
+  ],
+  "game-art": [
+    "audio-design",
+    "create-game-assets",
+    "game-ui-ux",
+    "shader-programming"
+  ],
+  "game-publishing": [
+    "itch-publish",
+    "steam-publish"
+  ],
+  "google-workspace": [
+    "gcalendar",
+    "gmail"
+  ],
+  "research": [
+    "deep-research"
+  ],
+  "skill-discovery": [
+    "find-skills"
+  ],
+  "motion": [
+    "after-effects",
+    "animation-principles",
+    "color-motion",
+    "logo-animation",
+    "manim-video",
+    "motion-art-direction",
+    "motion-background",
+    "motion-design",
+    "shot-composition"
+  ],
+  "video-editing": [
+    "beat-sync-editing",
+    "ffmpeg",
+    "media-use",
+    "reverse-any-video",
+    "style-sampling"
+  ]
+}

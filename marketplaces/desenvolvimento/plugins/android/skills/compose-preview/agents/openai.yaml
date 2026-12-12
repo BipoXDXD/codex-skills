@@ -1,7 +1,0 @@
-interface:
-  display_name: "Compose Preview"
-  icon_small: "./assets/icon-local.png"
-  icon_large: "./assets/icon-local.png"
-  brand_color: "#1C7158"
-policy:
-  allow_implicit_invocation: true

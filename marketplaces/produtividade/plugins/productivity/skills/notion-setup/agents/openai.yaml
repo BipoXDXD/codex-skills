@@ -1,0 +1,8 @@
+interface:
+  display_name: "Notion Setup"
+  short_description: "Connect Notion and get started"
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#28343F"
+policy:
+  allow_implicit_invocation: false
