@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Docs"
+  short_description: 'Search current Remotion documentation'
+  default_prompt: '$remotion-docs: What server-side rendering options does Remotion have?'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#15588C"
+policy:
+  allow_implicit_invocation: true

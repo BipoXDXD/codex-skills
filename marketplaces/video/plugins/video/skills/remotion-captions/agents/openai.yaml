@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Captions"
+  short_description: 'Transcribe, display, and animate captions'
+  default_prompt: '$remotion-captions: Transcribe my video and display captions'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#235195"
+policy:
+  allow_implicit_invocation: true

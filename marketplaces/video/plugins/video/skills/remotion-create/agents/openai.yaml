@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Create"
+  short_description: 'Create a new Remotion video project'
+  default_prompt: '$remotion-create: Create a Remotion video and make a promo for my product'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#006F9D"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Upgrade"
+  short_description: 'Upgrade Remotion and related dependencies'
+  default_prompt: '$remotion-upgrade: Upgrade my project.'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#22688B"
+policy:
+  allow_implicit_invocation: true

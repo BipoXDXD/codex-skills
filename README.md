@@ -1,8 +1,8 @@
 # Skills para o Codex
 
-**218 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
+**236 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
 
-[Catálogo das 218 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador](install.py)
+[Catálogo das 236 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador](install.py)
 
 ## Instalação
 
@@ -20,7 +20,7 @@ Escolha o alcance desejado. As opções abaixo são independentes.
 
 | O que instalar | Comando |
 |---|---|
-| Todos os pacotes e as 218 skills | `python3 install.py --all` |
+| Todos os pacotes e as 236 skills | `python3 install.py --all` |
 | Uma área inteira | `python3 install.py --area desenvolvimento` |
 | Um pacote | `python3 install.py --package development` |
 | Dois pacotes | `python3 install.py --package sql --package development` |
@@ -42,8 +42,14 @@ Abra uma nova conversa no Codex e procure o nome da skill. A instalação indivi
 | [SQL & PostgreSQL](marketplaces/dados/plugins/sql/) | 8 | `python3 install.py --package sql` |
 | [Design](marketplaces/design/plugins/design/) | 16 | `python3 install.py --package design` |
 | [Games & 3D](marketplaces/jogos/plugins/games/) | 113 | `python3 install.py --package games` |
-| [Vídeo](marketplaces/video/plugins/video/) | 16 | `python3 install.py --package video` |
+| [Vídeo](marketplaces/video/plugins/video/) | 34 | `python3 install.py --package video` |
 | [Produtividade](marketplaces/produtividade/plugins/productivity/) | 23 | `python3 install.py --package productivity` |
+
+## Vídeo
+
+O [pacote Vídeo](marketplaces/video/plugins/video/) reúne 34 skills com ícones próprios. Para migrar uma instalação existente, use `python3 install.py --package video --update`. As versões avulsas reconhecidas do HyperFrames e do Remotion são desativadas localmente após a validação do pacote. As atualizações das skills passam a vir deste repositório. Também é possível instalar só o grupo HyperFrames ou Remotion.
+
+[Ver os 34 ícones e nomes](docs/video.png)
 
 ## Gemini e Vertex AI
 
@@ -94,7 +100,7 @@ O pacote **Produtividade** inclui 12 skills do Notion, sete do Obsidian e quatro
 
 O catálogo passou de 31 para seis pacotes. Os IDs individuais das skills foram preservados. Uma chamada qualificada antiga, como `backend:fastapi`, passa a usar `development:fastapi`. No instalador, `--package backend` continua selecionando o grupo anterior de oito skills, agora dentro de Desenvolvimento. Os nomes antigos aceitos ficam em [legacy.json](docs/legacy.json).
 
-Para migrar uma instalação da versão anterior gerenciada por este script, use `python3 install.py --all --update`. Isso instala todas as 218 skills, inclusive se a instalação antiga era parcial. A migração confere os arquivos gerenciados e interrompe a operação se houver edições locais ou pacotes antigos desativados manualmente. Uma instalação personalizada que usa os mesmos marketplaces sem o marcador de gerenciamento é preservada.
+Para migrar uma instalação da versão anterior gerenciada por este script, use `python3 install.py --all --update`. Isso instala todas as 236 skills, inclusive se a instalação antiga era parcial. A migração confere os arquivos gerenciados e interrompe a operação se houver edições locais ou pacotes antigos desativados manualmente. Uma instalação personalizada que usa os mesmos marketplaces sem o marcador de gerenciamento é preservada.
 
 ## Como o instalador funciona
 

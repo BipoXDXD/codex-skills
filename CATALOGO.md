@@ -221,7 +221,7 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 
 ## [Vídeo](marketplaces/video/plugins/video/)
 
-**16 skills** · Geração, animação, edição e FFmpeg.
+**34 skills** · Motion Design, HyperFrames e Remotion.
 
 `python3 install.py --package video`
 
@@ -234,7 +234,11 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 | [FFmpeg](marketplaces/video/plugins/video/skills/ffmpeg/SKILL.md) | `python3 install.py --skill ffmpeg` |
 | [Gemini API CLI](marketplaces/video/plugins/video/skills/gemini-api-cli/SKILL.md) | `python3 install.py --skill gemini-api-cli` |
 | [Gemini Omni Flash API](marketplaces/video/plugins/video/skills/gemini-omni-flash-api/SKILL.md) | `python3 install.py --skill gemini-omni-flash-api` |
+| [GSAP](marketplaces/video/plugins/video/skills/gsap/SKILL.md) | `python3 install.py --skill gsap` |
+| [HyperFrames](marketplaces/video/plugins/video/skills/hyperframes/SKILL.md) | `python3 install.py --skill hyperframes` |
+| [HyperFrames CLI](marketplaces/video/plugins/video/skills/hyperframes-cli/SKILL.md) | `python3 install.py --skill hyperframes-cli` |
 | [HyperFrames Media](marketplaces/video/plugins/video/skills/media-use/SKILL.md) | `python3 install.py --skill media-use` |
+| [HyperFrames Registry](marketplaces/video/plugins/video/skills/hyperframes-registry/SKILL.md) | `python3 install.py --skill hyperframes-registry` |
 | [HyperFrames Reverse Any Video](marketplaces/video/plugins/video/skills/reverse-any-video/SKILL.md) | `python3 install.py --skill reverse-any-video` |
 | [HyperFrames Style Sampling](marketplaces/video/plugins/video/skills/style-sampling/SKILL.md) | `python3 install.py --skill style-sampling` |
 | [Logo Animation](marketplaces/video/plugins/video/skills/logo-animation/SKILL.md) | `python3 install.py --skill logo-animation` |
@@ -242,7 +246,21 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 | [Motion Art Direction](marketplaces/video/plugins/video/skills/motion-art-direction/SKILL.md) | `python3 install.py --skill motion-art-direction` |
 | [Motion Background](marketplaces/video/plugins/video/skills/motion-background/SKILL.md) | `python3 install.py --skill motion-background` |
 | [Motion Design](marketplaces/video/plugins/video/skills/motion-design/SKILL.md) | `python3 install.py --skill motion-design` |
+| [Remotion Best Practices](marketplaces/video/plugins/video/skills/remotion-best-practices/SKILL.md) | `python3 install.py --skill remotion-best-practices` |
+| [Remotion Captions](marketplaces/video/plugins/video/skills/remotion-captions/SKILL.md) | `python3 install.py --skill remotion-captions` |
+| [Remotion Create](marketplaces/video/plugins/video/skills/remotion-create/SKILL.md) | `python3 install.py --skill remotion-create` |
+| [Remotion Docs](marketplaces/video/plugins/video/skills/remotion-docs/SKILL.md) | `python3 install.py --skill remotion-docs` |
+| [Remotion Interactivity](marketplaces/video/plugins/video/skills/remotion-interactivity/SKILL.md) | `python3 install.py --skill remotion-interactivity` |
+| [Remotion License](marketplaces/video/plugins/video/skills/remotion-license/SKILL.md) | `python3 install.py --skill remotion-license` |
+| [Remotion Maps](marketplaces/video/plugins/video/skills/remotion-maps/SKILL.md) | `python3 install.py --skill remotion-maps` |
+| [Remotion Markup](marketplaces/video/plugins/video/skills/remotion-markup/SKILL.md) | `python3 install.py --skill remotion-markup` |
+| [Remotion Multimedia](marketplaces/video/plugins/video/skills/remotion-multimedia/SKILL.md) | `python3 install.py --skill remotion-multimedia` |
+| [Remotion Render](marketplaces/video/plugins/video/skills/remotion-render/SKILL.md) | `python3 install.py --skill remotion-render` |
+| [Remotion SaaS](marketplaces/video/plugins/video/skills/remotion-saas/SKILL.md) | `python3 install.py --skill remotion-saas` |
+| [Remotion Studio](marketplaces/video/plugins/video/skills/remotion-studio/SKILL.md) | `python3 install.py --skill remotion-studio` |
+| [Remotion Upgrade](marketplaces/video/plugins/video/skills/remotion-upgrade/SKILL.md) | `python3 install.py --skill remotion-upgrade` |
 | [Shot Composition](marketplaces/video/plugins/video/skills/shot-composition/SKILL.md) | `python3 install.py --skill shot-composition` |
+| [Website to HyperFrames](marketplaces/video/plugins/video/skills/website-to-hyperframes/SKILL.md) | `python3 install.py --skill website-to-hyperframes` |
 
 ## [Produtividade](marketplaces/produtividade/plugins/productivity/)
 

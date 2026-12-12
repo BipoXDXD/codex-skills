@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Maps"
+  short_description: 'Create animated maps in Remotion videos'
+  default_prompt: '$remotion-maps: Animate a dot from Zurich to New York.'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#117578"
+policy:
+  allow_implicit_invocation: true

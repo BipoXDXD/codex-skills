@@ -1,0 +1,8 @@
+interface:
+  display_name: "HyperFrames CLI"
+  short_description: "HyperFrames CLI tool — hyperframes init, lint, preview, render, transcribe, tts, doctor, browser, info, upgrade, compositions, docs, benchmark."
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#A63D13"
+policy:
+  allow_implicit_invocation: true

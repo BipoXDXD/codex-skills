@@ -1,0 +1,8 @@
+interface:
+  display_name: "HyperFrames"
+  short_description: "Create video compositions, animations, title cards, overlays, captions, voiceovers, audio-reactive visuals, and scene transitions in HyperFrames HTML."
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#BD401E"
+policy:
+  allow_implicit_invocation: true

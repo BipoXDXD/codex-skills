@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Best Practices"
+  short_description: 'Route Remotion tasks to the right workflow'
+  default_prompt: '$remotion-best-practices: Make a promo video for my product'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#1F59B0"
+policy:
+  allow_implicit_invocation: true

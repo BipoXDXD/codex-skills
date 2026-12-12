@@ -88,13 +88,20 @@ def compose(dest, meta, selection, packs):
         check(selected and selected <= members, f"Seleção inválida em {name}")
         check(not any(f.is_symlink() for f in src.rglob("*")), f"Link não permitido em {src}")
         shutil.copytree(src, where, ignore=shutil.ignore_patterns("skills", ".DS_Store", "__pycache__", "*.pyc"))
-        if name == "video":
-            if not selected.intersection({"media-use","style-sampling","reverse-any-video"}):
-                shutil.rmtree(where / "support/standalone")
-            if not selected.intersection({"gemini-api-cli", "gemini-omni-flash-api"}):
-                (where / "support/codex_vertex.py").unlink()
         # Preserve recursos compartilhados sem registrar outras skills.
         helpers = set()
+        if name == "video":
+            groups = read(ROOT.parent / "docs/legacy.json")
+            if not selected.intersection(groups["hyperframes"]):
+                shutil.rmtree(where / "support/standalone")
+            elif selected.intersection({"website-to-hyperframes","hyperframes"}):
+                helpers.update({"hyperframes","gsap"})
+            if "remotion-best-practices" in selected:
+                helpers.update(groups["remotion"])
+            elif "remotion-markup" in selected:
+                helpers.add("remotion-maps")
+            if not selected.intersection({"gemini-api-cli", "gemini-omni-flash-api"}):
+                (where / "support/codex_vertex.py").unlink()
         if "gemini-api-cli" in selected:
             helpers.add("gemini-omni-flash-api")
         if any(n.startswith("godot-") for n in selected):
@@ -109,13 +116,57 @@ def compose(dest, meta, selection, packs):
             shutil.copytree(src / "skills" / skill, d, ignore=shutil.ignore_patterns(".DS_Store","__pycache__","*.pyc"))
             if skill not in selected:
                 (d / "SKILL.md").rename(d / "GUIDE.md")
-        for skill in selected:
-            f = where / "skills" / skill / "SKILL.md"
+        for skill in selected | helpers:
+            f = where / "skills" / skill / ("SKILL.md" if skill in selected else "GUIDE.md")
             text = f.read_text(encoding="utf-8")
             for helper in helpers - selected:
                 text = text.replace(f"../{helper}/SKILL.md", f"../{helper}/GUIDE.md")
             f.write_text(text, encoding="utf-8")
     save(dest / MARKER, {"selected":{k:sorted(v) for k,v in selection.items()}, "files":fingerprint(dest)})
+
+
+def video_overlaps(selected, cfg):
+    """Only replace complete, known, skill-only plugins in the local profile."""
+    names = []
+    for name, version in (("hyperframes", "0.1.2"), ("remotion", "4.0.544")):
+        pid = name + "@openai-curated-remote"
+        root = HOME / "plugins/cache/openai-curated-remote" / name
+        entry = cfg.get("plugins", {}).get(pid)
+        if (entry or {}).get("enabled") is False or not (root / ".codex-remote-plugin-install.json").is_file():
+            continue
+        manifests = list(root.glob("*/.codex-plugin/plugin.json"))
+        originals = {p.parent.name for p in root.glob("*/skills/*/SKILL.md")}
+        if selected.isdisjoint(originals):
+            continue
+        check(originals <= selected and manifests == [root / version / ".codex-plugin/plugin.json"]
+              and read(manifests[0]).get("version") == version and entry is None,
+              f"Conflito com {pid}. Instale o grupo completo ou desative o plugin avulso no Codex.")
+        names.append(pid)
+    return names
+
+
+def disable_replaced_video_plugins(selected):
+    config = HOME / "config.toml"
+    original = config.read_text(encoding="utf-8")
+    cfg = tomllib.loads(original)
+    replaced = video_overlaps(selected, cfg)
+    if not replaced:
+        return
+    updated = original
+    for pid in replaced:
+        updated += f'\n[plugins."{pid}"]\nenabled = false\n'
+        cfg.setdefault("plugins", {})[pid] = {"enabled": False}
+    check(tomllib.loads(updated) == cfg, "Configuração inesperada ao consolidar Vídeo.")
+    with tempfile.NamedTemporaryFile(dir=HOME, mode="w", encoding="utf-8", delete=False) as f:
+        pending = Path(f.name)
+        f.write(updated)
+    try:
+        check(config.read_text(encoding="utf-8") == original and not config.is_symlink(),
+              "A configuração mudou. Reaplique a atualização.")
+        pending.replace(config)
+    finally:
+        pending.unlink(missing_ok=True)
+    print("Plugins avulsos desativados localmente após a validação de Vídeo:", ", ".join(replaced))
 
 
 def plan(args, markets, packs, skills):
@@ -202,6 +253,8 @@ def plan(args, markets, packs, skills):
             if not reg or not ns <= selected.get(k,set()) or not plugins.get(pid,{}).get("enabled") or args.update:
                 rerun.add(k)
             selected.setdefault(k,set()).update(ns)
+            if k == "video" and video_overlaps(selected[k], cfg):
+                rerun.add(k)
         if rerun:
             jobs.append((m,dest,selected,rerun,bool(reg),state))
     return jobs
@@ -262,6 +315,10 @@ def install(args):
             folder = HOME / "plugins/cache" / m / k / result["version"] / "skills"
             actual = {i.parent.name for i in folder.glob("*/SKILL.md")}
             check(actual == selected[k], f"Cache divergente em {pid}. Tente novamente com --update.")
+            if k == "video":
+                check(fingerprint(folder) == fingerprint(dest / "plugins/video/skills"),
+                      "Falha na verificação dos arquivos de Vídeo.")
+                disable_replaced_video_plugins(actual)
             print(f"OK {pid} · {len(actual)}")
     print("Concluído. Abra uma nova conversa para carregar as skills.")
 

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Interactivity"
+  short_description: 'Make compositions editable in Remotion Studio'
+  default_prompt: '$remotion-interactivity: Make the markup in MyComp.tsx interactive'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#583CB1"
+policy:
+  allow_implicit_invocation: true

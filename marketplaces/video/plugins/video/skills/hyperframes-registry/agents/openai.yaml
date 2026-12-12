@@ -1,0 +1,8 @@
+interface:
+  display_name: "HyperFrames Registry"
+  short_description: "Install and wire registry blocks and components into HyperFrames compositions."
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#A94A07"
+policy:
+  allow_implicit_invocation: true

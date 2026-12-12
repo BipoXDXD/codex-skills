@@ -8,6 +8,8 @@ Os ajustes para o Codex incluem manifestos, ícones, metadados e caminhos relati
 
 O repositório contém apenas os pacotes locais escolhidos. Plugins independentes de fornecedores, apps do ChatGPT e configurações dos MCPs ficam fora dele.
 
+As cinco skills do [HyperFrames](https://github.com/heygen-com/hyperframes) e as 13 do [Remotion](https://github.com/remotion-dev/remotion) vieram dos plugins oficiais instalados no Codex. A adaptação inclui ícones, caminhos relativos, carregamento das dependências e consolidação de referências. Os três guias de mídia, reprodução de vídeo e amostragem de estilos existentes foram mantidos. As licenças das skills não substituem os termos de uso dos produtos.
+
 Os guias do Notion foram adaptados do [Notion Cookbook](https://github.com/makenotion/notion-cookbook). Os do [Obsidian](https://github.com/obsidianmd/obsidian-skills) vieram do plugin oficial 1.2.0. As duas licenças MIT estão incluídas no pacote Produtividade.
 
 | Skill | Origem local | Licença indicada no cabeçalho ou arquivo |
@@ -198,7 +200,11 @@ Os guias do Notion foram adaptados do [Notion Cookbook](https://github.com/maken
 | [FFmpeg](marketplaces/video/plugins/video/skills/ffmpeg/SKILL.md) | motion-design-skills | Não indicada |
 | [Gemini API CLI](marketplaces/video/plugins/video/skills/gemini-api-cli/SKILL.md) | gemini-api | Não indicada |
 | [Gemini Omni Flash API](marketplaces/video/plugins/video/skills/gemini-omni-flash-api/SKILL.md) | gemini-api | Não indicada |
+| [GSAP](marketplaces/video/plugins/video/skills/gsap/SKILL.md) | HyperFrames 0.1.2 | [Apache-2.0](marketplaces/video/plugins/video/licenses/HyperFrames.txt) |
+| [HyperFrames](marketplaces/video/plugins/video/skills/hyperframes/SKILL.md) | HyperFrames 0.1.2 | [Apache-2.0](marketplaces/video/plugins/video/licenses/HyperFrames.txt) |
+| [HyperFrames CLI](marketplaces/video/plugins/video/skills/hyperframes-cli/SKILL.md) | HyperFrames 0.1.2 | [Apache-2.0](marketplaces/video/plugins/video/licenses/HyperFrames.txt) |
 | [HyperFrames Media](marketplaces/video/plugins/video/skills/media-use/SKILL.md) | hyperframes | Não indicada |
+| [HyperFrames Registry](marketplaces/video/plugins/video/skills/hyperframes-registry/SKILL.md) | HyperFrames 0.1.2 | [Apache-2.0](marketplaces/video/plugins/video/licenses/HyperFrames.txt) |
 | [HyperFrames Reverse Any Video](marketplaces/video/plugins/video/skills/reverse-any-video/SKILL.md) | hyperframes | Não indicada |
 | [HyperFrames Style Sampling](marketplaces/video/plugins/video/skills/style-sampling/SKILL.md) | hyperframes | Não indicada |
 | [Logo Animation](marketplaces/video/plugins/video/skills/logo-animation/SKILL.md) | motion-design-skills | Não indicada |
@@ -206,7 +212,21 @@ Os guias do Notion foram adaptados do [Notion Cookbook](https://github.com/maken
 | [Motion Art Direction](marketplaces/video/plugins/video/skills/motion-art-direction/SKILL.md) | motion-design-skills | Não indicada |
 | [Motion Background](marketplaces/video/plugins/video/skills/motion-background/SKILL.md) | motion-design-skills | Não indicada |
 | [Motion Design](marketplaces/video/plugins/video/skills/motion-design/SKILL.md) | motion-design-skills | MIT |
+| [Remotion Best Practices](marketplaces/video/plugins/video/skills/remotion-best-practices/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Captions](marketplaces/video/plugins/video/skills/remotion-captions/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Create](marketplaces/video/plugins/video/skills/remotion-create/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Docs](marketplaces/video/plugins/video/skills/remotion-docs/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Interactivity](marketplaces/video/plugins/video/skills/remotion-interactivity/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion License](marketplaces/video/plugins/video/skills/remotion-license/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Maps](marketplaces/video/plugins/video/skills/remotion-maps/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Markup](marketplaces/video/plugins/video/skills/remotion-markup/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Multimedia](marketplaces/video/plugins/video/skills/remotion-multimedia/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Render](marketplaces/video/plugins/video/skills/remotion-render/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion SaaS](marketplaces/video/plugins/video/skills/remotion-saas/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Studio](marketplaces/video/plugins/video/skills/remotion-studio/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
+| [Remotion Upgrade](marketplaces/video/plugins/video/skills/remotion-upgrade/SKILL.md) | Remotion 4.0.544 | [MIT](marketplaces/video/plugins/video/licenses/Remotion.txt) |
 | [Shot Composition](marketplaces/video/plugins/video/skills/shot-composition/SKILL.md) | motion-design-skills | Não indicada |
+| [Website to HyperFrames](marketplaces/video/plugins/video/skills/website-to-hyperframes/SKILL.md) | HyperFrames 0.1.2 | [Apache-2.0](marketplaces/video/plugins/video/licenses/HyperFrames.txt) |
 | [Deep Research](marketplaces/produtividade/plugins/productivity/skills/deep-research/SKILL.md) | document-skills | Não indicada |
 | [Find Skills](marketplaces/produtividade/plugins/productivity/skills/find-skills/SKILL.md) | Coleção compartilhada | Não indicada |
 | [Gmail](marketplaces/produtividade/plugins/productivity/skills/gmail/SKILL.md) | gmail | Não indicada |

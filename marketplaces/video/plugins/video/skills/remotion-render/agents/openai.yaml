@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Render"
+  short_description: 'Export Remotion videos and stills'
+  default_prompt: '$remotion-render: Render this as transparent ProRes'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#135ABE"
+policy:
+  allow_implicit_invocation: true

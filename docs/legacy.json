@@ -247,5 +247,30 @@
     "media-use",
     "reverse-any-video",
     "style-sampling"
+  ],
+  "hyperframes": [
+    "gsap",
+    "hyperframes",
+    "hyperframes-cli",
+    "hyperframes-registry",
+    "media-use",
+    "reverse-any-video",
+    "style-sampling",
+    "website-to-hyperframes"
+  ],
+  "remotion": [
+    "remotion-best-practices",
+    "remotion-captions",
+    "remotion-create",
+    "remotion-docs",
+    "remotion-interactivity",
+    "remotion-license",
+    "remotion-maps",
+    "remotion-markup",
+    "remotion-multimedia",
+    "remotion-render",
+    "remotion-saas",
+    "remotion-studio",
+    "remotion-upgrade"
   ]
 }

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion SaaS"
+  short_description: 'Build apps that preview and render videos'
+  default_prompt: '$remotion-saas: Turn my video into an app.'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#006A9F"
+policy:
+  allow_implicit_invocation: true

@@ -16,7 +16,7 @@ import install
 class CatalogTest(unittest.TestCase):
     def test_packages(self):
         markets, packs, skills = install.catalog()
-        self.assertEqual((len(markets),len(packs),len(skills)), (6,6,218))
+        self.assertEqual((len(markets),len(packs),len(skills)), (6,6,236))
         icons = set()
         titles = {}
         for k,(_,folder,names) in packs.items():
@@ -33,13 +33,13 @@ class CatalogTest(unittest.TestCase):
                 titles[name] = install.display_name(d)
                 icons.add((d / "assets/icon-local.png").read_bytes())
         self.assertEqual(len(icons),len(skills))
-        self.assertEqual(len(set(titles.values())), 218)
+        self.assertEqual(len(set(titles.values())), 236)
         for n, expected in {"pytest-coverage":"Pytest Coverage", "fastapi":"FastAPI", "java-springboot":"Spring Boot",
                             "ui-ux-pro-max":"UI UX Pro Max", "e2e-testing-patterns":"E2E Testing Patterns",
                             "csharp-lsp":"C# LSP (Roslyn)", "ffmpeg":"FFmpeg", "sql-code-review":"SQL Code Review",
                             "github-actions-advanced":"Advanced GitHub Actions", "threejs-gltf-loading":"Three.js glTF Loading"}.items():
             self.assertEqual(titles[n], expected)
-        for k, expected_count in {"games":113, "design":16, "video":16, "development":42,
+        for k, expected_count in {"games":113, "design":16, "video":34, "development":42,
                                   "sql":8, "productivity":23}.items():
             self.assertEqual(len(packs[k][2]), expected_count)
         self.assertEqual({n: skills[n] for n in install.read(REPO/"docs/legacy.json")["gemini"]},
@@ -62,12 +62,20 @@ class CatalogTest(unittest.TestCase):
                 for ref in re.findall(r"\]\(([^# )\n]+)", text):
                     if ":" not in ref and ref.endswith((".md", ".py", ".sh", ".mjs", ".js", ".yaml")):
                         self.assertTrue((folder / ref).is_file(), (n, ref))
-                if n in {"media-use", "reverse-any-video", "style-sampling"}:
+                if n in install.read(REPO/"docs/legacy.json")["hyperframes"]:
                     launch = folder / "../../support/standalone/hyperframes/scripts/plugin-cli.mjs"
                     self.assertTrue(launch.is_file())
                 if n in {"gemini-api-cli","gemini-omni-flash-api"}:
                     self.assertTrue((folder / "../../support/codex_vertex.py").is_file())
                     self.assertTrue((folder / "../gemini-omni-flash-api/scripts/video/generate_video.py").is_file())
+                if n in ("remotion-best-practices", "remotion-markup"):
+                    self.assertTrue((folder / "../remotion-maps/GUIDE.md").is_file())
+                    for guide in (folder.parent).glob("*/GUIDE.md"):
+                        for ref in re.findall(r"\]\((\.\./remotion-[a-z-]+/[^)]+)\)",guide.read_text()):
+                            self.assertTrue((guide.parent / ref).is_file(), (guide, ref))
+                if n == "website-to-hyperframes":
+                    self.assertTrue((folder / "../hyperframes/scripts/animation-map.mjs").is_file())
+                    self.assertTrue((folder / "../gsap/scripts/extract-audio-data.py").is_file())
                 if n.startswith("godot-"):
                     self.assertTrue((folder / "../godot-nodes-scenes/scripts/check_godot_project.py").is_file())
                 shutil.rmtree(dest)
@@ -128,6 +136,27 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(len(list((self.codex/"plugins/cache").glob("*/*/*/skills/*/SKILL.md"))), 2)
         self.assertTrue((self.codex/"marketplaces/video/plugins/video/skills"/cli/"SKILL.md").is_file())
 
+    def test_video_consolidation(self):
+        import tomllib
+        old = self.codex / "plugins/cache/openai-curated-remote"
+        groups = install.read(REPO/"docs/legacy.json")
+        for name, version in (("hyperframes","0.1.2"),("remotion","4.0.544")):
+            install.save(old/name/".codex-remote-plugin-install.json", {})
+            install.save(old/name/version/".codex-plugin/plugin.json", {"name":name,"version":version,"skills":"./skills/"})
+            for n in groups[name]:
+                f = old/name/version/"skills"/n/"SKILL.md"
+                f.parent.mkdir(parents=True)
+                f.write_text(n)
+        self.run_cli("--skill","remotion-create",ok=False)
+        self.run_cli("--package","remotion","--package","hyperframes","--dry-run")
+        self.assertFalse((self.codex/"config.toml").exists())
+        self.run_cli("--package","video")
+        cfg = tomllib.loads((self.codex/"config.toml").read_text())
+        for name in ("hyperframes", "remotion"):
+            self.assertFalse(cfg["plugins"][name+"@openai-curated-remote"]["enabled"])
+        self.assertTrue(cfg["plugins"]["video@video"]["enabled"])
+        self.assertIn("já está instalada",self.run_cli("--package","video"))
+
     def test_incremental(self):
         self.run_cli("--skill","postgres-migrations")
         self.run_cli("--skill","postgresql-code-review")
@@ -142,7 +171,7 @@ class InstallTest(unittest.TestCase):
         self.run_cli("--all")
         self.assertIn("já está instalada",self.run_cli("--all"))
         files = list((self.codex / "plugins/cache").glob("*/*/*/skills/*/SKILL.md"))
-        self.assertEqual(len(files),218)
+        self.assertEqual(len(files),236)
         self.assertEqual({p.parent.name for p in files},set(install.catalog()[2]))
         self.assertEqual(len(list((self.codex/"marketplaces").glob("*/plugins/*/plugin.json"))),6)
         f = self.codex/"marketplaces/dados/plugins/sql/skills/postgres-migrations/SKILL.md"

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Markup"
+  short_description: 'Apply Remotion animation and effects practices'
+  default_prompt: '$remotion-markup: Apply best Remotion Practices to MyComp.tsx.'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#443F9E"
+policy:
+  allow_implicit_invocation: true

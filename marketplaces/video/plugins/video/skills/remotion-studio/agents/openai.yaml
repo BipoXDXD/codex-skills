@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion Studio"
+  short_description: 'Preview your video'
+  default_prompt: '$remotion-studio.'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#2756A5"
+policy:
+  allow_implicit_invocation: true

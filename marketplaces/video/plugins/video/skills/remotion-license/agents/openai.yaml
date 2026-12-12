@@ -1,0 +1,9 @@
+interface:
+  display_name: "Remotion License"
+  short_description: 'Find Remotion licensing resources'
+  default_prompt: '$remotion-license: Where can I learn about the Remotion license?'
+  icon_small: "./assets/icon-local.png"
+  icon_large: "./assets/icon-local.png"
+  brand_color: "#355589"
+policy:
+  allow_implicit_invocation: true
