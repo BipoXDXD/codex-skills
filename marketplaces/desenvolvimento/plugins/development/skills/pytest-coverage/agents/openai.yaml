@@ -1,5 +1,5 @@
 interface:
-  display_name: "pytest Coverage"
+  display_name: "Pytest Coverage"
   icon_small: "./assets/icon-local.png"
   icon_large: "./assets/icon-local.png"
   brand_color: "#215691"

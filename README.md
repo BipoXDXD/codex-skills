@@ -1,8 +1,8 @@
 # Skills para o Codex
 
-**221 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
+**218 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. Você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
 
-[Catálogo das 221 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador](install.py)
+[Catálogo das 218 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador](install.py)
 
 ## Instalação
 
@@ -20,7 +20,7 @@ Escolha o alcance desejado. As opções abaixo são independentes.
 
 | O que instalar | Comando |
 |---|---|
-| Todos os pacotes e as 221 skills | `python3 install.py --all` |
+| Todos os pacotes e as 218 skills | `python3 install.py --all` |
 | Uma área inteira | `python3 install.py --area desenvolvimento` |
 | Um pacote | `python3 install.py --package development` |
 | Dois pacotes | `python3 install.py --package sql --package development` |
@@ -38,7 +38,7 @@ Abra uma nova conversa no Codex e procure o nome da skill. A instalação indivi
 
 | Pacote | Skills | Comando |
 |---|---:|---|
-| [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/) | 46 | `python3 install.py --package development` |
+| [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/) | 43 | `python3 install.py --package development` |
 | [SQL & PostgreSQL](marketplaces/dados/plugins/sql/) | 8 | `python3 install.py --package sql` |
 | [Design](marketplaces/design/plugins/design/) | 16 | `python3 install.py --package design` |
 | [Games & 3D](marketplaces/jogos/plugins/games/) | 113 | `python3 install.py --package games` |
@@ -56,7 +56,7 @@ O pacote **Produtividade** inclui 12 skills do Notion, sete do Obsidian e quatro
 
 O catálogo passou de 31 para seis pacotes. Os IDs individuais das skills foram preservados. Uma chamada qualificada antiga, como `backend:fastapi`, passa a usar `development:fastapi`. No instalador, `--package backend` continua selecionando o grupo anterior de oito skills, agora dentro de Desenvolvimento. Os nomes antigos aceitos ficam em [legacy.json](docs/legacy.json).
 
-Para migrar uma instalação da versão anterior gerenciada por este script, use `python3 install.py --all --update`. Isso instala todas as 221 skills, inclusive se a instalação antiga era parcial. A migração confere os arquivos gerenciados e interrompe a operação se houver edições locais ou pacotes antigos desativados manualmente. Uma instalação personalizada que usa os mesmos marketplaces sem o marcador de gerenciamento é preservada.
+Para migrar uma instalação da versão anterior gerenciada por este script, use `python3 install.py --all --update`. Isso instala todas as 218 skills, inclusive se a instalação antiga era parcial. A migração confere os arquivos gerenciados e interrompe a operação se houver edições locais ou pacotes antigos desativados manualmente. Uma instalação personalizada que usa os mesmos marketplaces sem o marcador de gerenciamento é preservada.
 
 ## Como o instalador funciona
 
@@ -77,7 +77,7 @@ git pull --ff-only
 python3 install.py --all --update
 ```
 
-Para atualizar apenas um pacote inteiro, use `python3 install.py --package sql --update`. Para manter uma seleção parcial, use `python3 install.py --skill postgres-migrations --update`. A atualização conserva outras skills já selecionadas no mesmo pacote. A verificação de integridade interrompe a atualização se encontrar modificações locais na área gerenciada.
+Para atualizar apenas um pacote inteiro, use `python3 install.py --package sql --update`. Para manter uma seleção parcial, use `python3 install.py --skill postgres-migrations --update`. A atualização conserva as outras skills selecionadas que ainda fazem parte do pacote. Skills retiradas do catálogo saem da instalação gerenciada ao atualizar o pacote. A verificação de integridade interrompe a atualização se encontrar modificações locais na área gerenciada.
 
 ## Verificação
 

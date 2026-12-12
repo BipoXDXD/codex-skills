@@ -2,7 +2,7 @@
 
 [Catálogo completo](../../../../CATALOGO.md)
 
-**46 skills** · FastAPI, Spring Boot, E2E e LSP.
+**43 skills** · FastAPI, Spring Boot, E2E e LSP.
 
 Para instalar o pacote inteiro a partir da raiz do repositório, execute `python3 install.py --package development`. Para selecionar uma skill, use a linha correspondente.
 
@@ -10,8 +10,6 @@ Para instalar o pacote inteiro a partir da raiz do repositório, execute `python
 |---|---|
 | [.NET Best Practices](skills/dotnet-best-practices/SKILL.md) | `python3 install.py --skill dotnet-best-practices` |
 | [Advanced GitHub Actions](skills/github-actions-advanced/SKILL.md) | `python3 install.py --skill github-actions-advanced` |
-| [Android CLI](skills/android-cli/SKILL.md) | `python3 install.py --skill android-cli` |
-| [Android Device Hub](skills/android-device-hub/SKILL.md) | `python3 install.py --skill android-device-hub` |
 | [Architecture Patterns](skills/architecture-patterns/SKILL.md) | `python3 install.py --skill architecture-patterns` |
 | [C# LSP (Roslyn)](skills/csharp-lsp/SKILL.md) | `python3 install.py --skill csharp-lsp` |
 | [Chrome Extensions](skills/chrome-extensions/SKILL.md) | `python3 install.py --skill chrome-extensions` |
@@ -31,11 +29,10 @@ Para instalar o pacote inteiro a partir da raiz do repositório, execute `python
 | [Go Security](skills/golang-security/SKILL.md) | `python3 install.py --skill golang-security` |
 | [Go Testing](skills/golang-testing/SKILL.md) | `python3 install.py --skill golang-testing` |
 | [Java LSP (Eclipse JDT LS)](skills/jdtls-lsp/SKILL.md) | `python3 install.py --skill jdtls-lsp` |
-| [Jetpack Compose Preview](skills/compose-preview/SKILL.md) | `python3 install.py --skill compose-preview` |
 | [JUnit for Java](skills/java-junit/SKILL.md) | `python3 install.py --skill java-junit` |
 | [Modern Java Guidance](skills/modern-java-guidance/SKILL.md) | `python3 install.py --skill modern-java-guidance` |
 | [Observability and Instrumentation](skills/observability-and-instrumentation/SKILL.md) | `python3 install.py --skill observability-and-instrumentation` |
-| [pytest Coverage](skills/pytest-coverage/SKILL.md) | `python3 install.py --skill pytest-coverage` |
+| [Pytest Coverage](skills/pytest-coverage/SKILL.md) | `python3 install.py --skill pytest-coverage` |
 | [Python Design Patterns](skills/python-design-patterns/SKILL.md) | `python3 install.py --skill python-design-patterns` |
 | [Python LSP (Pyright)](skills/pyright-lsp/SKILL.md) | `python3 install.py --skill pyright-lsp` |
 | [Python Testing Patterns](skills/python-testing-patterns/SKILL.md) | `python3 install.py --skill python-testing-patterns` |

@@ -6,7 +6,7 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 
 ## [Desenvolvimento](marketplaces/desenvolvimento/plugins/development/)
 
-**46 skills** · FastAPI, Spring Boot, E2E e LSP.
+**43 skills** · FastAPI, Spring Boot, E2E e LSP.
 
 `python3 install.py --package development`
 
@@ -14,8 +14,6 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 |---|---|
 | [.NET Best Practices](marketplaces/desenvolvimento/plugins/development/skills/dotnet-best-practices/SKILL.md) | `python3 install.py --skill dotnet-best-practices` |
 | [Advanced GitHub Actions](marketplaces/desenvolvimento/plugins/development/skills/github-actions-advanced/SKILL.md) | `python3 install.py --skill github-actions-advanced` |
-| [Android CLI](marketplaces/desenvolvimento/plugins/development/skills/android-cli/SKILL.md) | `python3 install.py --skill android-cli` |
-| [Android Device Hub](marketplaces/desenvolvimento/plugins/development/skills/android-device-hub/SKILL.md) | `python3 install.py --skill android-device-hub` |
 | [Architecture Patterns](marketplaces/desenvolvimento/plugins/development/skills/architecture-patterns/SKILL.md) | `python3 install.py --skill architecture-patterns` |
 | [C# LSP (Roslyn)](marketplaces/desenvolvimento/plugins/development/skills/csharp-lsp/SKILL.md) | `python3 install.py --skill csharp-lsp` |
 | [Chrome Extensions](marketplaces/desenvolvimento/plugins/development/skills/chrome-extensions/SKILL.md) | `python3 install.py --skill chrome-extensions` |
@@ -35,11 +33,10 @@ Use os comandos na raiz do repositório. Cada nome abre a respectiva instrução
 | [Go Security](marketplaces/desenvolvimento/plugins/development/skills/golang-security/SKILL.md) | `python3 install.py --skill golang-security` |
 | [Go Testing](marketplaces/desenvolvimento/plugins/development/skills/golang-testing/SKILL.md) | `python3 install.py --skill golang-testing` |
 | [Java LSP (Eclipse JDT LS)](marketplaces/desenvolvimento/plugins/development/skills/jdtls-lsp/SKILL.md) | `python3 install.py --skill jdtls-lsp` |
-| [Jetpack Compose Preview](marketplaces/desenvolvimento/plugins/development/skills/compose-preview/SKILL.md) | `python3 install.py --skill compose-preview` |
 | [JUnit for Java](marketplaces/desenvolvimento/plugins/development/skills/java-junit/SKILL.md) | `python3 install.py --skill java-junit` |
 | [Modern Java Guidance](marketplaces/desenvolvimento/plugins/development/skills/modern-java-guidance/SKILL.md) | `python3 install.py --skill modern-java-guidance` |
 | [Observability and Instrumentation](marketplaces/desenvolvimento/plugins/development/skills/observability-and-instrumentation/SKILL.md) | `python3 install.py --skill observability-and-instrumentation` |
-| [pytest Coverage](marketplaces/desenvolvimento/plugins/development/skills/pytest-coverage/SKILL.md) | `python3 install.py --skill pytest-coverage` |
+| [Pytest Coverage](marketplaces/desenvolvimento/plugins/development/skills/pytest-coverage/SKILL.md) | `python3 install.py --skill pytest-coverage` |
 | [Python Design Patterns](marketplaces/desenvolvimento/plugins/development/skills/python-design-patterns/SKILL.md) | `python3 install.py --skill python-design-patterns` |
 | [Python LSP (Pyright)](marketplaces/desenvolvimento/plugins/development/skills/pyright-lsp/SKILL.md) | `python3 install.py --skill pyright-lsp` |
 | [Python Testing Patterns](marketplaces/desenvolvimento/plugins/development/skills/python-testing-patterns/SKILL.md) | `python3 install.py --skill python-testing-patterns` |

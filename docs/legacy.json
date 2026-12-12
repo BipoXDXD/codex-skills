@@ -41,11 +41,6 @@
     "vite",
     "vitest"
   ],
-  "android": [
-    "android-cli",
-    "android-device-hub",
-    "compose-preview"
-  ],
   "devops": [
     "docker-compose",
     "docker-security",

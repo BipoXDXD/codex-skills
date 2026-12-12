@@ -14,8 +14,6 @@ Os guias do Notion foram adaptados do [Notion Cookbook](https://github.com/maken
 |---|---|---|
 | [.NET Best Practices](marketplaces/desenvolvimento/plugins/development/skills/dotnet-best-practices/SKILL.md) | Coleção compartilhada | Não indicada |
 | [Advanced GitHub Actions](marketplaces/desenvolvimento/plugins/development/skills/github-actions-advanced/SKILL.md) | Coleção compartilhada | Não indicada |
-| [Android CLI](marketplaces/desenvolvimento/plugins/development/skills/android-cli/SKILL.md) | android-cli-plugin | Não indicada |
-| [Android Device Hub](marketplaces/desenvolvimento/plugins/development/skills/android-device-hub/SKILL.md) | android-cli-plugin | Não indicada |
 | [Architecture Patterns](marketplaces/desenvolvimento/plugins/development/skills/architecture-patterns/SKILL.md) | Coleção compartilhada | Não indicada |
 | [C# LSP (Roslyn)](marketplaces/desenvolvimento/plugins/development/skills/csharp-lsp/SKILL.md) | lsp-bridge | Não indicada |
 | [Chrome Extensions](marketplaces/desenvolvimento/plugins/development/skills/chrome-extensions/SKILL.md) | modern-web-guidance-plugin | Não indicada |
@@ -35,11 +33,10 @@ Os guias do Notion foram adaptados do [Notion Cookbook](https://github.com/maken
 | [Go Security](marketplaces/desenvolvimento/plugins/development/skills/golang-security/SKILL.md) | Coleção compartilhada | MIT |
 | [Go Testing](marketplaces/desenvolvimento/plugins/development/skills/golang-testing/SKILL.md) | Coleção compartilhada | MIT |
 | [Java LSP (Eclipse JDT LS)](marketplaces/desenvolvimento/plugins/development/skills/jdtls-lsp/SKILL.md) | lsp-bridge | Não indicada |
-| [Jetpack Compose Preview](marketplaces/desenvolvimento/plugins/development/skills/compose-preview/SKILL.md) | android-cli-plugin | Não indicada |
 | [JUnit for Java](marketplaces/desenvolvimento/plugins/development/skills/java-junit/SKILL.md) | Coleção compartilhada | Não indicada |
 | [Modern Java Guidance](marketplaces/desenvolvimento/plugins/development/skills/modern-java-guidance/SKILL.md) | Coleção compartilhada | [LICENSE](marketplaces/desenvolvimento/plugins/development/skills/modern-java-guidance/LICENSE) |
 | [Observability and Instrumentation](marketplaces/desenvolvimento/plugins/development/skills/observability-and-instrumentation/SKILL.md) | Coleção compartilhada | Não indicada |
-| [pytest Coverage](marketplaces/desenvolvimento/plugins/development/skills/pytest-coverage/SKILL.md) | Coleção compartilhada | Não indicada |
+| [Pytest Coverage](marketplaces/desenvolvimento/plugins/development/skills/pytest-coverage/SKILL.md) | Coleção compartilhada | Não indicada |
 | [Python Design Patterns](marketplaces/desenvolvimento/plugins/development/skills/python-design-patterns/SKILL.md) | Coleção compartilhada | Não indicada |
 | [Python LSP (Pyright)](marketplaces/desenvolvimento/plugins/development/skills/pyright-lsp/SKILL.md) | lsp-bridge | Não indicada |
 | [Python Testing Patterns](marketplaces/desenvolvimento/plugins/development/skills/python-testing-patterns/SKILL.md) | Coleção compartilhada | Não indicada |

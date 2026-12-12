@@ -96,8 +96,6 @@ def compose(dest, meta, selection, packs):
             helpers.add("godot-nodes-scenes")
         if "python-design-patterns" in selected:
             helpers.add("python-testing-patterns")
-        if selected.intersection({"compose-preview", "android-device-hub"}):
-            helpers.add("android-cli")
         if any(n.startswith("threejs-") for n in selected):
             helpers.update({"threejs-game-director","threejs-aaa-graphics-builder",
                             "threejs-gameplay-systems","threejs-qa-release"})
@@ -156,16 +154,23 @@ def plan(args, markets, packs, skills):
         if dest.exists():
             check(state["files"] == fingerprint(dest), f"Há edições locais em {dest}. Instalação interrompida.")
         selected = {k:set(ns) for k,ns in state["selected"].items()}
-        retired = sorted(k for k in selected if k in aliases)
+        # O antigo pacote Android foi descontinuado por completo.
+        discontinued = {"android"} if m == "desenvolvimento" else set()
+        retired = sorted(set(selected) & (aliases.keys() | discontinued))
         if retired:
             check(args.all and args.update, "Para migrar os pacotes anteriores, use --all --update.")
             for k in retired:
-                check(selected[k] <= set(aliases[k]), f"Seleção desconhecida em {k}.")
+                if k not in discontinued:
+                    check(selected[k] <= set(aliases[k]), f"Seleção desconhecida em {k}.")
                 check(plugins.get(f"{k}@{m}",{}).get("enabled") is not False,
                       f"O pacote desativado {k} exige revisão antes de migrar.")
                 del selected[k]
         for k in selected:
             check(k in packs and packs[k][0] == m, f"Registro local inconsistente: {k}")
+            if selected[k] - packs[k][2]:
+                check(args.update and k in request,
+                      f"Há skills retiradas de {k}. Atualize a seleção com --update.")
+                selected[k].intersection_update(packs[k][2])
         rerun = set()
         for k,ns in request.items():
             pid = f"{k}@{m}"

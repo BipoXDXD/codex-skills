@@ -16,7 +16,7 @@ import install
 class CatalogTest(unittest.TestCase):
     def test_packages(self):
         markets, packs, skills = install.catalog()
-        self.assertEqual((len(markets),len(packs),len(skills)), (6,6,221))
+        self.assertEqual((len(markets),len(packs),len(skills)), (6,6,218))
         icons = set()
         titles = {}
         for k,(_,folder,names) in packs.items():
@@ -33,13 +33,13 @@ class CatalogTest(unittest.TestCase):
                 titles[name] = install.display_name(d)
                 icons.add((d / "assets/icon-local.png").read_bytes())
         self.assertEqual(len(icons),len(skills))
-        self.assertEqual(len(set(titles.values())), 221)
-        for n, expected in {"fastapi":"FastAPI", "java-springboot":"Spring Boot",
+        self.assertEqual(len(set(titles.values())), 218)
+        for n, expected in {"pytest-coverage":"Pytest Coverage", "fastapi":"FastAPI", "java-springboot":"Spring Boot",
                             "ui-ux-pro-max":"UI UX Pro Max", "e2e-testing-patterns":"E2E Testing Patterns",
                             "csharp-lsp":"C# LSP (Roslyn)", "ffmpeg":"FFmpeg", "sql-code-review":"SQL Code Review",
                             "github-actions-advanced":"Advanced GitHub Actions", "threejs-gltf-loading":"Three.js glTF Loading"}.items():
             self.assertEqual(titles[n], expected)
-        for k, expected_count in {"games":113, "design":16, "video":15, "development":46,
+        for k, expected_count in {"games":113, "design":16, "video":15, "development":43,
                                   "sql":8, "productivity":23}.items():
             self.assertEqual(len(packs[k][2]), expected_count)
         for alias, members in install.read(REPO/"docs/legacy.json").items():
@@ -91,6 +91,21 @@ class InstallTest(unittest.TestCase):
         self.run_cli("--package","backend",ok=False)
         self.assertEqual(f.read_text(),"personal")
 
+    def test_update_removes_retired_skills(self):
+        self.run_cli("--skill","fastapi")
+        area = self.codex / "marketplaces/desenvolvimento"
+        folder = area / "plugins/development/skills"
+        old = folder / "retired-example"
+        old.mkdir()
+        (old / "SKILL.md").write_text("retired")
+        state = install.read(area / install.MARKER)
+        state["selected"]["development"].append(old.name)
+        state["files"] = install.fingerprint(area)
+        install.save(area / install.MARKER, state)
+        self.run_cli("--skill","pytest-coverage","--update")
+        self.assertEqual({p.name for p in folder.iterdir()}, {"fastapi","pytest-coverage"})
+        self.assertEqual(install.display_name(folder / "pytest-coverage"), "Pytest Coverage")
+
     def test_incremental(self):
         self.run_cli("--skill","postgres-migrations")
         self.run_cli("--skill","postgresql-code-review")
@@ -105,7 +120,7 @@ class InstallTest(unittest.TestCase):
         self.run_cli("--all")
         self.assertIn("já está instalada",self.run_cli("--all"))
         files = list((self.codex / "plugins/cache").glob("*/*/*/skills/*/SKILL.md"))
-        self.assertEqual(len(files),221)
+        self.assertEqual(len(files),218)
         self.assertEqual({p.parent.name for p in files},set(install.catalog()[2]))
         self.assertEqual(len(list((self.codex/"marketplaces").glob("*/plugins/*/plugin.json"))),6)
         f = self.codex/"marketplaces/dados/plugins/sql/skills/postgres-migrations/SKILL.md"
