@@ -1,8 +1,8 @@
 # Skills complementares
 
-[Catálogo dos seis pacotes](CATALOGO.md) · [Guia de instalação](docs/INSTALACAO.md) · [Origens e licenças](ORIGENS.md)
+[Catálogo dos seis pacotes](CATALOGO.md) · [Guia de instalação](docs/INSTALACAO.md) · [Licença MIT](LICENSE) · [Origens e avisos de terceiros](ORIGENS.md)
 
-Estas 274 skills estão organizadas por 32 fontes. O catálogo inclui guias de plugins externos, rotinas pessoais sem dados de conta e versões públicas de integrações. Os nomes abaixo abrem os arquivos originais ou as adaptações distribuídas neste repositório.
+Estas 274 skills estão organizadas por 32 fontes. O catálogo inclui guias de plugins externos, rotinas pessoais sem dados de conta e versões públicas de integrações. Cada nome abre o arquivo da skill neste repositório.
 
 ## Como obter
 
@@ -56,7 +56,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## aws
 
-**AWS Core** · [Pasta](complementos/aws/) · [Origem](https://github.com/aws/agent-toolkit-for-aws) · Apache-2.0
+**AWS Core** · [Pasta](complementos/aws/) · [Origem](https://github.com/aws/agent-toolkit-for-aws) · [Avisos](complementos/aws/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -92,7 +92,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## backend-design
 
-**Backend Design** · [Pasta](complementos/backend-design/) · [Origem](https://github.com/sheitabrk/backend-design) · MIT
+**Backend Design** · [Pasta](complementos/backend-design/) · [Origem](https://github.com/sheitabrk/backend-design) · [Avisos](complementos/backend-design/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -112,7 +112,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## blender
 
-**Blender** · [Pasta](complementos/blender/) · [Origem](https://github.com/EL4CTEO/blender-skills) · MIT
+**Blender** · [Pasta](complementos/blender/) · [Origem](https://github.com/EL4CTEO/blender-skills) · [Avisos](complementos/blender/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -151,7 +151,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## chrome-devtools
 
-**Chrome DevTools** · [Pasta](complementos/chrome-devtools/) · [Origem](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Apache-2.0
+**Chrome DevTools** · [Pasta](complementos/chrome-devtools/) · [Origem](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [Avisos](complementos/chrome-devtools/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -166,7 +166,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## claude-code-setup
 
-**Claude Code Setup** · [Pasta](complementos/claude-code-setup/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup) · Apache-2.0
+**Claude Code Setup** · [Pasta](complementos/claude-code-setup/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup) · [Avisos](complementos/claude-code-setup/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -174,7 +174,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## claude-hud
 
-**Claude HUD** · [Pasta](complementos/claude-hud/) · [Origem](https://github.com/jarrodwatts/claude-hud) · MIT
+**Claude HUD** · [Pasta](complementos/claude-hud/) · [Origem](https://github.com/jarrodwatts/claude-hud) · [Avisos](complementos/claude-hud/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -182,7 +182,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## claude-md-management
 
-**Claude MD Management** · [Pasta](complementos/claude-md-management/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management) · Apache-2.0
+**Claude MD Management** · [Pasta](complementos/claude-md-management/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management) · [Avisos](complementos/claude-md-management/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -190,7 +190,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## cloudflare
 
-**Cloudflare** · [Pasta](complementos/cloudflare/) · [Origem](https://github.com/cloudflare/skills) · Apache-2.0
+**Cloudflare** · [Pasta](complementos/cloudflare/) · [Origem](https://github.com/cloudflare/skills) · [Avisos](complementos/cloudflare/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -223,7 +223,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## dbhub
 
-**DBHub** · [Pasta](complementos/dbhub/) · [Origem](https://github.com/bytebase/dbhub) · MIT
+**DBHub** · [Pasta](complementos/dbhub/) · [Origem](https://github.com/bytebase/dbhub) · [Avisos](complementos/dbhub/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -232,7 +232,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## document-skills
 
-**Anthropic Document Skills** · [Pasta](complementos/document-skills/) · [Origem](https://github.com/anthropics/skills/tree/main/skills) · Apache-2.0
+**Anthropic Document Skills** · [Pasta](complementos/document-skills/) · [Origem](https://github.com/anthropics/skills/tree/main/skills) · [Avisos](complementos/document-skills/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -242,7 +242,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## elevenlabs
 
-**ElevenLabs** · [Pasta](complementos/elevenlabs/) · [Origem](https://github.com/elevenlabs/skills) · MIT
+**ElevenLabs** · [Pasta](complementos/elevenlabs/) · [Origem](https://github.com/elevenlabs/skills) · [Avisos](complementos/elevenlabs/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -291,7 +291,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## gemini-api
 
-**Gemini API** · [Pasta](complementos/gemini-api/) · [Origem](https://github.com/google-gemini/gemini-skills) · Apache-2.0
+**Gemini API** · [Pasta](complementos/gemini-api/) · [Origem](https://github.com/google-gemini/gemini-skills) · [Avisos](complementos/gemini-api/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -299,7 +299,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## google-drive
 
-**Google Drive** · [Pasta](complementos/google-drive/) · [Origem](https://github.com/openai/plugins/tree/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/google-drive) · MIT
+**Google Drive** · [Pasta](complementos/google-drive/) · [Origem](https://github.com/openai/plugins/tree/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/google-drive) · [Avisos](complementos/google-drive/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -311,7 +311,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## higgsfield
 
-**Higgsfield** · [Pasta](complementos/higgsfield/) · [Origem](https://github.com/higgsfield-ai/skills) · MIT
+**Higgsfield** · [Pasta](complementos/higgsfield/) · [Origem](https://github.com/higgsfield-ai/skills) · [Avisos](complementos/higgsfield/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -320,7 +320,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## hookify
 
-**Hookify** · [Pasta](complementos/hookify/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify) · Apache-2.0
+**Hookify** · [Pasta](complementos/hookify/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify) · [Avisos](complementos/hookify/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -328,7 +328,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## hostinger
 
-**Hostinger** · [Pasta](complementos/hostinger/) · [Origem](https://github.com/hostinger/mcp) · MIT
+**Hostinger** · [Pasta](complementos/hostinger/) · [Origem](https://github.com/hostinger/mcp) · [Avisos](complementos/hostinger/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -343,7 +343,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## mattpocock
 
-**Matt Pocock** · [Pasta](complementos/mattpocock/) · [Origem](https://github.com/mattpocock/skills) · MIT
+**Matt Pocock** · [Pasta](complementos/mattpocock/) · [Origem](https://github.com/mattpocock/skills) · [Avisos](complementos/mattpocock/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -390,7 +390,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## mcp-server-dev
 
-**MCP Server Development** · [Pasta](complementos/mcp-server-dev/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev) · Apache-2.0
+**MCP Server Development** · [Pasta](complementos/mcp-server-dev/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev) · [Avisos](complementos/mcp-server-dev/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -400,7 +400,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## meshy
 
-**Meshy** · [Pasta](complementos/meshy/) · [Origem](https://github.com/meshy-dev/meshy-3d-agent) · MIT
+**Meshy** · [Pasta](complementos/meshy/) · [Origem](https://github.com/meshy-dev/meshy-3d-agent) · [Avisos](complementos/meshy/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -409,7 +409,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## microsoft-docs
 
-**Microsoft Docs** · [Pasta](complementos/microsoft-docs/) · [Origem](https://github.com/microsoftdocs/mcp) · CC-BY-4.0 AND MIT
+**Microsoft Docs** · [Pasta](complementos/microsoft-docs/) · [Origem](https://github.com/microsoftdocs/mcp) · [Avisos](complementos/microsoft-docs/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -420,7 +420,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## mobbin
 
-**Mobbin** · [Pasta](complementos/mobbin/) · [Origem](https://github.com/mobbin/skills) · MIT
+**Mobbin** · [Pasta](complementos/mobbin/) · [Origem](https://github.com/mobbin/skills) · [Avisos](complementos/mobbin/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -432,7 +432,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## modern-web-guidance
 
-**Modern Web Guidance** · [Pasta](complementos/modern-web-guidance/) · [Origem](https://github.com/GoogleChrome/modern-web-guidance) · Apache-2.0
+**Modern Web Guidance** · [Pasta](complementos/modern-web-guidance/) · [Origem](https://github.com/GoogleChrome/modern-web-guidance) · [Avisos](complementos/modern-web-guidance/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -440,7 +440,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## openai-skills
 
-**OpenAI Skills** · [Pasta](complementos/openai-skills/) · [Origem](https://github.com/openai/skills) · Apache-2.0
+**OpenAI Skills** · [Pasta](complementos/openai-skills/) · [Origem](https://github.com/openai/skills) · [Avisos](complementos/openai-skills/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -453,7 +453,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## pessoais
 
-**Rotinas pessoais** · [Pasta](complementos/pessoais/) · [Origem](https://github.com/BipoXDXD/codex-skills/tree/main/complementos/pessoais) · Sem licença indicada. Fonte Fraunces sob OFL-1.1.
+**Rotinas pessoais** · [Pasta](complementos/pessoais/) · [Origem](https://github.com/BipoXDXD/codex-skills/tree/main/complementos/pessoais) · [Avisos](complementos/pessoais/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -462,7 +462,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## playground
 
-**Playground** · [Pasta](complementos/playground/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground) · Apache-2.0
+**Playground** · [Pasta](complementos/playground/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground) · [Avisos](complementos/playground/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -470,7 +470,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## remotion-elements
 
-**Remotion Elements** · [Pasta](complementos/remotion-elements/) · [Origem](https://github.com/remotion-dev/remotion) · MIT
+**Remotion Elements** · [Pasta](complementos/remotion-elements/) · [Origem](https://github.com/remotion-dev/remotion) · [Avisos](complementos/remotion-elements/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -478,7 +478,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## roteadores
 
-**Seleção de skills por tarefa** · [Pasta](complementos/roteadores/) · [Origem](https://github.com/BipoXDXD/codex-skills/tree/main/complementos/roteadores) · Adaptações locais, sem licença indicada
+**Seleção de skills por tarefa** · [Pasta](complementos/roteadores/) · [Origem](https://github.com/BipoXDXD/codex-skills/tree/main/complementos/roteadores) · [Avisos](complementos/roteadores/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -491,7 +491,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## session-report
 
-**Session Report** · [Pasta](complementos/session-report/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report) · Apache-2.0
+**Session Report** · [Pasta](complementos/session-report/) · [Origem](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/session-report) · [Avisos](complementos/session-report/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -499,7 +499,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## slack
 
-**Slack** · [Pasta](complementos/slack/) · [Origem](https://github.com/slackapi/slack-skills-plugin) · MIT
+**Slack** · [Pasta](complementos/slack/) · [Origem](https://github.com/slackapi/slack-skills-plugin) · [Avisos](complementos/slack/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -515,7 +515,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## superpowers
 
-**Superpowers** · [Pasta](complementos/superpowers/) · [Origem](https://github.com/obra/superpowers) · MIT
+**Superpowers** · [Pasta](complementos/superpowers/) · [Origem](https://github.com/obra/superpowers) · [Avisos](complementos/superpowers/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -537,7 +537,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## taste
 
-**Taste Skill** · [Pasta](complementos/taste/) · [Origem](https://github.com/Leonxlnx/taste-skill) · MIT
+**Taste Skill** · [Pasta](complementos/taste/) · [Origem](https://github.com/Leonxlnx/taste-skill) · [Avisos](complementos/taste/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|
@@ -545,7 +545,7 @@ Use a pasta exportada como referência ou abra o arquivo `SKILL.md` indicado. An
 
 ## workflow-audit
 
-**Workflow Audit** · [Pasta](complementos/workflow-audit/) · [Origem](https://github.com/Terryc21/workflow-audit) · Apache-2.0
+**Workflow Audit** · [Pasta](complementos/workflow-audit/) · [Origem](https://github.com/Terryc21/workflow-audit) · [Avisos](complementos/workflow-audit/origem.json)
 
 | Skill | Exportar a seleção |
 |---|---|

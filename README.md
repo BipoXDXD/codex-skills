@@ -1,8 +1,8 @@
 # Skills para Codex, Claude Desktop, Claude Code, Antigravity e Cursor
 
-**510 skills distintas**. As [236 skills dos seis pacotes](CATALOGO.md) podem ser instaladas por área, pacote ou skill. As [274 complementares](COMPLEMENTOS.md) ficam disponíveis para exportação por fonte ou skill, sem ativar cópias de plugins externos.
+**510 skills distintas** em uma coleção sob a [licença MIT](LICENSE). As [236 skills dos seis pacotes](CATALOGO.md) podem ser instaladas por área, pacote ou skill. As [274 complementares](COMPLEMENTOS.md) ficam disponíveis para exportação por fonte ou skill, sem ativar cópias de plugins externos.
 
-[Catálogo das 236 skills](CATALOGO.md) · [Licença MIT](LICENSE) · [Origens e licenças de terceiros](ORIGENS.md) · [Instalador do Codex](install.py) · [Exportador](exportar.py)
+[Catálogo das 236 skills](CATALOGO.md) · [Origens e avisos de terceiros](ORIGENS.md) · [Instalador do Codex](install.py) · [Exportador](exportar.py)
 
 ## Instalação
 
