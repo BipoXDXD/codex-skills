@@ -1,0 +1,8 @@
+ElevenLabs
+
+elevenlabs/skills @ 19f67eb4da5a6f66466f2f57baf01909d137241f
+https://github.com/elevenlabs/skills
+
+The 10 general skills come from elevenlabs/skills. The 30 architect skills and the two MCP skills (agents-platform and creative-studio) come from the authors’ MIT-licensed plugin. The MIT declaration is in their manifest.
+
+https://github.com/elevenlabs/plugin/blob/092e075ae82e30cb447d1f42bf5fc3f54cb29b35/.codex-plugin/plugin.json

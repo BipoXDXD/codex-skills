@@ -1,0 +1,6 @@
+{
+  "name": "Slack",
+  "url": "https://github.com/slackapi/slack-skills-plugin",
+  "license": "MIT",
+  "version": "1.9.0"
+}

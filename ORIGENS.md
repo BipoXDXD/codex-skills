@@ -2,11 +2,11 @@
 
 Esta coleção reúne pacotes locais e materiais de terceiros. Cada arquivo mantém seus próprios termos. Há itens sem licença de redistribuição identificada. Não publique o conjunto sem conferir os direitos de cada componente.
 
-Os identificadores abaixo vêm dos registros locais de origem. A lista distingue a procedência registrada de uma eventual validação pelo autor.
+Os identificadores abaixo vêm dos registros locais de origem das 236 skills dos pacotes principais. Consulte também as [274 skills complementares](COMPLEMENTOS.md). Cada diretório em `complementos/` registra sua procedência em `origem.json` e inclui os avisos de licença disponíveis.
 
 Os ajustes para o Codex incluem manifestos, ícones, metadados e caminhos relativos. No Go, os exemplos de segredos usam marcadores fictícios. Na edição de vídeo o lançador é portátil, os arquivos de suporte estão no próprio pacote e o rastreamento do auxiliar de mídia fica inativo por padrão. O identificador público do cliente OAuth do HeyGen permanece no código original para validar o cliente. Ele não autentica uma conta.
 
-O repositório contém apenas os pacotes locais escolhidos. Plugins independentes de fornecedores, apps do ChatGPT e configurações dos MCPs ficam fora dele.
+Os complementos preservam os arquivos de instruções e os recursos de apoio selecionados. As configurações de conta, os dados de sessão e as configurações pessoais dos MCPs ficam fora do repositório. Para os recursos que dependem dos aplicativos, consulte as [integrações do cliente](COMPLEMENTOS.md#integrações-do-cliente).
 
 As cinco skills do [HyperFrames](https://github.com/heygen-com/hyperframes) e as 13 do [Remotion](https://github.com/remotion-dev/remotion) vieram dos plugins oficiais instalados no Codex. A adaptação inclui ícones, caminhos relativos, carregamento das dependências e consolidação de referências. Os três guias de mídia, reprodução de vídeo e amostragem de estilos existentes foram mantidos. As licenças das skills não substituem os termos de uso dos produtos.
 

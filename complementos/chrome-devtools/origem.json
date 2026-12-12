@@ -1,0 +1,6 @@
+{
+  "name": "Chrome DevTools",
+  "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "license": "Apache-2.0",
+  "version": "1.16.0"
+}

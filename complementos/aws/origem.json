@@ -1,0 +1,6 @@
+{
+  "name": "AWS Core",
+  "url": "https://github.com/aws/agent-toolkit-for-aws",
+  "license": "Apache-2.0",
+  "version": "1.4.0"
+}

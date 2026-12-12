@@ -1,0 +1,6 @@
+OpenAI Skills
+
+openai/skills @ 49f948faa9258a0c61caceaf225e179651397431
+https://github.com/openai/skills
+
+Each skill includes its original Apache License 2.0. These are the public sources from openai/skills, including PDF from skills/.curated/pdf.

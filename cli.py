@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 import exportar
+import extras
 import install
 
 
@@ -80,7 +81,9 @@ def main():
     parser = install.parser()
     parser.prog = "npx github:BipoXDXD/codex-skills#main"
     parser.description = __doc__
-    parser.add_argument("--target", default="codex",
+    parser.add_argument("--extras", action="store_true",
+                        help="Consultar ou exportar os complementos para uma pasta nova com --dest")
+    parser.add_argument("--target",
                         choices=["codex", "antigravity", "claude-code", "claude-desktop", "cursor"],
                         help="O Claude Desktop recebe ZIPs para importação manual.")
     parser.add_argument("--dest", type=Path,
@@ -89,6 +92,9 @@ def main():
         parser.print_help()
         return
     args = install.parse_selection(parser)
+    if args.extras:
+        return extras.export(args)
+    args.target = args.target or "codex"
     if args.target == "codex" or args.list:
         install.check(not args.dest, "--dest requer um cliente de exportação, sem --list.")
         return install.install(args)

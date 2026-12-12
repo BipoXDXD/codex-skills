@@ -1,0 +1,4 @@
+Meshy
+
+meshy-dev/meshy-3d-agent @ 306e8db8a0bdd8e6af0ac0ecaa7b7567884ea07c
+https://github.com/meshy-dev/meshy-3d-agent

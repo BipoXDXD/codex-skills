@@ -1,6 +1,6 @@
 # Skills para Codex, Claude Desktop, Claude Code, Antigravity e Cursor
 
-**236 skills em seis pacotes**, um por área. Cada pacote tem sua pasta, ícone, manifestos e instruções. No Codex, você pode começar com uma skill e adicionar outras depois, dentro do mesmo pacote.
+**510 skills distintas**. As [236 skills dos seis pacotes](CATALOGO.md) podem ser instaladas por área, pacote ou skill. As [274 complementares](COMPLEMENTOS.md) ficam disponíveis para exportação por fonte ou skill, sem ativar cópias de plugins externos.
 
 [Catálogo das 236 skills](CATALOGO.md) · [Origens e licenças](ORIGENS.md) · [Instalador do Codex](install.py) · [Exportador](exportar.py)
 
@@ -8,7 +8,7 @@
 
 Use **npx** em qualquer pasta com Node.js 18 ou superior, Git e Python 3.11+. O cliente padrão é o Codex e requer a CLI `codex`. Confira os [pré-requisitos de cada cliente](docs/INSTALACAO.md#preparação). Os comandos são independentes.
 
-**Todos os pacotes**
+**Instalar os seis pacotes (236 skills)**
 ```sh
 npx github:BipoXDXD/codex-skills#main --all
 ```
@@ -24,6 +24,13 @@ npx github:BipoXDXD/codex-skills#main --skill postgres-migrations
 ```
 
 Use `--list` para consultar os IDs e `--dry-run` para conferir uma seleção antes de instalar.
+
+**Baixar as 274 skills complementares em uma pasta nova**
+```sh
+npx github:BipoXDXD/codex-skills#main --extras --all --dest ./extras
+```
+
+Para obter os 510 arquivos de instrução com os recursos e os caminhos originais do repositório, use `git clone https://github.com/BipoXDXD/codex-skills.git`. O [catálogo complementar](COMPLEMENTOS.md) indica quais recursos precisam do cliente de origem.
 
 | Cliente | Como instalar |
 |---|---|

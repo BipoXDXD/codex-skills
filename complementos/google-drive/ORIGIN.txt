@@ -1,0 +1,4 @@
+Google Drive
+
+openai/plugins @ 31d70cc1dabdeb08f4e12e9b2209de4d262e7f96
+https://github.com/openai/plugins/tree/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/google-drive

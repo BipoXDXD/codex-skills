@@ -1,0 +1,6 @@
+{
+  "name": "Claude Code Setup",
+  "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
+  "license": "Apache-2.0",
+  "version": "1.0.0"
+}

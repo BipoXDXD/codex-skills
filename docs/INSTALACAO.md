@@ -2,7 +2,7 @@
 
 [Codex](#codex) · [Claude Desktop](#claude-desktop) · [Claude Code](#claude-code) · [Antigravity](#antigravity) · [Cursor](#cursor)
 
-Há 236 skills em seis pacotes. Escolha o cliente e execute o comando correspondente no Terminal. Os exemplos usam macOS.
+Há 236 skills em seis pacotes e [274 complementares](../COMPLEMENTOS.md). Escolha o cliente e execute o comando correspondente no Terminal. Os exemplos usam macOS.
 
 ## Preparação
 
@@ -117,6 +117,16 @@ test -d "$PROJETO" && npx github:BipoXDXD/codex-skills#main --target cursor --sk
 ```
 
 Para um pacote, use `--package sql`. Abra o projeto em uma sessão nova do Agent e procure a skill pelo ID. Se já usa `~/.agents/skills`, confira os IDs compartilhados antes de escolher `--all`. O exportador recusa colisões no destino e preserva as configurações existentes. A detecção de outras origens depende do cliente. Consulte a [documentação de skills do Cursor](https://cursor.com/docs/context/skills).
+
+## Complementos
+
+Para obter arquivos adicionais sem alterar os perfis, use `--extras` com uma pasta de destino nova. O [catálogo de complementos](../COMPLEMENTOS.md) lista todas as fontes e os comandos individuais. Para instalar nos clientes, verifique antes se o plugin de origem já fornece a mesma skill.
+
+| Seleção | Comando |
+|---|---|
+| Todas as fontes | `npx github:BipoXDXD/codex-skills#main --extras --all --dest ./extras` |
+| Backend Design | `npx github:BipoXDXD/codex-skills#main --extras --package backend-design --dest ./backend` |
+| Uma skill | `npx github:BipoXDXD/codex-skills#main --extras --skill migration-safety --dest ./migracoes` |
 
 ## Execução local
 

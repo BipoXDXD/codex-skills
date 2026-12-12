@@ -1,0 +1,6 @@
+Hostinger
+
+hostinger/mcp @ 76f61bfaf9a06a85328cb966afd492e9c0941908
+https://github.com/hostinger/mcp
+
+Adaptation for installation: nested instructions under hostinger-headless were renamed to GUIDE.md and their references updated. Removed external telemetry and its tracking identifier from the Node version check and log script.

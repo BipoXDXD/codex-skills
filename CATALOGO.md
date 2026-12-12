@@ -1,5 +1,7 @@
 # Catálogo de skills
 
+Esta página lista as 236 skills dos seis pacotes. As outras 274 estão no [catálogo complementar por fonte](COMPLEMENTOS.md).
+
 [Instalação e requisitos](README.md) · [Guia para os cinco clientes](docs/INSTALACAO.md)
 
 Cada nome abre o arquivo da skill. Copie o comando do pacote inteiro ou o de uma linha. O npx usa o Codex por padrão. Para outro cliente, acrescente `--target antigravity`, `--target claude-code`, `--target claude-desktop` ou `--target cursor`. O Claude Desktop exige importar os ZIPs gerados. Consulte os [pré-requisitos](docs/INSTALACAO.md#preparação).
